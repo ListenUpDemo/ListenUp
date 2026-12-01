@@ -16,8 +16,11 @@ import Bookmarks from "../../pages/Bookmarks";
 import { AuthPage, ProfilePage, SettingsPage } from "../../pages/Account";
 import NotFound from "../../pages/NotFound";
 import { Toast } from "../../components/layout/Navigation";
+import { useApp } from "../providers/AppProvider";
+import { ErrorState } from "../../components/ui";
 export default function AppRouter() {
   const location = useLocation();
+  const { syncError, retrySync } = useApp();
   useEffect(() => {
     const section =
       location.hash === "#campaigns"
@@ -51,6 +54,14 @@ export default function AppRouter() {
       <a className="skip-link" href="#main">
         Bỏ qua đến nội dung chính
       </a>
+      {syncError && (
+        <div className="container">
+          <ErrorState
+            message="Chưa đồng bộ hết dữ liệu học tập. Dấu trang và lượt làm chờ gửi vẫn được lưu trên thiết bị này."
+            retry={retrySync}
+          />
+        </div>
+      )}
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<Home />} />

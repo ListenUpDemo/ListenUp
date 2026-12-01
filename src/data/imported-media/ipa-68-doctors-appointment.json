@@ -1,0 +1,74 @@
+[
+  {
+    "start": 0.0,
+    "end": 1.26,
+    "speaker": "Audio",
+    "text": "Dr. Appointments."
+  },
+  {
+    "start": 2.36,
+    "end": 3.82,
+    "speaker": "Audio",
+    "text": "When can I see Dr. No?"
+  },
+  {
+    "start": 4.22,
+    "end": 5.6,
+    "speaker": "Audio",
+    "text": "He won't be free until tomorrow."
+  },
+  {
+    "start": 5.92,
+    "end": 6.72,
+    "speaker": "Audio",
+    "text": "Can I make an appointment?"
+  },
+  {
+    "start": 7.24,
+    "end": 9.2,
+    "speaker": "Audio",
+    "text": "Sure. How about tomorrow at 10 o'clock?"
+  },
+  {
+    "start": 9.54,
+    "end": 10.54,
+    "speaker": "Audio",
+    "text": "Can you make it at 9?"
+  },
+  {
+    "start": 11.12,
+    "end": 12.68,
+    "speaker": "Audio",
+    "text": "I'll check to see if he's available."
+  },
+  {
+    "start": 13.4,
+    "end": 15.68,
+    "speaker": "Audio",
+    "text": "I'm sorry, but he's tied up until 10 o'clock."
+  },
+  {
+    "start": 16.14,
+    "end": 17.84,
+    "speaker": "Audio",
+    "text": "Well, can't you squeeze me in somehow?"
+  },
+  {
+    "start": 18.44,
+    "end": 21.02,
+    "speaker": "Audio",
+    "text": "I'm afraid not. How about after lunch?"
+  },
+  {
+    "start": 21.56,
+    "end": 22.76,
+    "speaker": "Audio",
+    "text": "Will 1 o'clock be all right?"
+  },
+  {
+    "start": 23.18,
+    "end": 24.8,
+    "speaker": "Audio",
+    "text": "That's perfect. Thank you."
+  }
+]

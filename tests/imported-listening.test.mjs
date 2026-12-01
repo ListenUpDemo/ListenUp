@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import test from "node:test";
+import lessons from "../src/data/mock/imported-exercises.json" with { type: "json" };
+import { importedTopics } from "../src/data/mock/importedTopic.ts";
+
+const media = new URL("../src/data/imported-media/", import.meta.url);
+
+test("the imported catalog uses each of the 11 archive topics", () => {
+  const topics = new Set(importedTopics.map(({ slug }) => slug));
+  assert.equal(topics.size, 11);
+  assert.deepEqual(new Set(lessons.map(({ topic }) => topic)), topics);
+  assert.equal(lessons.filter(({ topic }) => topic === "cafes").length, 3);
+  assert.equal(
+    lessons.filter(({ topic }) => topic === "transport-and-travel").length,
+    8,
+  );
+});
+
+test("IPA listening lessons have unique IDs and valid answer choices", () => {
+  assert.equal(lessons.length, 43);
+  assert.equal(new Set(lessons.map(({ id }) => id)).size, lessons.length);
+  for (const { id, questions } of lessons) {
+    assert.match(id, /^ipa-[a-z0-9-]+$/);
+    assert.equal(questions.length, 2);
+    for (const { prompt, options, answer, explanation } of questions) {
+      assert.ok(prompt && explanation, id);
+      assert.equal(options.length, 3, id);
+      assert.equal(new Set(options).size, options.length, id);
+      assert.ok(Number.isInteger(answer) && options[answer], id);
+    }
+  }
+});
+
+test(
+  "local MP3s and transcripts match the IPA lesson catalog",
+  {
+    skip: !existsSync(media) && "Local MP3 archive has not been imported",
+  },
+  () => {
+    const audioFiles = readdirSync(media).filter((file) =>
+      file.endsWith(".mp3"),
+    );
+    assert.deepEqual(
+      audioFiles.sort(),
+      lessons.map(({ id }) => `${id}.mp3`).sort(),
+    );
+    for (const { id } of lessons) {
+      assert.ok(statSync(new URL(`${id}.mp3`, media)).size > 0, id);
+      const { duration } = JSON.parse(
+        readFileSync(new URL(`${id}.meta.json`, media)),
+      );
+      const lines = JSON.parse(readFileSync(new URL(`${id}.json`, media)));
+      assert.ok(duration > 0 && lines.length, id);
+      let previousEnd = 0;
+      for (const { start, end, text } of lines) {
+        assert.ok(text.trim(), id);
+        assert.ok(start >= previousEnd && end > start && end <= duration, id);
+        previousEnd = end;
+      }
+    }
+  },
+);

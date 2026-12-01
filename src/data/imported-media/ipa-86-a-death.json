@@ -1,0 +1,92 @@
+[
+  {
+    "start": 0.08,
+    "end": 0.8,
+    "speaker": "Audio",
+    "text": "A death."
+  },
+  {
+    "start": 2.14,
+    "end": 4.2,
+    "speaker": "Audio",
+    "text": "Did you hear about the Smith family?"
+  },
+  {
+    "start": 4.7,
+    "end": 5.84,
+    "speaker": "Audio",
+    "text": "No, what happened?"
+  },
+  {
+    "start": 6.3,
+    "end": 8.28,
+    "speaker": "Audio",
+    "text": "Mrs. Smith passed away this morning."
+  },
+  {
+    "start": 8.68,
+    "end": 9.28,
+    "speaker": "Audio",
+    "text": "That's a shame."
+  },
+  {
+    "start": 9.82,
+    "end": 10.14,
+    "speaker": "Audio",
+    "text": "What from?"
+  },
+  {
+    "start": 10.58,
+    "end": 11.56,
+    "speaker": "Audio",
+    "text": "Heart attack, I think."
+  },
+  {
+    "start": 12.04,
+    "end": 13.22,
+    "speaker": "Audio",
+    "text": "That's a terrible thing."
+  },
+  {
+    "start": 13.5,
+    "end": 18.1,
+    "speaker": "Audio",
+    "text": "Yes, Mrs. Smith went into hospital last night by ambulance and died this morning."
+  },
+  {
+    "start": 18.56,
+    "end": 20.06,
+    "speaker": "Audio",
+    "text": "Had she been suffering from heart disease?"
+  },
+  {
+    "start": 20.58,
+    "end": 20.88,
+    "speaker": "Audio",
+    "text": "Yeah."
+  },
+  {
+    "start": 21.38,
+    "end": 23.98,
+    "speaker": "Audio",
+    "text": "Mrs. Smith had it for five years before she died."
+  },
+  {
+    "start": 24.52,
+    "end": 25.48,
+    "speaker": "Audio",
+    "text": "Did they try surgery?"
+  },
+  {
+    "start": 25.84,
+    "end": 28.02,
+    "speaker": "Audio",
+    "text": "She had two operations, but they weren't effective."
+  },
+  {
+    "start": 28.02,
+    "end": 30.2,
+    "speaker": "Audio",
+    "text": "I feel sorry for Mr. Smith."
+  }
+]

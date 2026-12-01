@@ -1,0 +1,32 @@
+[
+  {
+    "start": 0.05,
+    "end": 7.23,
+    "speaker": "Audio",
+    "text": "operating room. Mrs. Martin, I'm Dr. Thomas. Oh, Doctor, how is he? Well, I'm"
+  },
+  {
+    "start": 7.23,
+    "end": 12.49,
+    "speaker": "Audio",
+    "text": "afraid we'll have to operate. Oh, no, he's always been afraid of operations. Don't"
+  },
+  {
+    "start": 12.49,
+    "end": 18.25,
+    "speaker": "Audio",
+    "text": "worry. If we operate now, he'll be alright. Oh, Doctor, do you really have to? I'm"
+  },
+  {
+    "start": 18.25,
+    "end": 23.43,
+    "speaker": "Audio",
+    "text": "afraid so. He's lost a lot of blood. If we don't operate, he'll die. Oh, please do"
+  },
+  {
+    "start": 23.43,
+    "end": 24.57,
+    "speaker": "Audio",
+    "text": "whatever you have to."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "start": 0.0,
+    "end": 2.32,
+    "speaker": "Audio",
+    "text": "On the phone, a less formal call."
+  },
+  {
+    "start": 3.8,
+    "end": 6.38,
+    "speaker": "Audio",
+    "text": "Good afternoon, Scott and Smith. May I help you?"
+  },
+  {
+    "start": 6.74,
+    "end": 9.42,
+    "speaker": "Audio",
+    "text": "May I speak to Mr. Scott or Mr. Smith, please?"
+  },
+  {
+    "start": 9.8,
+    "end": 12.6,
+    "speaker": "Audio",
+    "text": "I'm sorry, they aren't here right now. Who's calling, please?"
+  },
+  {
+    "start": 13.08,
+    "end": 13.54,
+    "speaker": "Audio",
+    "text": "George Martin."
+  },
+  {
+    "start": 14.28,
+    "end": 15.98,
+    "speaker": "Audio",
+    "text": "Is there any message I can take, Mr. Martin?"
+  },
+  {
+    "start": 16.52,
+    "end": 18.06,
+    "speaker": "Audio",
+    "text": "No, I'll call back later."
+  },
+  {
+    "start": 18.46,
+    "end": 19.94,
+    "speaker": "Audio",
+    "text": "Thank you for calling Scott and Smith."
+  }
+]

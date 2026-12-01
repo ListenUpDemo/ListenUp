@@ -1,0 +1,62 @@
+[
+  {
+    "start": 0.3,
+    "end": 3.08,
+    "speaker": "Audio",
+    "text": "Did you visit Redwood National Park over the weekend?"
+  },
+  {
+    "start": 3.64,
+    "end": 4.98,
+    "speaker": "Audio",
+    "text": "Yes, it was incredible."
+  },
+  {
+    "start": 5.84,
+    "end": 7.18,
+    "speaker": "Audio",
+    "text": "The trees are so tall and majestic."
+  },
+  {
+    "start": 7.98,
+    "end": 8.74,
+    "speaker": "Audio",
+    "text": "Oh, I bet."
+  },
+  {
+    "start": 9.32,
+    "end": 11.78,
+    "speaker": "Audio",
+    "text": "Did you take the guided tour or explore on your own?"
+  },
+  {
+    "start": 12.52,
+    "end": 14.16,
+    "speaker": "Audio",
+    "text": "We decided to explore on our own."
+  },
+  {
+    "start": 14.84,
+    "end": 16.96,
+    "speaker": "Audio",
+    "text": "The map we got at the visitor center was really helpful."
+  },
+  {
+    "start": 17.74,
+    "end": 18.9,
+    "speaker": "Audio",
+    "text": "Were there many people there?"
+  },
+  {
+    "start": 19.62,
+    "end": 20.42,
+    "speaker": "Audio",
+    "text": "Not too many."
+  },
+  {
+    "start": 20.96,
+    "end": 23.36,
+    "speaker": "Audio",
+    "text": "We went early in the morning, so it was pretty peaceful."
+  }
+]

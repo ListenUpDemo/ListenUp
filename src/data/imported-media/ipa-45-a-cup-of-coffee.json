@@ -1,0 +1,92 @@
+[
+  {
+    "start": 0.14,
+    "end": 1.26,
+    "speaker": "Audio",
+    "text": "A cup of coffee."
+  },
+  {
+    "start": 2.66,
+    "end": 4.12,
+    "speaker": "Audio",
+    "text": "Can I get you something to drink?"
+  },
+  {
+    "start": 4.5,
+    "end": 5.52,
+    "speaker": "Audio",
+    "text": "A cup of coffee, please."
+  },
+  {
+    "start": 5.8,
+    "end": 6.78,
+    "speaker": "Audio",
+    "text": "With milk and sugar?"
+  },
+  {
+    "start": 7.18,
+    "end": 8.46,
+    "speaker": "Audio",
+    "text": "A little milk, but no sugar."
+  },
+  {
+    "start": 8.84,
+    "end": 10.34,
+    "speaker": "Audio",
+    "text": "I never drink coffee at night."
+  },
+  {
+    "start": 10.62,
+    "end": 12.22,
+    "speaker": "Audio",
+    "text": "Why not? It keeps me awake."
+  },
+  {
+    "start": 12.9,
+    "end": 13.9,
+    "speaker": "Audio",
+    "text": "What do you drink with supper?"
+  },
+  {
+    "start": 14.5,
+    "end": 16.06,
+    "speaker": "Audio",
+    "text": "Tea. It helps me relax."
+  },
+  {
+    "start": 16.68,
+    "end": 17.44,
+    "speaker": "Audio",
+    "text": "I don't like tea."
+  },
+  {
+    "start": 17.8,
+    "end": 19.3,
+    "speaker": "Audio",
+    "text": "There are so many kinds of tea."
+  },
+  {
+    "start": 19.8,
+    "end": 21.1,
+    "speaker": "Audio",
+    "text": "Maybe you should shop around"
+  },
+  {
+    "start": 21.1,
+    "end": 23.3,
+    "speaker": "Audio",
+    "text": "and try to find one you like,"
+  },
+  {
+    "start": 23.56,
+    "end": 25.3,
+    "speaker": "Audio",
+    "text": "because coffee is bad for you."
+  },
+  {
+    "start": 25.68,
+    "end": 26.56,
+    "speaker": "Audio",
+    "text": "That's a good idea."
+  }
+]

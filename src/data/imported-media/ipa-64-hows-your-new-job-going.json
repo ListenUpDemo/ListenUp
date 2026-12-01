@@ -1,0 +1,74 @@
+[
+  {
+    "start": 0.24,
+    "end": 1.88,
+    "speaker": "Audio",
+    "text": "How's your new job going?"
+  },
+  {
+    "start": 3.14,
+    "end": 6.02,
+    "speaker": "Audio",
+    "text": "Oh Miss Wallace! Long time no see!"
+  },
+  {
+    "start": 6.28,
+    "end": 7.18,
+    "speaker": "Audio",
+    "text": "How are you?"
+  },
+  {
+    "start": 7.56,
+    "end": 9.52,
+    "speaker": "Audio",
+    "text": "Good! Thank you! How's your new job?"
+  },
+  {
+    "start": 9.78,
+    "end": 10.94,
+    "speaker": "Audio",
+    "text": "I started working today."
+  },
+  {
+    "start": 11.56,
+    "end": 12.74,
+    "speaker": "Audio",
+    "text": "How does it seem so far?"
+  },
+  {
+    "start": 13.08,
+    "end": 15.36,
+    "speaker": "Audio",
+    "text": "It's demanding, but I'm happy to be working."
+  },
+  {
+    "start": 15.86,
+    "end": 16.8,
+    "speaker": "Audio",
+    "text": "What's your boss like?"
+  },
+  {
+    "start": 17.14,
+    "end": 20.96,
+    "speaker": "Audio",
+    "text": "He appears to be very thoughtful and kind, but they all do at first."
+  },
+  {
+    "start": 21.58,
+    "end": 23.3,
+    "speaker": "Audio",
+    "text": "I guess we will have to wait and see."
+  },
+  {
+    "start": 23.7,
+    "end": 25.3,
+    "speaker": "Audio",
+    "text": "Well I wish you the best of luck."
+  },
+  {
+    "start": 25.64,
+    "end": 26.7,
+    "speaker": "Audio",
+    "text": "Thanks! Take care!"
+  }
+]

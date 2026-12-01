@@ -1,6 +1,6 @@
 # ListenUp
 
-Ứng dụng luyện nghe và phát âm tiếng Anh qua hành trình của một người Việt mới chuyển đến một nơi xa lạ. Chạy cục bộ với React, TypeScript, Vite, React Router, Tailwind CSS, Lucide và Inter.
+Ứng dụng luyện nghe và phát âm tiếng Anh qua hội thoại đời thường. Chạy cục bộ với React, TypeScript, Vite, React Router, Tailwind CSS, Lucide và Inter.
 
 ## Chạy dự án
 
@@ -19,11 +19,34 @@ npm run build
 npm run preview
 ```
 
-Build được xuất ra dist. Khi đưa lên static hosting, cấu hình SPA fallback về index.html cho route ứng dụng để mở trực tiếp `/practice/...` hoặc `/dashboard`.
+Build được xuất ra `dist`. Khi chưa cấu hình Supabase, các chức năng chạy ở chế độ demo cục bộ.
+
+## Kết nối Supabase Free
+
+1. Tạo một project gói **Free** trong Supabase Dashboard. Chọn Singapore nếu phù hợp với người dùng của bản demo.
+2. Nếu dùng một project mới, chạy [migration khởi tạo](supabase/migrations/20261130104722_listenup.sql), sau đó chạy [migration danh mục IPA](supabase/migrations/20261201150539_sync_ipa_catalog.sql) trong **SQL Editor**. Project ListenUp hiện có đã chạy cả hai.
+3. Trong **Authentication → URL Configuration**, đặt **Site URL** là `http://127.0.0.1:5173/` khi demo cục bộ. Thêm URL này vào **Redirect URLs**. Nếu Vite chạy cổng khác, thêm URL thực tế.
+4. Chép `.env.example` thành `.env.local`. Điền **Project URL** và **Publishable key** lấy từ Supabase vào `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY`. Biến `VITE_*` xuất hiện trong bundle trình duyệt. Dùng publishable key và giữ secret key, `service_role` cùng mật khẩu database ngoài cấu hình frontend.
+5. Chạy lại `npm run dev`. Đăng nhập, lưu một bài và làm bài đầu tiên. Sau đó mở một phiên trình duyệt khác, đăng nhập cùng tài khoản và kiểm tra dấu trang, điểm và bài đã mở.
+
+Nếu bật xác nhận email, tài khoản đăng ký phải xác nhận trước khi đăng nhập. Dịch vụ gửi email tích hợp của Supabase giới hạn người nhận ngoài đội quản lý project. Để demo nhanh, tạo người dùng đã xác nhận trong **Authentication → Users**. Nếu cần trình diễn luồng đăng ký và xác nhận email với người ngoài đội, cấu hình SMTP riêng. [Tài liệu SMTP](https://supabase.com/docs/guides/auth/auth-smtp)
+
+## Chuẩn bị xuất bản
+
+Backend chạy trên **Supabase Free** qua Auth, Data API và hàm PostgreSQL trong migration. Frontend dùng **GitHub Pages** qua workflow `.github/workflows/deploy.yml` hiện có. Bản build chế độ Pages dùng `/ListenUp/` và URL dạng `#/lessons` để tải lại đường dẫn trực tiếp trên static hosting.
+
+1. Chạy migration và kiểm tra với Supabase theo phần trên.
+2. Khi sẵn sàng xuất bản, chọn **GitHub Actions** tại **Settings → Pages** của repo GitHub. Thêm hai biến `VITE_SUPABASE_URL` và `VITE_SUPABASE_PUBLISHABLE_KEY` tại **Settings → Secrets and variables → Actions → Variables**.
+3. Trong Supabase, đặt **Site URL** thành địa chỉ Pages thực tế, chẳng hạn `https://listenupdemo.github.io/ListenUp/`. Thêm chính URL đó vào **Redirect URLs** và giữ URL cục bộ nếu vẫn cần chạy demo trên máy.
+4. Chạy workflow **Deploy ListenUp** từ tab Actions sau khi cập nhật source. Mở URL workflow trả về, kiểm tra đăng nhập, làm bài, tải lại trang kết quả và đăng nhập lại từ một phiên khác. Hai biến Pages có hiệu lực từ lần build tiếp theo.
+
+[Cấu hình GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+Bản trình diễn công khai triển khai từ nhánh `main` bao gồm đầy đủ bộ 43 bài MP3 luyện IPA và transcript. [ListenUp trên GitHub Pages](https://listenupdemo.github.io/ListenUp/)
 
 ## Trải nghiệm mẫu
 
-Trên trang Hành trình, bắt đầu với Picking Up My Suitcase. Hoàn thành bài đang mở để tới bài tiếp theo. Màn hình kết quả của lượt luyện hiển thị bạn học và pet đi đến điểm vừa mở. Bạn cũng có thể luyện trong thư viện hoặc ôn qua bài luyện hằng ngày với các bài đã mở. Mở Ghi chú văn hóa để xem bối cảnh, rồi mở Luyện phát âm tiếng Anh để nghe đoạn mẫu và nhắc lại. Transcript hỗ trợ tua theo từng câu.
+Trên trang Hành trình, bắt đầu với bài đang mở. Hoàn thành bài để tới điểm dừng kế tiếp. Màn hình kết quả hiển thị bạn học và pet đi đến điểm vừa mở. Bạn cũng có thể luyện trong Thư viện hoặc ôn qua bài luyện hằng ngày với các bài đã mở. Transcript hỗ trợ tua theo từng câu.
 
 Năng lượng tối đa 5 và tự hồi 1 điểm sau mỗi 10 phút. Dùng đồ ăn ở cửa hàng để hồi ngay hoặc mang theo để tự dùng một lần khi năng lượng về 0. Từ điển dùng một lượt để giữ năng lượng khi chọn sai. Ở câu thường, bạn được xem đáp án và đi tiếp. Ở câu cuối, hãy thử lại.
 
@@ -31,7 +54,7 @@ Sổ tay cụm từ cộng thêm vàng mỗi câu được tính thưởng và l
 
 Nhánh Git cục bộ `backup/adventure-theme` giữ theme phiêu lưu tại commit `0531a5b`. Bài cũ, dấu trang, tiến độ đã nộp và vật phẩm đã mua vẫn đọc được trên trình duyệt.
 
-Danh mục hiện tại có 6 bài, 18 câu hỏi và 4 chủ đề. WAV có sẵn và dùng một giọng tổng hợp tiếng Anh. Dự án hỗ trợ nghe và nhắc lại thành tiếng. Điểm số dựa trên trắc nghiệm. Sinh lại audio trên Windows có giọng en-US bằng:
+Danh mục dự phòng có 6 bài, 18 câu hỏi và 4 chủ đề. WAV có sẵn và dùng một giọng tổng hợp tiếng Anh. Các bài này có ghi chú văn hóa và đoạn mẫu để nhắc lại thành tiếng. Điểm số dựa trên trắc nghiệm. Sinh lại audio trên Windows có giọng en-US bằng:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-audio.ps1
@@ -39,19 +62,39 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-audio.p
 
 Transcript JSON và mốc của đoạn luyện phát âm được sinh cùng audio, dựa trên độ dài PCM. Font đóng gói từ @fontsource/inter (SIL Open Font License), icon từ lucide-react (ISC); giấy phép nằm trong các package tương ứng.
 
+## Nhập bộ MP3 luyện IPA
+
+Bộ `drive-download-20261201T110024Z-1-001.zip` do người dùng cung cấp có 43 hội thoại. Dùng Python 3.10+ để chép audio nguyên bản từ ZIP và tạo transcript có mốc thời gian bằng Whisper. Lần chạy đầu tải mô hình công khai, sau đó xử lý audio trên máy.
+
+```powershell
+python -m pip install faster-whisper==1.2.1
+python scripts/import-listening.py "C:\Users\ngotr\Downloads\drive-download-20261201T110024Z-1-001.zip"
+npm run dev
+```
+
+Sau khi nhập, mở **Hành trình** hoặc **Bài học** để xem 11 chủ đề chính từ bộ MP3. Bài đầu là *Meeting an Old Friend*. Mỗi bài có một câu nghe hiểu và một câu nhận diện âm, giải thích bằng tiếng Việt. Phiên âm dùng quy ước Anh Mỹ khi cần chỉ rõ giọng. Câu về biến thể nối âm ghi rõ ngữ cảnh nói nhanh. Transcript nhận dạng tự động có thể sai ở tên riêng hoặc từ nói nhanh.
+
+Các MP3 và transcript đã nhập nằm trong `src/data/imported-media/`, được theo dõi trong Git và đóng gói vào bản build GitHub Pages triển khai từ nhánh `main`. Nếu thư mục này chưa có tệp, ứng dụng dùng danh mục dự phòng gồm 6 bài mẫu. Quyền phân phối công khai bộ MP3 từ nguồn người dùng cung cấp chưa được xác nhận chính thức. Supabase lưu mã bài và dữ liệu chấm điểm để đồng bộ dấu trang và lượt làm khi đăng nhập. Dấu trang và lượt IPA từng lưu trên máy được gửi lên khi mở lại đúng tài khoản trong trình duyệt đã làm bài. Khách tiếp tục lưu trên thiết bị.
+
+Nguồn MP3 do người dùng cung cấp là DailyDictation. Trang tải xuống mô tả cách tải audio về máy để nghe. Quyền đăng lại MP3 và transcript trên một website khác chưa được xác nhận. [Trang tải audio DailyDictation](https://dailydictation.com/english-listening-materials-audio-free-download)
+
+Để xem trước bản build cục bộ gồm đủ 43 MP3 và transcript, chạy `npm run build` rồi `npm run preview -- --port 4173 --strictPort`. Bản xem trước mở tại `http://127.0.0.1:4173/` trên máy chạy lệnh.
+
 ## Giới hạn có chủ đích
 
-- Không có backend, tài khoản thật, phân quyền hoặc admin. Form auth chỉ tạo/cập nhật hồ sơ demo cục bộ; mật khẩu không lưu hay gửi đi.
-- Dữ liệu localStorage không đồng bộ thiết bị và có thể mất khi xóa dữ liệu trình duyệt; đây không phải nơi lưu dữ liệu nhạy cảm.
+- Khi đăng nhập qua Supabase, tên hiển thị, mục tiêu, dấu trang và lượt làm đã đồng bộ có thể đọc từ thiết bị khác. Dữ liệu khách chỉ nằm trên thiết bị. Bản nháp, vàng, vật phẩm, năng lượng và tùy chọn trình phát vẫn lưu cục bộ.
+- Phiên Supabase lưu trong `sessionStorage` để tải lại trang trong cùng tab. Mở một phiên trình duyệt khác có thể yêu cầu đăng nhập lại.
+- Đáp án có trong bundle để giữ phản hồi tại chỗ. PostgreSQL tính điểm lưu vào lịch sử. Luật thưởng cục bộ phục vụ demo môn học.
 - Điểm chỉ là số câu đúng trên bộ bài mẫu. Nhãn CEFR chưa được thẩm định chuyên môn.
 - Thời gian dashboard là thời gian làm bài đã nộp, không đo riêng thời gian audio thực phát.
 - Dark mode và mục tiêu học có nhắc tự động chưa triển khai.
-- Production nên dùng MP3/CDN, audio được cấp phép và API lưu tiến độ.
+- Khi mở rộng thư viện, cân nhắc audio được cấp phép và MP3 qua CDN.
 
 ## Tài liệu dự án
 
 - [PROJECT_SPEC.md](PROJECT_SPEC.md): yêu cầu, URL, UI, design tokens, dữ liệu và tiêu chí nghiệm thu.
 - [AGENTS.md](AGENTS.md): quy tắc cho Codex và các agent phát triển tiếp.
 - [TASKS.md](TASKS.md): tiến độ, bằng chứng kiểm tra và các giai đoạn tiếp theo.
+- [docs/DATABASE.md](docs/DATABASE.md): bảng, cột, khóa, quan hệ và phân quyền PostgreSQL.
 
 Test tự động kiểm tra chấm điểm, tìm kiếm, năng lượng, đồ ăn, từ điển, sổ tay, phần thưởng và đồng bộ WAV/transcript. Kết quả kiểm tra trình duyệt được ghi trong TASKS.md.

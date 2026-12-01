@@ -1,6 +1,7 @@
 # Asset ListenUp
 
 - `audio/beginner`, `audio/intermediate`, `audio/advanced`: WAV demo có sẵn. Production ưu tiên MP3 và CDN/object storage.
+- Bộ MP3 do người dùng cung cấp qua ZIP được nhập cục bộ vào `src/data/imported-media/`. Transcript có mốc thời gian từ Whisper. Xem README dự án để tạo lại tài nguyên.
 - `transcripts`: JSON độc lập gồm start/end theo giây, speaker và text. Phải khớp audio cùng ID.
 - `icons`: logo SVG; icon UI dùng Lucide React.
 - `images/illustrations`, `images/thumbnails`, `images/avatars`: chỗ cho asset chính thức; hiện dùng minh họa CSS/SVG và avatar chữ cái.

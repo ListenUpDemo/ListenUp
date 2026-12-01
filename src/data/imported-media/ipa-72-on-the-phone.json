@@ -1,0 +1,68 @@
+[
+  {
+    "start": 0.0,
+    "end": 0.9,
+    "speaker": "Audio",
+    "text": "On the phone."
+  },
+  {
+    "start": 2.06,
+    "end": 5.08,
+    "speaker": "Audio",
+    "text": "Good morning, Scott and Smith Law Office. May I help you?"
+  },
+  {
+    "start": 5.42,
+    "end": 7.52,
+    "speaker": "Audio",
+    "text": "Yes. May I speak to David Waller, please?"
+  },
+  {
+    "start": 7.84,
+    "end": 10.44,
+    "speaker": "Audio",
+    "text": "I'm sorry. He isn't here yet. May I take a message?"
+  },
+  {
+    "start": 10.84,
+    "end": 13.7,
+    "speaker": "Audio",
+    "text": "Yes. Could you ask him to call Marjorie Vail?"
+  },
+  {
+    "start": 14.0,
+    "end": 15.38,
+    "speaker": "Audio",
+    "text": "How do you spell your last name?"
+  },
+  {
+    "start": 15.76,
+    "end": 17.6,
+    "speaker": "Audio",
+    "text": "V-A-L-E."
+  },
+  {
+    "start": 17.86,
+    "end": 20.36,
+    "speaker": "Audio",
+    "text": "What's your phone number? Does Mr. Waller have it?"
+  },
+  {
+    "start": 20.9,
+    "end": 24.86,
+    "speaker": "Audio",
+    "text": "No, he doesn't. It's 680-5290."
+  },
+  {
+    "start": 25.94,
+    "end": 27.54,
+    "speaker": "Audio",
+    "text": "I'm sorry. Could you repeat that?"
+  },
+  {
+    "start": 27.54,
+    "end": 33.34,
+    "speaker": "Audio",
+    "text": "680-5290. I'll give him the message. Thank you. You're welcome."
+  }
+]

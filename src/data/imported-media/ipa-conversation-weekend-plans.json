@@ -1,0 +1,32 @@
+[
+  {
+    "start": 0.3,
+    "end": 3.08,
+    "speaker": "Audio",
+    "text": "It's been raining all week. Any plans for the weekend?"
+  },
+  {
+    "start": 3.66,
+    "end": 8.08,
+    "speaker": "Audio",
+    "text": "I was hoping to go hiking, but it doesn't look promising with this weather. How about you?"
+  },
+  {
+    "start": 8.62,
+    "end": 11.64,
+    "speaker": "Audio",
+    "text": "I had plans to visit the beach, but I might have to cancel too."
+  },
+  {
+    "start": 12.24,
+    "end": 15.36,
+    "speaker": "Audio",
+    "text": "Have you checked the forecast? Any chance it'll clear up?"
+  },
+  {
+    "start": 16.02,
+    "end": 22.32,
+    "speaker": "Audio",
+    "text": "Not really. Looks like we might need to find some indoor activities instead. Maybe we could just watch some movies or read a book."
+  }
+]

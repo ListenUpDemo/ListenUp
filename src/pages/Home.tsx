@@ -40,11 +40,11 @@ export default function Home() {
           <h1>
             Tiếng Anh cho
             <br />
-            <em>cuộc sống mới.</em>
+            <em>mỗi ngày.</em>
           </h1>
           <p>
-            Cùng một người vừa chuyển đến nơi mới nghe hội thoại, tìm hiểu thói
-            quen địa phương và luyện nói theo mẫu.
+            Nghe hội thoại theo từng chủ đề, luyện nhận diện âm và thử sức với
+            các câu hỏi phát âm.
           </p>
           <div className="adventure-actions">
             <a className="btn btn-adventure" href="#campaigns">
@@ -60,7 +60,6 @@ export default function Home() {
           <CharacterPortrait />
           <span className="journey-name">
             <strong>Bạn học</strong>
-            <small>Vừa chuyển đến</small>
           </span>
           {pet && (
             <span className="journey-pet">

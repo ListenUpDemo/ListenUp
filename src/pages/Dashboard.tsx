@@ -78,17 +78,15 @@ export default function Dashboard() {
         <div className="history-list">
           {[...attempts].reverse().map((a) => {
             const lesson = allLessons.find((l) => l.id === a.lessonId);
-            return (
-              <Link
-                className="history-item card"
-                key={a.id}
-                to={`/practice/${a.lessonId}/result?attempt=${a.id}`}
-              >
+            const details = (
+              <>
                 <span className="stat-icon">
                   <Headphones size={20} />
                 </span>
                 <div>
-                  <strong>{lesson?.title || a.lessonId}</strong>
+                  <strong>
+                    {lesson?.title ?? "Bài học trên thiết bị khác"}
+                  </strong>
                   <small>
                     {new Date(a.completedAt).toLocaleString("vi-VN")}
                   </small>
@@ -96,8 +94,21 @@ export default function Dashboard() {
                 <span className="badge level-A1">
                   {a.score}/{a.total} đúng
                 </span>
+              </>
+            );
+            return lesson ? (
+              <Link
+                className="history-item card"
+                key={a.id}
+                to={`/practice/${a.lessonId}/result?attempt=${a.id}`}
+              >
+                {details}
                 <ArrowRight size={17} />
               </Link>
+            ) : (
+              <div className="history-item card" key={a.id}>
+                {details}
+              </div>
             );
           })}
         </div>

@@ -1,0 +1,62 @@
+[
+  {
+    "start": 0.05,
+    "end": 1.61,
+    "speaker": "Audio",
+    "text": "We must be out of them"
+  },
+  {
+    "start": 2.67,
+    "end": 8.11,
+    "speaker": "Audio",
+    "text": "Hi, sorry. I'm late. I missed the bus. Oh, that's okay. I had time to clean up before you came"
+  },
+  {
+    "start": 8.11,
+    "end": 13.07,
+    "speaker": "Audio",
+    "text": "You don't look very good. I must be getting a cold. I've been sneezing all day"
+  },
+  {
+    "start": 14.43,
+    "end": 20.95,
+    "speaker": "Audio",
+    "text": "Bless you. Thank you. You must be getting a cold. Why don't you go lie down? I'll bring you some aspirin"
+  },
+  {
+    "start": 21.53,
+    "end": 26.87,
+    "speaker": "Audio",
+    "text": "I don't see any aspirin in the medicine cabinet. We must be out of them. I'll go to the drugstore"
+  },
+  {
+    "start": 26.87,
+    "end": 26.99,
+    "speaker": "Audio",
+    "text": "Sure."
+  },
+  {
+    "start": 27.25,
+    "end": 28.43,
+    "speaker": "Audio",
+    "text": "Is there anything else we need?"
+  },
+  {
+    "start": 28.87,
+    "end": 29.71,
+    "speaker": "Audio",
+    "text": "Could you get some?"
+  },
+  {
+    "start": 30.25,
+    "end": 30.69,
+    "speaker": "Audio",
+    "text": "A shoe!"
+  },
+  {
+    "start": 31.13,
+    "end": 33.97,
+    "speaker": "Audio",
+    "text": "I don't know if they sell a shoe here, but I'll check."
+  }
+]

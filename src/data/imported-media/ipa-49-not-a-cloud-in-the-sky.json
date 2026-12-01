@@ -1,0 +1,74 @@
+[
+  {
+    "start": 0.0,
+    "end": 1.22,
+    "speaker": "Audio",
+    "text": "Not a cloud in the sky."
+  },
+  {
+    "start": 2.24,
+    "end": 3.84,
+    "speaker": "Audio",
+    "text": "What a beautiful day!"
+  },
+  {
+    "start": 4.34,
+    "end": 6.3,
+    "speaker": "Audio",
+    "text": "Yes, there's not a cloud in the sky."
+  },
+  {
+    "start": 6.82,
+    "end": 7.44,
+    "speaker": "Audio",
+    "text": "What's the temperature?"
+  },
+  {
+    "start": 7.96,
+    "end": 8.96,
+    "speaker": "Audio",
+    "text": "It's 70 degrees."
+  },
+  {
+    "start": 9.6,
+    "end": 10.46,
+    "speaker": "Audio",
+    "text": "I love October."
+  },
+  {
+    "start": 11.14,
+    "end": 11.38,
+    "speaker": "Audio",
+    "text": "Me too."
+  },
+  {
+    "start": 11.76,
+    "end": 13.8,
+    "speaker": "Audio",
+    "text": "It's not too hot and not too cold."
+  },
+  {
+    "start": 14.2,
+    "end": 15.68,
+    "speaker": "Audio",
+    "text": "Fall is my favorite season."
+  },
+  {
+    "start": 16.18,
+    "end": 16.46,
+    "speaker": "Audio",
+    "text": "Mine too!"
+  },
+  {
+    "start": 16.94,
+    "end": 18.46,
+    "speaker": "Audio",
+    "text": "The weather is almost perfect."
+  },
+  {
+    "start": 19.2,
+    "end": 21.4,
+    "speaker": "Audio",
+    "text": "And the leaves are very pretty when they change colors."
+  }
+]

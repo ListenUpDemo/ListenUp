@@ -71,7 +71,7 @@ export default function Practice({
       />
     );
   }
-  return expedition ? (
+  return expedition?.stages.length ? (
     <ExpeditionPage
       key={runKey(expedition)}
       expedition={expedition}
@@ -80,7 +80,11 @@ export default function Practice({
   ) : (
     <EmptyState
       title="Không tìm thấy bài luyện"
-      description="Hãy chọn một chủ đề hoặc một bài trong thư viện."
+      description={
+        expedition?.kind === "daily"
+          ? "Tài nguyên của lượt luyện hôm nay không có trên thiết bị này."
+          : "Hãy chọn một chủ đề hoặc một bài trong thư viện."
+      }
       action={
         <Link className="btn btn-primary" to="/">
           Về hành trình
@@ -176,7 +180,9 @@ function ExpeditionPage({
         <section className="card expedition-panel">
           <h2>Chuẩn bị luyện tập</h2>
           <CharacterReaction>
-            Cùng mình nghe hội thoại, nghe mẫu phát âm rồi nhắc lại thành tiếng.
+            {expedition.stages[0].lesson.pronunciation
+              ? "Cùng mình nghe hội thoại, nghe mẫu phát âm rồi nhắc lại thành tiếng."
+              : "Nghe hội thoại rồi chọn đáp án. Bạn có thể tua lại những đoạn cần nghe thêm."}
           </CharacterReaction>
           <p>
             {expedition.stages.length} câu hỏi · {STAGE_COINS} vàng mỗi câu ·

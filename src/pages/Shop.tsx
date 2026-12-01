@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { lessons } from "../data/mock/lessons";
+import { allLessons } from "../data/mock/lessons";
 import {
   Check,
   Coins,
@@ -38,7 +38,7 @@ export default function Shop() {
   const { adventure, act, masteredTopics, notify } = useApp();
   const [slot, setSlot] = useState<Slot>("potion");
   const unlocked = masteredTopics.length;
-  const notebook = lessons.filter((lesson) =>
+  const notebook = allLessons.filter((lesson) =>
     adventure.notebookLessonIds?.includes(lesson.id),
   );
   const { health } = settleHealth(adventure, useAdventureClock());

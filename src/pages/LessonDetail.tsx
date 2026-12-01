@@ -11,6 +11,7 @@ import {
   LockKeyhole,
 } from "lucide-react";
 import { allLessons, allTopics, lessons } from "../data/mock/lessons";
+import { isImportedLesson } from "../data/mock/importedTopic";
 import {
   LessonArt,
   LevelBadge,
@@ -22,7 +23,8 @@ import { useApp } from "../app/providers/AppProvider";
 export default function LessonDetail() {
   const { slug } = useParams();
   const lesson = allLessons.find((l) => l.slug === slug);
-  const { bookmarks, toggleBookmark, attempts, journey } = useApp();
+  const { bookmarks, toggleBookmark, savingBookmark, attempts, journey } =
+    useApp();
   if (!lesson)
     return (
       <EmptyState
@@ -37,6 +39,7 @@ export default function LessonDetail() {
     );
   const completed = attempts.some((a) => a.lessonId === lesson.id);
   const locked = journey.lockedLessons.has(lesson.id);
+  const imported = isImportedLesson(lesson.id);
   return (
     <div className="container page-content">
       <Link className="back-link" to="/lessons">
@@ -65,7 +68,7 @@ export default function LessonDetail() {
             </span>
             <span>
               <FileText size={18} />
-              Có transcript
+              {imported ? "Transcript tự động" : "Có transcript"}
             </span>
           </div>
           <p className="eyebrow">
@@ -84,6 +87,7 @@ export default function LessonDetail() {
             )}
             <Button
               variant="secondary"
+              disabled={savingBookmark}
               onClick={() => toggleBookmark(lesson.id)}
               aria-pressed={bookmarks.includes(lesson.id)}
             >
@@ -92,7 +96,9 @@ export default function LessonDetail() {
             </Button>
           </div>
           <small className="muted">
-            Audio giọng tổng hợp tiếng Anh · Nội dung mẫu của ListenUp
+            {imported
+              ? "Audio từ bộ MP3 đã nhập · Dấu trang và kết quả lưu trên thiết bị"
+              : "Audio giọng tổng hợp tiếng Anh · Nội dung mẫu của ListenUp"}
           </small>
         </div>
         <LessonArt lesson={lesson} big />
@@ -110,7 +116,7 @@ export default function LessonDetail() {
           <div>
             <ListChecks />
             <h3>
-              {lesson.pronunciation
+              {lesson.pronunciation || imported
                 ? "Nghe và nhận diện âm"
                 : "Kiểm tra khả năng hiểu"}
             </h3>
@@ -144,7 +150,10 @@ export default function LessonDetail() {
         </Link>
       </div>
       <div className="lesson-grid">
-        {lessons
+        {(imported
+          ? lessons.filter((item) => item.topic === lesson.topic)
+          : lessons
+        )
           .filter((l) => l.id !== lesson.id)
           .slice(0, 3)
           .map((l) => (

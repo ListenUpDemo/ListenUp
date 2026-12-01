@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.24,
+    "end": 1.8,
+    "speaker": "Audio",
+    "text": "Did you take the bus to work today?"
+  },
+  {
+    "start": 2.34,
+    "end": 5.7,
+    "speaker": "Audio",
+    "text": "Yes, I did. It was on time today. How about you?"
+  },
+  {
+    "start": 6.22,
+    "end": 9.72,
+    "speaker": "Audio",
+    "text": "I took the subway. It was a bit crowded, but faster than the bus."
+  },
+  {
+    "start": 10.34,
+    "end": 13.14,
+    "speaker": "Audio",
+    "text": "Do you think you'll keep using the subway or try the bus sometime?"
+  },
+  {
+    "start": 13.82,
+    "end": 17.08,
+    "speaker": "Audio",
+    "text": "I'm not sure. The subway is faster, but the bus has nice views."
+  },
+  {
+    "start": 17.84,
+    "end": 20.42,
+    "speaker": "Audio",
+    "text": "I understand. Both have good and bad points."
+  }
+]

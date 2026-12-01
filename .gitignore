@@ -1,5 +1,10 @@
 node_modules/
 dist/
 *.local
+.env
+.env.*
+!.env.example
 test-results/
 *.tsbuildinfo
+supabase/.temp/
+.vscode/

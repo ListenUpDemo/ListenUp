@@ -14,10 +14,11 @@ export default function Lessons() {
   const navigate = useNavigate();
   const topic = topics.find((t) => t.slug === slug);
   const [params, setParams] = useSearchParams();
+  const selectedTopic = topics.find(({ slug }) => slug === params.get("topic"));
   const filters = {
     search: params.get("q") || "",
     level: params.get("level") || "",
-    topic: topic?.slug || params.get("topic") || "",
+    topic: topic?.slug || selectedTopic?.slug || "",
   };
   const filtered = lessons.filter(
     (l) =>
@@ -77,7 +78,7 @@ export default function Lessons() {
       />
       <div className="results-label">
         <strong>{filtered.length} bài học</strong>
-        <span>Audio mẫu · Có transcript & bài tập</span>
+        <span>Có audio, transcript và bài tập</span>
       </div>
       {filtered.length ? (
         <div className="lesson-grid">

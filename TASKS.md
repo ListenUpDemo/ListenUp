@@ -1,6 +1,63 @@
 # Công việc và tiến độ ListenUp
 
-Cập nhật 28/11/2026. Phạm vi hiện tại là frontend luyện tiếng Anh chạy cục bộ. Đặc tả đầy đủ nằm trong PROJECT_SPEC.md. Quy tắc phát triển nằm trong AGENTS.md.
+Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu hình Supabase cho báo cáo môn học. Đặc tả đầy đủ nằm trong PROJECT_SPEC.md. Quy tắc phát triển nằm trong AGENTS.md.
+
+## Bộ hội thoại luyện IPA · 01/12/2026
+
+### Đã triển khai
+
+- Nhập 43 MP3 nguyên bản từ ZIP do người dùng cung cấp và tạo transcript có mốc thời gian bằng Whisper chạy cục bộ.
+- Dùng 11 nhóm thư mục trong ZIP làm chủ đề chính ở Hành trình, Thư viện, gợi ý học và bài luyện hằng ngày. Mỗi bài có một câu nghe hiểu và một câu phát âm dựa trên từ hoặc cụm từ trong hội thoại, tổng cộng 86 câu. Các câu IPA bao gồm nguyên âm đơn, nguyên âm đôi, nối âm, đồng hóa và âm yếu.
+- Mỗi bài MP3 là một điểm dừng. Lượt đang làm dùng chung giữa Hành trình và Thư viện. Bài mẫu trước đây vẫn mở qua lịch sử, dấu trang hoặc đường dẫn bài đã lưu.
+- Các bài dùng luồng luyện hiện có. Dấu trang và lượt làm đồng bộ với Supabase khi đăng nhập. Dữ liệu IPA từng lưu cục bộ được gửi lại khi mở lại đúng tài khoản trên trình duyệt cũ.
+
+### Đã kiểm chứng
+
+- `npm test` đạt 27/27. `npm run build` thành công. Bản build chế độ Pages đã được cập nhật để đóng gói đủ 43 MP3 và transcript của bộ IPA từ `src/data/imported-media/`.
+- Chromium xác nhận thư viện có 43 bài và lộ trình có 11 nhóm, bộ lọc Đi lại và du lịch trả 8 bài. Hoàn thành *Meeting an Old Friend* từ hai đường vào dùng chung một lượt, tua MP3 từ transcript, giữ kết quả 2/2 sau khi tải lại và mở đúng bài kế tiếp. Bài luyện hằng ngày dùng MP3. Trang chủ, Thư viện và Lộ trình không tràn ngang ở 360, 768 và 1280 px.
+- Đối chiếu 43 MP3 với nội dung trong ZIP theo từng byte. Kiểm tra mốc thời gian transcript trong phạm vi thời lượng audio.
+- Chromium mở đủ 43 bài từ bộ lọc, giữ dấu trang sau khi tải lại, phát MP3 và tua từ transcript tới 11,96 giây. Hoàn thành *Would You Call Me?* với 2/2 câu đúng và mở lại được kết quả sau khi tải lại trang.
+- Không tràn ngang ở thư viện, trang luyện và kết quả tại viewport 360, 768 và 1280 px.
+- Migration `20261201150539_sync_ipa_catalog.sql` đã áp dụng trên Supabase. Truy vấn cloud xác nhận đủ 43 bài và 86 câu IPA, lưu được dấu trang, chấm 2/2, gửi lại không trùng và cách ly dữ liệu giữa hai tài khoản. Dữ liệu kiểm tra đã rollback.
+- Chrome với API mô phỏng xác nhận gửi lại dấu trang IPA sau lỗi, gửi lượt cũ và lượt mới, xem dấu trang và lịch sử trong phiên mới. Đã kiểm tra phát MP3, tua theo transcript, tải lại kết quả và bố cục kết quả 360, 768, 1280 px.
+
+### Còn lại
+
+- Transcript tự động chưa được đối chiếu thủ công từng lời thoại. Quyền phân phối công khai bộ MP3 DailyDictation chưa được xác nhận chính thức (đã đóng gói vào bản build Pages theo yêu cầu triển khai trên `main`).
+
+## Backend Supabase và cấu hình triển khai
+
+### Đã triển khai trong mã nguồn
+
+- Supabase Auth cho đăng ký, đăng nhập và đăng xuất. Chế độ demo vẫn dùng được nếu chưa cấu hình Supabase.
+- Migration PostgreSQL tạo hồ sơ, dấu trang, lượt làm, danh mục bài và câu hỏi dùng để tính điểm. RLS giới hạn truy cập theo tài khoản. Hàm gửi lượt chỉ nhận đáp án và thông tin thời gian, tự tính điểm và xử lý gửi lặp theo ID.
+- Đồng bộ tên hiển thị, mục tiêu, dấu trang và lượt làm. Tiến độ lấy từ kết quả đã lưu. Lượt làm gửi lỗi được giữ trên trình duyệt để thử lại.
+- GitHub Pages đọc biến Supabase lúc build. README ghi cách áp dụng migration, cấu hình Auth và triển khai frontend. [Từ điển dữ liệu](docs/DATABASE.md) liệt kê bảng, cột, khóa và quyền.
+
+### Đã kiểm chứng cục bộ
+
+- `npm test` đạt 24/24. `npm run build` và build chế độ GitHub Pages thành công.
+- Migration chạy trên PostgreSQL cục bộ nhúng. Đã kiểm tra chỉ số đáp án 0, từ chối bài thiếu câu hoặc lựa chọn sai phạm vi, gửi lại cùng ID và cách ly dữ liệu giữa hai tài khoản.
+- Chrome chạy bản build Pages với API mô phỏng. Đã kiểm tra đăng ký và đường dẫn xác nhận, đăng nhập, hồ sơ, dấu trang qua tải lại, audio và tua bằng transcript, luyện nghe → kết quả, gửi lại sau lỗi, lấy lịch sử trong phiên trình duyệt mới và hiển thị ở 360, 768, 1280px.
+
+### Đã triển khai và kiểm chứng trên Supabase Free
+
+- Project ListenUp chạy ở Singapore. Migration `20261130104722_listenup.sql` có trong lịch sử cloud. Đã xác nhận 5 bảng có RLS và danh mục có 12 bài, 38 câu.
+- Truy vấn cloud xác nhận chấm đáp án có chỉ số 0, từ chối lượt thiếu câu, giữ nguyên kết quả khi gửi lại và cách ly dữ liệu giữa hai tài khoản. Dữ liệu kiểm tra đã được rollback.
+- Kiểm tra HTTP xác nhận dịch vụ Auth bật đăng nhập qua email và Data API trả 401 khi khách đọc lượt làm.
+- Supabase Advisors báo mức thông tin về hai bảng nội bộ có RLS mặc định chặn truy cập và các chỉ mục chưa được dùng trên cơ sở dữ liệu mới.
+
+### Còn lại
+
+- Kiểm tra đăng nhập và xác nhận email với tài khoản demo trên dịch vụ Auth thật.
+- Cấu hình URL xác nhận email cho môi trường công khai và kiểm tra bằng tài khoản demo thật.
+- Khôi phục mật khẩu, quản lý nội dung và đồng bộ vàng, vật phẩm, năng lượng chưa triển khai.
+
+### Bản demo công khai · 01/12/2026
+
+- Bản build trước đây từ nhánh `codex/listenup-demo` dùng bài mẫu WAV (không gồm MP3 và transcript IPA). [Bản demo](https://listenupdemo.github.io/ListenUp/) · [Lần chạy triển khai cũ](https://github.com/ListenUpDemo/ListenUp/actions/runs/46676451981)
+- Chrome kiểm tra trang đăng nhập, dấu trang ở chế độ khách, phát audio, tua transcript, làm bài, tải lại kết quả và hiển thị ở 360 px trên bản công khai cũ.
+- Sau khi cập nhật `vite.config.ts` và `.gitignore`, nhánh `main` triển khai GitHub Pages gồm đủ 43 MP3 và 43 transcript IPA cùng các migration Supabase. Quyền phân phối công khai bộ DailyDictation vẫn chưa được xác nhận chính thức.
 
 ## Hành trình
 
@@ -146,12 +203,10 @@ Chưa chạy bộ E2E lặp lại tự động, screen reader, audit WCAG đầy
 - [ ] Chuẩn hóa API client/repository, loading/error theo API; thêm pagination khi thư viện lớn.
 - [ ] Cấu hình SPA fallback, caching và kiểm tra deep link tại môi trường hosting được chọn.
 
-### 7. Backend và tài khoản thật
+### 7. Mở rộng backend sau bản báo cáo
 
-- [ ] Chọn Node.js hoặc Python, thiết kế API và PostgreSQL.
-- [ ] Xác thực, phiên đăng nhập, đăng ký thật, khôi phục mật khẩu và phân quyền.
-- [ ] Lưu và đồng bộ profile/bookmarks/attempts/progress theo người dùng.
-- [ ] Không dựa vào frontend/localStorage để phân quyền hoặc bảo vệ đáp án.
+- [ ] Thêm khôi phục mật khẩu và xác nhận email trên môi trường sử dụng thật.
+- [ ] Chuyển nội dung câu hỏi và kiểm tra luật thưởng sang máy chủ nếu cần chống gian lận.
 - [ ] Object storage/CDN cho audio, ảnh và transcript; quản lý quyền truy cập nếu cần.
 - [ ] Chốt retention dữ liệu, quyền riêng tư, export/xóa tài khoản và backup theo yêu cầu sản phẩm.
 

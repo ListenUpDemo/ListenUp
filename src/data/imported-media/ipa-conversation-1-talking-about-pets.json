@@ -1,0 +1,44 @@
+[
+  {
+    "start": 0.3,
+    "end": 1.96,
+    "speaker": "Audio",
+    "text": "Do you have any pets at home?"
+  },
+  {
+    "start": 2.66,
+    "end": 6.12,
+    "speaker": "Audio",
+    "text": "Yes, I have a dog and a cat. They're both really friendly."
+  },
+  {
+    "start": 6.62,
+    "end": 9.0,
+    "speaker": "Audio",
+    "text": "That sounds nice. What are their names?"
+  },
+  {
+    "start": 9.8,
+    "end": 12.44,
+    "speaker": "Audio",
+    "text": "The dog's name is Max and the cat's name is Whiskers."
+  },
+  {
+    "start": 12.94,
+    "end": 13.9,
+    "speaker": "Audio",
+    "text": "Do you have any pets?"
+  },
+  {
+    "start": 14.52,
+    "end": 18.8,
+    "speaker": "Audio",
+    "text": "Not right now, but I used to have a turtle named Tiny. He was really cute."
+  },
+  {
+    "start": 19.44,
+    "end": 23.48,
+    "speaker": "Audio",
+    "text": "Turtles are great. They don't need too much attention but are still fun to watch."
+  }
+]

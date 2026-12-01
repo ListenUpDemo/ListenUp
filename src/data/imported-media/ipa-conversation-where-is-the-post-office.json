@@ -1,0 +1,26 @@
+[
+  {
+    "start": 0.5,
+    "end": 4.76,
+    "speaker": "Audio",
+    "text": "Excuse me. I'm trying to find the nearest post office. Can you help me?"
+  },
+  {
+    "start": 5.1,
+    "end": 16.9,
+    "speaker": "Audio",
+    "text": "Sure. It's not far from here. Just go straight down this road for about three blocks. You will see a bakery on your right. The post office is right next to it. You can't miss it."
+  },
+  {
+    "start": 17.48,
+    "end": 19.52,
+    "speaker": "Audio",
+    "text": "Thank you. Do you know what time it closes?"
+  },
+  {
+    "start": 20.24,
+    "end": 25.04,
+    "speaker": "Audio",
+    "text": "I think it closes at 5 p.m. You should have plenty of time if you go now."
+  }
+]

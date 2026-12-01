@@ -11,6 +11,8 @@ import {
   SearchX,
   AlertCircle,
   LockKeyhole,
+  Phone,
+  ShoppingBag,
 } from "lucide-react";
 import type {
   ButtonHTMLAttributes,
@@ -79,6 +81,8 @@ export function TopicIcon({
         sun: Sun,
         book: BookOpen,
         laptop: Laptop,
+        phone: Phone,
+        bag: ShoppingBag,
       } as Record<string, typeof Coffee>
     )[name] || Headphones;
   return <Icon size={size} strokeWidth={1.7} />;

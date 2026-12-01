@@ -1,0 +1,985 @@
+[
+  {
+    "id": "ipa-conversation-meeting-an-old-friend",
+    "topic": "catching-up",
+    "title": "Meeting an Old Friend",
+    "description": "Gặp lại bạn cũ sau nhiều năm.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "How long has it been since the friends last saw each other?",
+        "options": ["Almost five years", "Almost two years", "About ten years"],
+        "answer": 0,
+        "explanation": "Hai người nói đã gần năm năm kể từ lần gặp cuối."
+      },
+      {
+        "prompt": "Which vowel do you hear in “five”?",
+        "options": ["/eɪ/", "/aɪ/", "/ɪ/"],
+        "answer": 1,
+        "explanation": "Five có nguyên âm đôi /aɪ/ như price."
+      }
+    ]
+  },
+  {
+    "id": "ipa-64-hows-your-new-job-going",
+    "topic": "jobs",
+    "title": "How’s Your New Job Going?",
+    "description": "Hỏi thăm bạn về ngày đầu ở chỗ làm mới.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "How does the speaker describe the job so far?",
+        "options": ["Boring", "Demanding", "Easy"],
+        "answer": 1,
+        "explanation": "Người nói dùng từ demanding để mô tả công việc đòi hỏi nhiều nỗ lực."
+      },
+      {
+        "prompt": "Which vowel do you hear in “take”?",
+        "options": ["/aɪ/", "/æ/", "/eɪ/"],
+        "answer": 2,
+        "explanation": "Take có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  },
+  {
+    "id": "ipa-78-buying-a-present-in-a-jewellers-shop",
+    "topic": "shopping",
+    "title": "Buying a Present in a Jeweller’s Shop",
+    "description": "Chọn quà kỷ niệm ngày cưới ở tiệm trang sức.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What stone is in the necklace the customer likes?",
+        "options": ["A diamond", "An emerald", "A ruby"],
+        "answer": 2,
+        "explanation": "Người bán nói viên đá trên sợi dây chuyền là ruby."
+      },
+      {
+        "prompt": "Which vowel do you hear in “gold”?",
+        "options": ["/oʊ/", "/aʊ/", "/ɔɪ/"],
+        "answer": 0,
+        "explanation": "Gold có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ, cùng nhóm với goat."
+      }
+    ]
+  },
+  {
+    "id": "ipa-67-we-must-be-out-of-them",
+    "topic": "everyday-problems",
+    "title": "We Must Be Out of Them",
+    "description": "Tìm thuốc khi một người có dấu hiệu cảm lạnh.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "Which medicine is missing from the cabinet?",
+        "options": ["Aspirin", "Cough syrup", "Cold tablets"],
+        "answer": 0,
+        "explanation": "Người nói tìm aspirin trong tủ thuốc nhưng không thấy."
+      },
+      {
+        "prompt": "Which vowel do you hear in “down”?",
+        "options": ["/oʊ/", "/aʊ/", "/eɪ/"],
+        "answer": 1,
+        "explanation": "Down có nguyên âm đôi /aʊ/ như mouth."
+      }
+    ]
+  },
+  {
+    "id": "ipa-65-we-eat-a-lot",
+    "topic": "everyday-problems",
+    "title": "We Eat a Lot",
+    "description": "Tìm chìa khóa rồi bàn việc đi siêu thị.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "Where were the car keys?",
+        "options": [
+          "Beside the front door",
+          "On top of the TV",
+          "Inside a shopping bag"
+        ],
+        "answer": 1,
+        "explanation": "Chìa khóa nằm trên nóc TV."
+      },
+      {
+        "prompt": "Which vowel do you hear in “eat”?",
+        "options": ["/ɪ/", "/ɛ/", "/iː/"],
+        "answer": 2,
+        "explanation": "Eat có âm /iː/ như sheep. So sánh với it có /ɪ/ như ship."
+      }
+    ]
+  },
+  {
+    "id": "ipa-75-a-cashier",
+    "topic": "jobs",
+    "title": "A Cashier",
+    "description": "Trò chuyện về công việc thu ngân.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "Where does the cashier work?",
+        "options": ["At a bank", "At a hotel", "At a supermarket"],
+        "answer": 2,
+        "explanation": "Người nói làm thu ngân ở một siêu thị."
+      },
+      {
+        "prompt": "Which vowel do you hear in the first syllable of “cashier”?",
+        "options": ["/æ/", "/ʌ/", "/ɑ/"],
+        "answer": 0,
+        "explanation": "Âm tiết đầu của cashier có /æ/, như cat."
+      }
+    ]
+  },
+  {
+    "id": "ipa-42-would-you-call-me",
+    "topic": "phone-calls",
+    "title": "Would You Call Me?",
+    "description": "Nhờ gọi điện đánh thức để chuẩn bị sinh nhật.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What time does the speaker ask to be called?",
+        "options": [
+          "Six in the morning",
+          "Seven in the morning",
+          "Six in the evening"
+        ],
+        "answer": 0,
+        "explanation": "Người nói nhờ gọi điện lúc sáu giờ sáng."
+      },
+      {
+        "prompt": "In fast speech, what sound can /d/ and /j/ form in “would you”?",
+        "options": ["/tʃ/", "/dʒ/", "/z/"],
+        "answer": 1,
+        "explanation": "Trong lời nói nhanh, /d/ và /j/ có thể nhập thành /dʒ/, như phụ âm đầu của job."
+      }
+    ]
+  },
+  {
+    "id": "ipa-55-is-she-single",
+    "topic": "enquiries",
+    "title": "Is She Single?",
+    "description": "Hỏi về người họ hàng nhân dịp sinh nhật.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "How old is Kathy?",
+        "options": ["Twenty", "Twenty-four", "Thirty-four"],
+        "answer": 1,
+        "explanation": "Kathy 24 tuổi."
+      },
+      {
+        "prompt": "Which vowel do you hear in “age”?",
+        "options": ["/aɪ/", "/ɛ/", "/eɪ/"],
+        "answer": 2,
+        "explanation": "Age có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  },
+  {
+    "id": "ipa-89-how-have-you-been",
+    "topic": "catching-up",
+    "title": "How Have You Been?",
+    "description": "Hỏi thăm chuyến đi Toronto và chuyện gia đình.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What sporting event did Raymond see in Toronto?",
+        "options": [
+          "A hockey game",
+          "A tennis match",
+          "A Blue Jays baseball game"
+        ],
+        "answer": 2,
+        "explanation": "Raymond kể đã xem Toronto Blue Jays thi đấu ở Skydome."
+      },
+      {
+        "prompt": "Which vowel do you hear in “game”?",
+        "options": ["/eɪ/", "/aɪ/", "/æ/"],
+        "answer": 0,
+        "explanation": "Game có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  },
+  {
+    "id": "ipa-conversation-weekend-plans",
+    "topic": "making-plans",
+    "title": "Weekend Plans",
+    "description": "Đổi kế hoạch cuối tuần vì trời mưa.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What outdoor activity did the first speaker hope to do?",
+        "options": ["Go hiking", "Play tennis", "Go swimming"],
+        "answer": 0,
+        "explanation": "Người nói dự định đi bộ đường dài, nhưng thời tiết có vẻ bất lợi."
+      },
+      {
+        "prompt": "Which vowel do you hear in “beach”?",
+        "options": ["/ɪ/", "/iː/", "/ɛ/"],
+        "answer": 1,
+        "explanation": "Beach có âm /iː/ như sheep. So sánh với /ɪ/ trong bit."
+      }
+    ]
+  },
+  {
+    "id": "ipa-conversation-bad-room-service",
+    "topic": "everyday-problems",
+    "title": "Bad Room Service",
+    "description": "Báo lễ tân về phòng chưa được dọn.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What else do the guests want to remind the front desk about?",
+        "options": ["Clean towels", "Extra pillows", "A dinner order"],
+        "answer": 1,
+        "explanation": "Hai người muốn nhắc lễ tân về gối bổ sung đã yêu cầu từ sáng."
+      },
+      {
+        "prompt": "In fast speech, what sound can /d/ and /j/ form at the start of “did you notice”?",
+        "options": ["/tʃ/", "/s/", "/dʒ/"],
+        "answer": 2,
+        "explanation": "Trong lời nói nhanh, /d/ cuối did và /j/ đầu you có thể nhập thành /dʒ/."
+      }
+    ]
+  },
+  {
+    "id": "ipa-49-not-a-cloud-in-the-sky",
+    "topic": "weather",
+    "title": "Not a Cloud in the Sky",
+    "description": "Trò chuyện về ngày thu trời quang.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "Which season does the speaker say is their favorite?",
+        "options": ["Winter", "Spring", "Fall"],
+        "answer": 2,
+        "explanation": "Người nói thích mùa thu nhất và nhắc đến lá đổi màu."
+      },
+      {
+        "prompt": "Which vowel do you hear in “cloud”?",
+        "options": ["/aʊ/", "/oʊ/", "/ɔɪ/"],
+        "answer": 0,
+        "explanation": "Cloud có nguyên âm đôi /aʊ/ như mouth."
+      }
+    ]
+  },
+  {
+    "id": "ipa-34-a-lazy-boy",
+    "topic": "everyday-problems",
+    "title": "A Lazy Boy",
+    "description": "Bàn cách hỗ trợ Harry học ở trường.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What help do the speakers consider for Harry?",
+        "options": [
+          "Getting him a tutor",
+          "Moving him to another school",
+          "Giving him a new phone"
+        ],
+        "answer": 0,
+        "explanation": "Hai người cân nhắc tìm gia sư cho Harry."
+      },
+      {
+        "prompt": "Which vowel do you hear in “boy”?",
+        "options": ["/aɪ/", "/ɔɪ/", "/eɪ/"],
+        "answer": 1,
+        "explanation": "Boy có nguyên âm đôi /ɔɪ/ như choice."
+      }
+    ]
+  },
+  {
+    "id": "ipa-62-a-plane-reservation",
+    "topic": "transport-and-travel",
+    "title": "A Plane Reservation",
+    "description": "Xác nhận chuyến bay và giờ làm thủ tục.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "How early should the passenger check in?",
+        "options": [
+          "Two hours before the flight",
+          "An hour before the flight",
+          "Thirty minutes before the flight"
+        ],
+        "answer": 1,
+        "explanation": "Nhân viên dặn làm thủ tục trước giờ bay một tiếng."
+      },
+      {
+        "prompt": "What is the first vowel in “hour”?",
+        "options": ["/oʊ/", "/eɪ/", "/aʊ/"],
+        "answer": 2,
+        "explanation": "Hour bắt đầu bằng nguyên âm đôi /aʊ/ như mouth. Âm /h/ không được phát ra."
+      }
+    ]
+  },
+  {
+    "id": "ipa-48-on-sale",
+    "topic": "shopping",
+    "title": "On Sale",
+    "description": "Hỏi giá một chiếc áo khoác đang giảm giá.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "How much did the coat cost?",
+        "options": ["Eighteen dollars", "Ninety dollars", "Eighty dollars"],
+        "answer": 2,
+        "explanation": "Chiếc áo khoác mua trong đợt giảm giá có giá 80 đô la."
+      },
+      {
+        "prompt": "Which vowel do you hear in “coat”?",
+        "options": ["/oʊ/", "/aʊ/", "/ɔɪ/"],
+        "answer": 0,
+        "explanation": "Coat có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ, như goat."
+      }
+    ]
+  },
+  {
+    "id": "ipa-83-a-new-job",
+    "topic": "jobs",
+    "title": "A New Job",
+    "description": "Trao đổi về việc tìm một công việc khác.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What kind of job does the speaker plan to apply for?",
+        "options": ["A secretarial job", "A teaching job", "A sales job"],
+        "answer": 0,
+        "explanation": "Người nói muốn ứng tuyển vào vị trí thư ký."
+      },
+      {
+        "prompt": "Which vowel do you hear in “paid”?",
+        "options": ["/aɪ/", "/eɪ/", "/ɛ/"],
+        "answer": 1,
+        "explanation": "Paid có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  },
+  {
+    "id": "ipa-84-a-date-2",
+    "topic": "phone-calls",
+    "title": "A Date (2)",
+    "description": "Gọi hỏi lý do lỡ hẹn tối qua.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What was Sandy doing instead of going to the date?",
+        "options": [
+          "Working late",
+          "Packing for a trip",
+          "Taking care of a friend"
+        ],
+        "answer": 1,
+        "explanation": "Sandy nói phải thu xếp đồ đạc cho chuyến đi."
+      },
+      {
+        "prompt": "In “pack”, which vowel matches the vowel in “cat”?",
+        "options": ["/ɑ/", "/ʌ/", "/æ/"],
+        "answer": 2,
+        "explanation": "Pack và cat cùng có nguyên âm /æ/."
+      }
+    ]
+  },
+  {
+    "id": "ipa-51-its-beginning-to-snow",
+    "topic": "weather",
+    "title": "It’s Beginning to Snow",
+    "description": "Lo lắng vì phải lái xe khi tuyết rơi.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "How much snow is expected?",
+        "options": [
+          "About six inches",
+          "About two inches",
+          "About twelve inches"
+        ],
+        "answer": 2,
+        "explanation": "Dự báo khoảng 12 inch tuyết. Sáu là số dặm từ nhà tới chỗ làm."
+      },
+      {
+        "prompt": "Which vowel do you hear in “snow”?",
+        "options": ["/oʊ/", "/aʊ/", "/ɔɪ/"],
+        "answer": 0,
+        "explanation": "Snow có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ."
+      }
+    ]
+  },
+  {
+    "id": "ipa-conversation-1-talking-about-pets",
+    "topic": "enquiries",
+    "title": "Talking About Pets",
+    "description": "Kể về những con vật nuôi trong nhà.",
+    "level": "A1",
+    "questions": [
+      {
+        "prompt": "What kind of pet was Tiny?",
+        "options": ["A turtle", "A dog", "A cat"],
+        "answer": 0,
+        "explanation": "Tiny là con rùa mà người nói từng nuôi."
+      },
+      {
+        "prompt": "Which vowel do you hear in “cat”?",
+        "options": ["/ɛ/", "/æ/", "/ʌ/"],
+        "answer": 1,
+        "explanation": "Cat có nguyên âm /æ/. Mở hàm rộng hơn khi phát âm /ɛ/ trong bed."
+      }
+    ]
+  },
+  {
+    "id": "ipa-76-settling-down",
+    "topic": "catching-up",
+    "title": "Settling Down",
+    "description": "Hỏi thăm gia đình sau khi chuyển nhà.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "How long does it take to drive to Jerry’s school?",
+        "options": ["Fifteen minutes", "Five minutes", "Twenty minutes"],
+        "answer": 1,
+        "explanation": "Trường của Jerry chỉ cách nhà năm phút đi xe."
+      },
+      {
+        "prompt": "Which vowel do you hear in “pool”?",
+        "options": ["/ʊ/", "/oʊ/", "/uː/"],
+        "answer": 2,
+        "explanation": "Pool có âm /uː/ như goose. So sánh với /ʊ/ trong pull."
+      }
+    ]
+  },
+  {
+    "id": "ipa-68-doctors-appointment",
+    "topic": "making-plans",
+    "title": "Doctor’s Appointment",
+    "description": "Chọn giờ khám phù hợp.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What appointment time does the caller accept?",
+        "options": ["Nine o’clock", "Ten o’clock", "One o’clock"],
+        "answer": 2,
+        "explanation": "Người gọi đồng ý lịch hẹn lúc một giờ sau bữa trưa."
+      },
+      {
+        "prompt": "Which vowel do you hear in “lunch”?",
+        "options": ["/ʌ/", "/æ/", "/ʊ/"],
+        "answer": 0,
+        "explanation": "Lunch có nguyên âm /ʌ/ như strut."
+      }
+    ]
+  },
+  {
+    "id": "ipa-77-will-you-get-some-bread-for-me",
+    "topic": "shopping",
+    "title": "Will You Get Some Bread for Me?",
+    "description": "Nhờ mua bánh mì khi người kia đi tiệm bánh.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What is the first speaker going to the bakery to buy?",
+        "options": ["A birthday cake", "Some bread", "A box of cookies"],
+        "answer": 0,
+        "explanation": "Người đi tiệm bánh định mua bánh sinh nhật. Người kia nhờ mua thêm bánh mì."
+      },
+      {
+        "prompt": "Which vowel do you hear in “bread”?",
+        "options": ["/iː/", "/ɛ/", "/eɪ/"],
+        "answer": 1,
+        "explanation": "Bread có âm /ɛ/ như bed. Trong bảng IPA Lab, âm này được ghi là /e/."
+      }
+    ]
+  },
+  {
+    "id": "ipa-41-oral-exams",
+    "topic": "enquiries",
+    "title": "Oral Exams",
+    "description": "Kể lại những gì xảy ra trong bài thi vấn đáp.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What reading task was Cindy given?",
+        "options": [
+          "Read a poem from memory",
+          "Read a passage",
+          "Read another student’s answers"
+        ],
+        "answer": 1,
+        "explanation": "Cindy kể cô được yêu cầu đọc một đoạn văn."
+      },
+      {
+        "prompt": "In fast speech, what sound can /d/ and /j/ form in “did you pass”?",
+        "options": ["/tʃ/", "/ʃ/", "/dʒ/"],
+        "answer": 2,
+        "explanation": "Âm /d/ cuối did và /j/ đầu you có thể nhập thành /dʒ/ khi nói liền."
+      }
+    ]
+  },
+  {
+    "id": "ipa-73-operating-room",
+    "topic": "sharing-news",
+    "title": "Operating Room",
+    "description": "Nghe bác sĩ giải thích vì sao cần phẫu thuật.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "Why does the doctor say the operation is urgent?",
+        "options": [
+          "The patient cannot see",
+          "The patient has a high fever",
+          "The patient has lost a lot of blood"
+        ],
+        "answer": 2,
+        "explanation": "Bác sĩ nói bệnh nhân đã mất nhiều máu và cần mổ ngay."
+      },
+      {
+        "prompt": "Which vowel do you hear in “blood”?",
+        "options": ["/ʌ/", "/uː/", "/ʊ/"],
+        "answer": 0,
+        "explanation": "Blood có âm /ʌ/ như strut, dù từ này viết bằng hai chữ o."
+      }
+    ]
+  },
+  {
+    "id": "ipa-44-a-less-formal-call",
+    "topic": "phone-calls",
+    "title": "A Less Formal Call",
+    "description": "Gọi tới văn phòng khi người cần gặp đi vắng.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What does George say he will do?",
+        "options": ["Call back later", "Leave a message", "Go to the office"],
+        "answer": 0,
+        "explanation": "George từ chối để lại lời nhắn và nói sẽ gọi lại."
+      },
+      {
+        "prompt": "Which vowel can “to” reduce to in “speak to Mr. Scott” when it is unstressed?",
+        "options": ["/æ/", "/ə/", "/ɛ/"],
+        "answer": 1,
+        "explanation": "Từ chức năng to không mang trọng âm có thể đọc yếu thành /tə/, với schwa /ə/."
+      }
+    ]
+  },
+  {
+    "id": "ipa-52-a-house-at-the-shore",
+    "topic": "transport-and-travel",
+    "title": "A House at the Shore",
+    "description": "Kể về nơi sẽ nghỉ trong kỳ nghỉ sắp tới.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "Where are the speakers going on vacation?",
+        "options": [
+          "To a hotel in the city",
+          "To a house by the shore",
+          "To a cabin in the mountains"
+        ],
+        "answer": 1,
+        "explanation": "Người nói cho biết họ thuê một căn nhà ven biển."
+      },
+      {
+        "prompt": "Which vowel do you hear in “house”?",
+        "options": ["/oʊ/", "/eɪ/", "/aʊ/"],
+        "answer": 2,
+        "explanation": "House có nguyên âm đôi /aʊ/ như mouth."
+      }
+    ]
+  },
+  {
+    "id": "ipa-conversation-cafeteria-menu",
+    "topic": "cafes",
+    "title": "Cafeteria Menu",
+    "description": "Hỏi món ăn ở căn tin và lựa chọn không chứa gluten.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "Which main dish is confirmed to be gluten-free?",
+        "options": [
+          "The vegetarian pasta",
+          "The mushroom soup",
+          "The grilled chicken"
+        ],
+        "answer": 2,
+        "explanation": "Người nói xác nhận món gà nướng không chứa gluten."
+      },
+      {
+        "prompt": "Which vowel do you hear in “soup”?",
+        "options": ["/uː/", "/ʊ/", "/oʊ/"],
+        "answer": 0,
+        "explanation": "Soup có nguyên âm /uː/ như goose."
+      }
+    ]
+  },
+  {
+    "id": "ipa-91-giving-directions",
+    "topic": "transport-and-travel",
+    "title": "Giving Directions",
+    "description": "Đi theo chỉ dẫn và phát hiện đã rẽ nhầm phố.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "Which street are the speakers trying to reach?",
+        "options": ["J Street", "College Street", "Bridge Street"],
+        "answer": 0,
+        "explanation": "Người nói cần đến J Street. College Street là đường họ đi nhầm."
+      },
+      {
+        "prompt": "Which vowel do you hear in “street”?",
+        "options": ["/ɪ/", "/iː/", "/ɛ/"],
+        "answer": 1,
+        "explanation": "Street có âm /iː/ như sheep."
+      }
+    ]
+  },
+  {
+    "id": "ipa-conversation-where-is-the-post-office",
+    "topic": "transport-and-travel",
+    "title": "Where Is the Post Office?",
+    "description": "Hỏi đường và giờ đóng cửa của bưu điện.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What is the post office next to?",
+        "options": ["A supermarket", "A bakery", "A police station"],
+        "answer": 1,
+        "explanation": "Bưu điện nằm ngay cạnh tiệm bánh."
+      },
+      {
+        "prompt": "What can link directly to the vowel in “office” when you say “post office” smoothly?",
+        "options": [
+          "The initial /p/ of “post”",
+          "The final /s/ of “office”",
+          "The final /t/ of “post”"
+        ],
+        "answer": 2,
+        "explanation": "Phụ âm /t/ cuối post có thể nối thẳng sang nguyên âm đầu office, như quy tắc nối phụ âm với nguyên âm."
+      }
+    ]
+  },
+  {
+    "id": "ipa-87-a-birth",
+    "topic": "sharing-news",
+    "title": "A Birth",
+    "description": "Báo tin gia đình Wallace vừa đón em bé.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What child did the Wallaces already have?",
+        "options": [
+          "A five-year-old girl",
+          "A seven-year-old boy",
+          "A five-year-old boy"
+        ],
+        "answer": 2,
+        "explanation": "Gia đình đã có một bé trai năm tuổi."
+      },
+      {
+        "prompt": "Which vowel do you hear in “boy”?",
+        "options": ["/ɔɪ/", "/eɪ/", "/aɪ/"],
+        "answer": 0,
+        "explanation": "Boy có nguyên âm đôi /ɔɪ/ như choice."
+      }
+    ]
+  },
+  {
+    "id": "ipa-conversation-using-public-transportation",
+    "topic": "transport-and-travel",
+    "title": "Using Public Transportation",
+    "description": "So sánh việc đi xe buýt và tàu điện ngầm.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What advantage of the subway does the speaker mention?",
+        "options": [
+          "It was faster",
+          "It was less crowded",
+          "It had better views"
+        ],
+        "answer": 0,
+        "explanation": "Tàu điện ngầm đông người nhưng chạy nhanh hơn xe buýt."
+      },
+      {
+        "prompt": "Which vowel do you hear in “bus”?",
+        "options": ["/æ/", "/ʌ/", "/ʊ/"],
+        "answer": 1,
+        "explanation": "Bus có nguyên âm /ʌ/ như strut."
+      }
+    ]
+  },
+  {
+    "id": "ipa-conversation-visiting-a-national-park",
+    "topic": "transport-and-travel",
+    "title": "Visiting a National Park",
+    "description": "Kể về chuyến đi vườn quốc gia Redwood.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "How did the visitors explore the park?",
+        "options": ["With a guide", "On their own", "On a bus tour"],
+        "answer": 1,
+        "explanation": "Họ tự tham quan và dùng bản đồ từ trung tâm dành cho khách."
+      },
+      {
+        "prompt": "In a smooth pronunciation of “on our own”, which sound can link “on” to “our”?",
+        "options": ["/m/", "/t/", "/n/"],
+        "answer": 2,
+        "explanation": "Âm /n/ cuối on đứng ngay trước nguyên âm đầu our và có thể nối sang âm tiết sau."
+      }
+    ]
+  },
+  {
+    "id": "ipa-71-to-buy-a-bus-ticket",
+    "topic": "transport-and-travel",
+    "title": "To Buy a Bus Ticket",
+    "description": "Hỏi giờ và mua vé xe đi Toronto.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "Which bus does the customer choose?",
+        "options": ["The 3:00 bus", "The 2:30 bus", "The 3:20 bus"],
+        "answer": 2,
+        "explanation": "Khách muốn đi khoảng 3 giờ và chọn chuyến 3:20."
+      },
+      {
+        "prompt": "Which vowel do you hear in “three”?",
+        "options": ["/iː/", "/ɪ/", "/eɪ/"],
+        "answer": 0,
+        "explanation": "Three kết thúc bằng nguyên âm /iː/ như sheep."
+      }
+    ]
+  },
+  {
+    "id": "ipa-45-a-cup-of-coffee",
+    "topic": "cafes",
+    "title": "A Cup of Coffee",
+    "description": "Gọi cà phê và nói về thói quen uống trà.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "How does Robin take the coffee?",
+        "options": [
+          "With a little milk and no sugar",
+          "With sugar and no milk",
+          "Black with no milk or sugar"
+        ],
+        "answer": 0,
+        "explanation": "Robin muốn một chút sữa và không thêm đường."
+      },
+      {
+        "prompt": "Which weak form of “of” is common in “a cup of coffee”?",
+        "options": ["/æv/", "/əv/", "/iːv/"],
+        "answer": 1,
+        "explanation": "Khi không mang trọng âm, of thường đọc là /əv/, với schwa /ə/."
+      }
+    ]
+  },
+  {
+    "id": "ipa-88-a-coincidence",
+    "topic": "catching-up",
+    "title": "A Coincidence",
+    "description": "Tình cờ gặp người quen tại ga tàu.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "Which platform is the announced train leaving from?",
+        "options": ["Platform four", "Platform three", "Platform five"],
+        "answer": 1,
+        "explanation": "Thông báo ở ga nhắc đến sân ga số 3."
+      },
+      {
+        "prompt": "Which vowel do you hear in “train”?",
+        "options": ["/aɪ/", "/ɛ/", "/eɪ/"],
+        "answer": 2,
+        "explanation": "Train có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  },
+  {
+    "id": "ipa-47-i-have-a-sore-throat",
+    "topic": "everyday-problems",
+    "title": "I Have a Sore Throat",
+    "description": "Nói về cách chăm sóc khi bị đau họng.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What is the speaker taking for the sore throat?",
+        "options": [
+          "Cold water and lemon",
+          "Coffee and milk",
+          "Hot tea and honey"
+        ],
+        "answer": 2,
+        "explanation": "Người bị đau họng đang dùng trà nóng và mật ong."
+      },
+      {
+        "prompt": "Which vowel do you hear in “voice”?",
+        "options": ["/ɔɪ/", "/oʊ/", "/aɪ/"],
+        "answer": 0,
+        "explanation": "Voice có nguyên âm đôi /ɔɪ/ như choice."
+      }
+    ]
+  },
+  {
+    "id": "ipa-46-how-about-a-drink",
+    "topic": "cafes",
+    "title": "How About a Drink?",
+    "description": "Hẹn địa điểm và giờ gặp mặt buổi tối.",
+    "level": "A1",
+    "questions": [
+      {
+        "prompt": "What time do the speakers agree to meet?",
+        "options": ["Eight o’clock", "Seven o’clock", "Nine o’clock"],
+        "answer": 0,
+        "explanation": "Hai người hẹn gặp lúc tám giờ."
+      },
+      {
+        "prompt": "When the phrase “how about” is linked smoothly, which glide can be heard between the vowels?",
+        "options": [
+          "A /j/-like glide",
+          "A /w/-like glide",
+          "An /r/-like glide"
+        ],
+        "answer": 1,
+        "explanation": "Khi nối hai nguyên âm trong how about, chuyển động ở phần cuối /aʊ/ có thể nghe gần như /w/."
+      }
+    ]
+  },
+  {
+    "id": "ipa-74-a-car-loan",
+    "topic": "making-plans",
+    "title": "A Car Loan",
+    "description": "Bàn việc vay tiền mua xe mới.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "Why does the speaker need a loan?",
+        "options": ["To fix the old car", "To buy a new car", "To buy a house"],
+        "answer": 1,
+        "explanation": "Xe cũ không khởi động được nên người nói muốn vay tiền mua xe mới."
+      },
+      {
+        "prompt": "Which vowel do you hear in “loan”?",
+        "options": ["/ʊ/", "/aʊ/", "/oʊ/"],
+        "answer": 2,
+        "explanation": "Loan có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ, như goat."
+      }
+    ]
+  },
+  {
+    "id": "ipa-79-buying-a-present-in-a-toy-shop",
+    "topic": "shopping",
+    "title": "Buying a Present in a Toy Shop",
+    "description": "Chọn món quà vừa vui vừa có tính giáo dục.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "What does the shop assistant finally suggest?",
+        "options": [
+          "A regular skateboard",
+          "A set of board games",
+          "A kit to build a skateboarding doll"
+        ],
+        "answer": 2,
+        "explanation": "Người bán gợi ý bộ lắp ráp một búp bê biết đi ván trượt."
+      },
+      {
+        "prompt": "Which vowel do you hear in “toy”?",
+        "options": ["/ɔɪ/", "/aɪ/", "/oʊ/"],
+        "answer": 0,
+        "explanation": "Toy có nguyên âm đôi /ɔɪ/ như choice."
+      }
+    ]
+  },
+  {
+    "id": "ipa-86-a-death",
+    "topic": "sharing-news",
+    "title": "A Death",
+    "description": "Nghe hai người nói về tin buồn của gia đình Smith.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "How long had Mrs. Smith had heart disease?",
+        "options": ["Five years", "Two years", "Ten years"],
+        "answer": 0,
+        "explanation": "Bà Smith mắc bệnh tim trong năm năm trước khi qua đời."
+      },
+      {
+        "prompt": "Which vowel do you hear in “shame”?",
+        "options": ["/æ/", "/eɪ/", "/aɪ/"],
+        "answer": 1,
+        "explanation": "Shame có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  },
+  {
+    "id": "ipa-63-getting-together",
+    "topic": "making-plans",
+    "title": "Getting Together",
+    "description": "Rủ bạn đi chơi nếu bạn vẫn ở trong thành phố.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "What will the friend do if they are in town?",
+        "options": [
+          "Book cinema tickets immediately",
+          "Call to let the other person know",
+          "Meet at the bar without calling"
+        ],
+        "answer": 1,
+        "explanation": "Người bạn nói sẽ gọi điện báo lại nếu có mặt trong thành phố."
+      },
+      {
+        "prompt": "Which vowel do you hear in “town”?",
+        "options": ["/oʊ/", "/ɔɪ/", "/aʊ/"],
+        "answer": 2,
+        "explanation": "Town có nguyên âm đôi /aʊ/ như mouth."
+      }
+    ]
+  },
+  {
+    "id": "ipa-61-afraid-of-flying",
+    "topic": "transport-and-travel",
+    "title": "Afraid of Flying",
+    "description": "Trao đổi về chuyến bay công tác và nỗi sợ đi máy bay.",
+    "level": "A2",
+    "questions": [
+      {
+        "prompt": "Where is the meeting?",
+        "options": ["Toronto", "Vancouver", "Dallas"],
+        "answer": 2,
+        "explanation": "Người nói có cuộc họp ở Dallas, Texas."
+      },
+      {
+        "prompt": "Which vowel do you hear in “safe”?",
+        "options": ["/eɪ/", "/aɪ/", "/æ/"],
+        "answer": 0,
+        "explanation": "Safe có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  },
+  {
+    "id": "ipa-72-on-the-phone",
+    "topic": "phone-calls",
+    "title": "On the Phone",
+    "description": "Để lại lời nhắn cho người vắng mặt ở văn phòng.",
+    "level": "B1",
+    "questions": [
+      {
+        "prompt": "Why does Marjorie give the office her phone number?",
+        "options": [
+          "David does not have it",
+          "She wants to correct the spelling of her name",
+          "The receptionist lost an earlier message"
+        ],
+        "answer": 0,
+        "explanation": "David chưa có số của Marjorie nên lễ tân ghi lại để chuyển lời."
+      },
+      {
+        "prompt": "Which vowel do you hear in “name”?",
+        "options": ["/æ/", "/eɪ/", "/ɛ/"],
+        "answer": 1,
+        "explanation": "Name có nguyên âm đôi /eɪ/ như face."
+      }
+    ]
+  }
+]

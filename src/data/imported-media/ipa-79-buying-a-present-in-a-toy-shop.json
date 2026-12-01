@@ -1,0 +1,80 @@
+[
+  {
+    "start": 0.27,
+    "end": 2.61,
+    "speaker": "Audio",
+    "text": "buying a present in a toy shop."
+  },
+  {
+    "start": 3.47,
+    "end": 5.87,
+    "speaker": "Audio",
+    "text": "Good morning. Perhaps you can advise me."
+  },
+  {
+    "start": 6.11,
+    "end": 6.79,
+    "speaker": "Audio",
+    "text": "Yes, ma'am."
+  },
+  {
+    "start": 6.97,
+    "end": 9.31,
+    "speaker": "Audio",
+    "text": "I'm looking for a toy from my niece."
+  },
+  {
+    "start": 9.91,
+    "end": 11.93,
+    "speaker": "Audio",
+    "text": "Oh, yes. How old is she?"
+  },
+  {
+    "start": 12.19,
+    "end": 14.19,
+    "speaker": "Audio",
+    "text": "She'll be seven years old on Sunday."
+  },
+  {
+    "start": 14.63,
+    "end": 16.27,
+    "speaker": "Audio",
+    "text": "Skateboards are still very popular."
+  },
+  {
+    "start": 16.59,
+    "end": 19.03,
+    "speaker": "Audio",
+    "text": "Hmm. I don't want her to hurt herself."
+  },
+  {
+    "start": 19.65,
+    "end": 21.09,
+    "speaker": "Audio",
+    "text": "What about a Barbie doll set?"
+  },
+  {
+    "start": 21.45,
+    "end": 24.53,
+    "speaker": "Audio",
+    "text": "I don't think so. She has many Barbie dolls."
+  },
+  {
+    "start": 24.99,
+    "end": 26.45,
+    "speaker": "Audio",
+    "text": "Have you got anything educational?"
+  },
+  {
+    "start": 27.05,
+    "end": 29.11,
+    "speaker": "Audio",
+    "text": "You see, she's a very intelligent girl."
+  },
+  {
+    "start": 29.11,
+    "end": 36.07,
+    "speaker": "Audio",
+    "text": "I've got the perfect thing. I do it yourself kit where you can build your own Barbie doll who rides a skateboard"
+  }
+]

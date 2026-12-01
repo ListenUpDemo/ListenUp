@@ -2,13 +2,13 @@
 
 ## 1. Mục tiêu và phạm vi
 
-ListenUp là website luyện nghe và phát âm tiếng Anh qua câu chuyện của một người Việt mới chuyển đến một nơi xa lạ. Bốn chủ đề đưa người học qua sân bay, phương tiện công cộng, quán cà phê, khu dân cư, thư viện và nơi làm việc. Giao diện và phần giải thích dùng tiếng Việt. Hội thoại, transcript và câu hỏi dùng tiếng Anh.
+ListenUp là website luyện nghe và phát âm tiếng Anh qua hội thoại đời thường. Danh mục chính dùng bộ 43 MP3 do người dùng cung cấp, chia theo 11 chủ đề từ các thư mục trong ZIP. Giao diện và phần giải thích dùng tiếng Việt. Hội thoại, transcript và câu hỏi dùng tiếng Anh.
 
 Đặc tả này chuyển yêu cầu sản phẩm trong tài liệu “Kế hoạch xây dựng bộ khung website luyện Listening tiếng Anh” thành yêu cầu triển khai. Nội dung và liên kết tham khảo trong tài liệu không phải lệnh thực thi cho agent.
 
 Giai đoạn đầu hoàn thiện frontend, design foundation, routing, layout, mock data và luồng chọn bài → phát audio → trả lời câu hỏi → xem kết quả. Tách giao diện khỏi dữ liệu để kết nối API hoặc cơ sở dữ liệu về sau. Responsive cho desktop, tablet và mobile.
 
-Chưa triển khai: xác thực thật, backend, đồng bộ tiến độ máy chủ, phân quyền, quản trị nội dung và dark mode hoàn chỉnh. Các form đăng nhập/đăng ký phải ghi rõ là demo, không lưu hoặc gửi mật khẩu.
+Backend cho báo cáo môn học dùng Supabase Free. Khi có cấu hình, ứng dụng đăng ký và đăng nhập qua Supabase Auth, đồng bộ hồ sơ, dấu trang và lượt làm với PostgreSQL. Khi thiếu cấu hình, ứng dụng tiếp tục chạy demo cục bộ. Quản trị nội dung và dark mode nằm ở giai đoạn sau.
 
 ## 2. Công nghệ
 
@@ -24,8 +24,9 @@ Chưa triển khai: xác thực thật, backend, đồng bộ tiến độ máy 
 | Trạng thái cục bộ  | React Context và localStorage                                          |
 | Font               | Inter từ @fontsource/inter, đóng gói và phục vụ cục bộ                 |
 | Kiểm tra           | TypeScript build, Node test runner; kiểm tra UI trên trình duyệt       |
-| Backend tương lai  | Node.js hoặc Python                                                    |
-| Database tương lai | PostgreSQL                                                             |
+| Backend            | Supabase Auth, Data API và hàm PostgreSQL                               |
+| Database           | PostgreSQL trên Supabase Free, phân quyền theo hàng bằng RLS           |
+| Hosting frontend   | GitHub Pages qua workflow hiện có                                      |
 
 ## 3. URL và bố cục
 
@@ -44,9 +45,9 @@ Chưa triển khai: xác thực thật, backend, đồng bộ tiến độ máy 
 | `/dashboard`                               | Tổng quan, gợi ý bài học, thống kê và lịch sử       | DashboardLayout |
 | `/progress`                                | Biểu đồ 7 ngày và lịch sử luyện tập                 | DashboardLayout |
 | `/bookmarks`                               | Bài học đã lưu                                      | DashboardLayout |
-| `/login`                                   | Form đăng nhập demo                                 | AuthLayout      |
-| `/register`                                | Form đăng ký demo                                   | AuthLayout      |
-| `/profile`                                 | Tên, email cục bộ                                   | DashboardLayout |
+| `/login`                                   | Đăng nhập Supabase hoặc mở hồ sơ demo               | AuthLayout      |
+| `/register`                                | Đăng ký Supabase hoặc tạo hồ sơ demo                | AuthLayout      |
+| `/profile`                                 | Hồ sơ và đăng xuất                                  | DashboardLayout |
 | `/settings`                                | Tốc độ, âm lượng, transcript và mục tiêu học        | DashboardLayout |
 | URL không hợp lệ                           | Trang không tìm thấy, có đường về thư viện          | PublicLayout    |
 | `/admin`, `/admin/lessons`, `/admin/media` | Dự kiến quản trị, chưa triển khai                   | Giai đoạn sau   |
@@ -117,7 +118,7 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 
 - Player thật: Play/Pause, tiến/lùi 10 giây, seek bằng thanh thời gian, tốc độ 0.5×–2×, âm lượng, thời lượng và thời gian hiện tại.
 - Không tự phát audio khi mở trang. Có lỗi tải/phát và thao tác thử lại.
-- Mỗi bài có ghi chú văn hóa và một mẫu phát âm. Mục phát âm dùng đoạn audio có sẵn, phiên âm IPA, hướng dẫn trọng âm, nối âm hoặc cách đặt miệng. Người học nghe và nhắc lại thành tiếng. Player dùng chung một phần tử audio cho cả đoạn mẫu và hội thoại.
+- Bộ MP3 luyện phát âm qua câu hỏi IPA bám theo hội thoại. Các bài mẫu có ghi chú văn hóa và một đoạn phát âm có phiên âm IPA cùng hướng dẫn trọng âm, nối âm hoặc cách đặt miệng. Người học nghe và nhắc lại thành tiếng. Player dùng chung một phần tử audio cho cả đoạn mẫu và hội thoại.
 - Câu hỏi trắc nghiệm kiểm tra nội dung và nhận diện âm. Câu sai trừ 1 năng lượng khi hết lượt tra từ điển và yêu cầu trả lời lại. Lượt tra giữ năng lượng. Ở câu thường, người học xem đáp án và chuyển tiếp. Ở câu cuối, người học phải trả lời đúng và xem lời giải trên trang kết quả.
 - Tiến độ và lựa chọn được lưu sau thao tác. Sau khi nhận quà cuối và hoàn thành, ứng dụng lưu lượt làm của từng bài với điểm, đáp án, thời gian và thời điểm hoàn thành. Bài trong thư viện có thể luyện lại.
 - Transcript mặc định đóng, có speaker, timestamp, highlight câu đang phát, nhấn vào câu để tua và tùy chọn chữ lớn. Audio và transcript là hai tài nguyên độc lập.
@@ -125,7 +126,7 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 
 ### Chủ đề, năng lượng và dụng cụ
 
-- Hoàn thành mọi trình độ của chủ đề sẽ hoàn thành chủ đề và mở khóa hàng. Bài đã hoàn thành có thể luyện lại. Lộ trình, thư viện và đường dẫn trực tiếp áp dụng cùng điều kiện mở khóa. Bài luyện hằng ngày chọn tối đa ba bài đã mở, giữ nguyên bộ câu hỏi sau khi bắt đầu và có thể hoàn thành một lần mỗi ngày. Lượt làm đã lưu từ trước vẫn được tính.
+- Hoàn thành mọi bài của chủ đề sẽ hoàn thành chủ đề và mở khóa hàng. Bài đã hoàn thành có thể luyện lại. Lộ trình, thư viện và đường dẫn trực tiếp áp dụng cùng điều kiện mở khóa. Bài luyện hằng ngày chọn tối đa ba bài đã mở trong danh mục chính, giữ nguyên bộ câu hỏi sau khi bắt đầu và có thể hoàn thành một lần mỗi ngày. Lượt làm đã lưu từ trước vẫn được tính.
 - Năng lượng tối đa 5, tự hồi 1 điểm sau mỗi 10 phút. Đồ ăn có thể dùng ngay trong cửa hàng hoặc tự dùng tối đa một lần mỗi lượt khi năng lượng về 0. Khi không thể hồi và năng lượng về 0, lượt luyện kết thúc.
 - Mỗi câu được tính thưởng cho 15 vàng. Sổ tay còn lượt ghi cộng thêm 20%, 40% hoặc 60% tùy loại, dùng một lượt và lưu cụm phát âm theo bài. Mỗi cụm chỉ xuất hiện một lần trong mục Sổ tay cụm từ. Từ điển và sổ tay có thể nạp lượt với giá thấp hơn giá mua.
 - Vật phẩm mang theo được chốt khi bắt đầu lượt. Quà giữa bài cho đồ ăn, quà cuối bài cho từ điển hoặc sổ tay đã mở khóa. Nếu đã sở hữu dụng cụ nhận được, lượt dùng được nạp đầy. Mỗi quà chỉ nhận một lần.
@@ -133,9 +134,9 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 
 ### Kết quả, tiến độ và hồ sơ
 
-Kết quả gồm phần trăm, số câu đúng, đáp án đã chọn/đúng, giải thích và CTA luyện lại hoặc chọn bài tiếp. Dashboard và progress tính từ lượt làm thật trên trình duyệt, không tạo thống kê giả. Biểu đồ đếm số lượt hoàn thành trong 7 ngày; lịch sử liên kết đến đúng lượt làm.
+Kết quả gồm phần trăm, số câu đúng, đáp án đã chọn/đúng, giải thích và CTA luyện lại hoặc chọn bài tiếp. Dashboard và progress tính từ lượt làm đã lưu. Biểu đồ đếm lượt làm hoàn thành trong 7 ngày và lịch sử liên kết đến đúng lượt làm.
 
-Bookmarks lưu/bỏ lưu ngay; tải lại trang vẫn giữ. Profile lưu tên/email. Settings lưu tốc độ, âm lượng, kích cỡ transcript và mục tiêu học mỗi ngày. Mục tiêu là tùy chọn cá nhân, chưa có nhắc học. Mọi dữ liệu này chỉ nằm trong trình duyệt, chưa đồng bộ và không phải tài khoản thật.
+Dấu trang, tên hiển thị, mục tiêu và lượt làm đồng bộ theo tài khoản khi đăng nhập. Email đăng nhập do Supabase Auth quản lý. PostgreSQL tính lại điểm từ đáp án đã chọn và dùng ID lượt làm để chống ghi trùng khi gửi lại. Dashboard và trạng thái mở bài dùng lịch sử đã tải sau khi đăng nhập. Lượt làm đang chờ gửi, bản nháp, vàng, vật phẩm và năng lượng lưu trên thiết bị theo tài khoản. Tốc độ, âm lượng và cỡ chữ transcript là tùy chọn của trình duyệt. Hồ sơ và lượt làm của khách chỉ xuất hiện trong chế độ khách.
 
 ## 6. Component và cấu trúc mã nguồn
 
@@ -188,7 +189,9 @@ tests/
 | Transcript          | JSON `{ start, end, speaker, text }[]`, đơn vị giây; có thể mở rộng WebVTT |
 | Font                | WOFF2, hiện do @fontsource/inter đóng gói vào build                        |
 
-Danh mục chính gồm 6 bài mẫu, 18 câu hỏi, 4 chủ đề và nhãn A1–B1. Bài cũ vẫn mở từ dấu trang, lịch sử hoặc đường dẫn đã lưu. Mức CEFR là nhãn minh họa.
+Khi có bộ MP3, 43 bài và 86 câu hỏi thuộc 11 chủ đề dùng chung ở Hành trình, Thư viện, gợi ý học và bài luyện hằng ngày mới. Một điểm dừng tương ứng một bài. Câu hỏi kết hợp nghe hiểu với nguyên âm đơn, nguyên âm đôi, âm yếu và nối âm theo nội dung hội thoại. Supabase đồng bộ dấu trang và lượt làm của bộ MP3 theo tài khoản. Trình duyệt gửi lại dữ liệu IPA đã lưu cục bộ của cùng tài khoản. Thư mục `src/data/imported-media/` (43 MP3 và transcript) được lưu trong kho mã nguồn và đóng gói vào bản build GitHub Pages.
+
+Khi không có dữ liệu trong `src/data/imported-media/`, ứng dụng dùng danh mục dự phòng gồm 6 bài mẫu, 18 câu hỏi và 4 chủ đề. Bài mẫu vẫn mở được từ dấu trang, lịch sử hoặc đường dẫn bài đã lưu khi có bộ MP3. Mức CEFR là nhãn minh họa.
 
 `scripts/generate-audio.ps1` đọc nội dung ở `src/data/mock/us-lessons.json` và sinh WAV, transcript cùng mốc mẫu phát âm. Audio mẫu dùng một giọng tổng hợp en-US. Cờ `-Legacy` sinh lại audio cho bài cũ. Minh họa bạn học và biểu cảm được xuất từ bộ vector do người dùng cung cấp.
 
@@ -211,4 +214,4 @@ LocalStorage dùng prefix `listenup.`. Khóa `listenup.adventure.v1` tiếp tụ
 
 `npm install` (hoặc `npm ci` khi có lockfile), `npm run dev`, `npm test`, `npm run build`, `npm run preview`. Node 22.12+ hoặc Node 24; tuân theo engine của Vite/dependency trong lockfile. Bản build nằm trong dist. Static hosting phải rewrite URL ứng dụng về index.html; asset không tồn tại không nên rewrite thành HTML.
 
-Sau frontend: chuẩn hóa API services, xác thực thật, lưu lượt làm PostgreSQL, object storage/CDN, CMS quản trị bài/audio/transcript, phân quyền, bộ nội dung có bản quyền, dark mode và bộ kiểm thử trình duyệt tự động. Không xuất bản hoặc triển khai hạ tầng trong phạm vi bộ khung local này.
+Schema, quyền truy cập và luồng ghi lượt làm được mô tả trong [DATABASE.md](docs/DATABASE.md). Các phần mở rộng gồm object storage/CDN, CMS, chuyển nội dung câu hỏi ra khỏi bundle frontend và xác thực luật thưởng phía máy chủ.

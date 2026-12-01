@@ -1,0 +1,80 @@
+[
+  {
+    "start": 0.0,
+    "end": 0.86,
+    "speaker": "Audio",
+    "text": "Would you call me?"
+  },
+  {
+    "start": 2.62,
+    "end": 3.62,
+    "speaker": "Audio",
+    "text": "Well, see you tomorrow."
+  },
+  {
+    "start": 4.22,
+    "end": 6.2,
+    "speaker": "Audio",
+    "text": "I'd better go too. Oh, would you do me a favor?"
+  },
+  {
+    "start": 6.56,
+    "end": 6.68,
+    "speaker": "Audio",
+    "text": "Sure."
+  },
+  {
+    "start": 7.2,
+    "end": 9.12,
+    "speaker": "Audio",
+    "text": "Would you call me tomorrow at six o'clock in the morning?"
+  },
+  {
+    "start": 9.54,
+    "end": 11.96,
+    "speaker": "Audio",
+    "text": "Tomorrow's my daughter's birthday. I want to get her a new robe"
+  },
+  {
+    "start": 11.96,
+    "end": 14.88,
+    "speaker": "Audio",
+    "text": "and I have to pick up the dry cleaning and pick up the cake from the bakery."
+  },
+  {
+    "start": 15.5,
+    "end": 18.5,
+    "speaker": "Audio",
+    "text": "Anyway, I have lots of things to do, but I'm not sure I can get up early."
+  },
+  {
+    "start": 19.02,
+    "end": 19.6,
+    "speaker": "Audio",
+    "text": "Do you need a hand?"
+  },
+  {
+    "start": 19.94,
+    "end": 23.42,
+    "speaker": "Audio",
+    "text": "Oh, can you? That would be great. Can you go to the mall and buy her a new robe?"
+  },
+  {
+    "start": 23.78,
+    "end": 25.8,
+    "speaker": "Audio",
+    "text": "Pick up the dry cleaning and get the cake from the bakery?"
+  },
+  {
+    "start": 26.36,
+    "end": 27.34,
+    "speaker": "Audio",
+    "text": "Then what will you be doing?"
+  },
+  {
+    "start": 27.34,
+    "end": 28.68,
+    "speaker": "Audio",
+    "text": "Sleeping in, of course."
+  }
+]

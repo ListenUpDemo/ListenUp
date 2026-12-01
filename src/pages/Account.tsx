@@ -1,24 +1,79 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Info, Save, Volume2 } from "lucide-react";
 import { useApp } from "../app/providers/AppProvider";
-import { Button, Input, Card } from "../components/ui";
+import { Button, Input, Card, ErrorState } from "../components/ui";
+import { supabase } from "../services/supabase";
+
 export function AuthPage({ register = false }: { register?: boolean }) {
-  const { profile, setProfile, notify } = useApp();
+  const { profile, setProfile, notify, user } = useApp();
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const submit = (e: FormEvent) => {
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setProfile({
-      ...profile,
-      name: register ? name.trim() : email.split("@")[0],
-      email,
-    });
-    notify("Đã mở trải nghiệm demo. Thông tin chỉ lưu trên trình duyệt này.");
-    navigate("/dashboard");
+    if (pending) return;
+    if (!supabase) {
+      await setProfile({
+        ...profile,
+        name: register ? name.trim() : email.split("@")[0],
+        email,
+      });
+      notify("Đã mở trải nghiệm demo. Thông tin chỉ lưu trên trình duyệt này.");
+      navigate("/dashboard");
+      return;
+    }
+
+    setPending(true);
+    setError("");
+    setConfirmation("");
+    const password = new FormData(e.currentTarget).get("password");
+    if (typeof password !== "string") {
+      setPending(false);
+      return;
+    }
+    try {
+      const credentials = { email: email.trim(), password };
+      const { data, error } = register
+        ? await supabase.auth.signUp({
+            ...credentials,
+            options: {
+              data: { display_name: name.trim() },
+              emailRedirectTo: new URL(
+                import.meta.env.BASE_URL,
+                window.location.origin,
+              ).href,
+            },
+          })
+        : await supabase.auth.signInWithPassword(credentials);
+      if (error) {
+        setError(
+          error.code === "email_not_confirmed"
+            ? "Hãy xác nhận email trước khi đăng nhập."
+            : error.code === "invalid_credentials"
+              ? "Email hoặc mật khẩu chưa đúng."
+              : register
+                ? "Không đăng ký được. Hãy kiểm tra thông tin và thử lại."
+                : "Không đăng nhập được. Vui lòng thử lại.",
+        );
+      } else if (data.session) {
+        navigate("/dashboard", { replace: true });
+      } else if (register) {
+        setConfirmation(
+          "Hãy kiểm tra hộp thư để xác nhận email, rồi đăng nhập.",
+        );
+      }
+    } catch {
+      setError("Không kết nối được với máy chủ. Vui lòng thử lại.");
+    } finally {
+      setPending(false);
+    }
   };
+  if (user) return <Navigate to="/dashboard" replace />;
   return (
     <div className="auth-form">
       <Link className="back-link" to="/">
@@ -31,13 +86,15 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           ? "Mỗi ngày một bài nghe, mỗi ngày thêm tự tin."
           : "Một bài nghe thú vị đang chờ bạn."}
       </p>
-      <div className="demo-notice">
-        <Info size={19} />
-        <span>
-          Đây là giao diện demo. Chưa kết nối xác thực tài khoản; mật khẩu không
-          được lưu hoặc gửi đi.
-        </span>
-      </div>
+      {!supabase && (
+        <div className="demo-notice">
+          <Info size={19} />
+          <span>
+            Đây là giao diện demo. Chưa kết nối xác thực tài khoản; mật khẩu
+            không được lưu hoặc gửi đi.
+          </span>
+        </div>
+      )}
       <form onSubmit={submit}>
         {register && (
           <label>
@@ -69,13 +126,24 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           <Input
             required
             type="password"
+            name="password"
             minLength={8}
             autoComplete={register ? "new-password" : "current-password"}
             placeholder="Ít nhất 8 ký tự"
           />
         </label>
-        <Button type="submit">
-          {register ? "Tạo hồ sơ demo" : "Vào trải nghiệm demo"}{" "}
+        {error && <ErrorState message={error} />}
+        {confirmation && <p role="status">{confirmation}</p>}
+        <Button type="submit" disabled={pending}>
+          {pending
+            ? "Đang xử lý…"
+            : supabase
+              ? register
+                ? "Đăng ký"
+                : "Đăng nhập"
+              : register
+                ? "Tạo hồ sơ demo"
+                : "Vào trải nghiệm demo"}{" "}
           <ArrowRight size={17} />
         </Button>
       </form>
@@ -93,9 +161,11 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   );
 }
 export function ProfilePage() {
-  const { profile, setProfile, notify } = useApp();
+  const { profile, setProfile, notify, savingProfile, user } = useApp();
+  const navigate = useNavigate();
   const [name, setName] = useState(profile.name);
   const [email, setEmail] = useState(profile.email);
+  const [signingOut, setSigningOut] = useState(false);
   return (
     <>
       <div className="page-heading">
@@ -110,14 +180,19 @@ export function ProfilePage() {
           </span>
           <div>
             <h2>{profile.name}</h2>
-            <span className="badge neutral">Hồ sơ cục bộ</span>
+            <span className="badge neutral">
+              {user ? "Tài khoản ListenUp" : "Hồ sơ cục bộ"}
+            </span>
           </div>
         </div>
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            setProfile({ ...profile, name: name.trim(), email });
-            notify("Đã lưu hồ sơ trên trình duyệt này.");
+            if (await setProfile({ ...profile, name: name.trim(), email })) {
+              notify(
+                user ? "Đã lưu hồ sơ." : "Đã lưu hồ sơ trên trình duyệt này.",
+              );
+            }
           }}
         >
           <label>
@@ -134,24 +209,55 @@ export function ProfilePage() {
             Email
             <Input
               type="email"
-              value={email}
+              value={user ? profile.email : email}
+              readOnly={Boolean(user)}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="ban@example.com"
             />
           </label>
           <p className="muted">
-            Hồ sơ chưa đồng bộ với tài khoản hoặc máy chủ.
+            {user
+              ? "Email dùng để đăng nhập."
+              : "Hồ sơ được lưu trên trình duyệt này."}
           </p>
-          <Button type="submit">
+          <Button type="submit" disabled={savingProfile || signingOut}>
             <Save size={17} /> Lưu thay đổi
           </Button>
         </form>
+        {user && (
+          <Button
+            variant="secondary"
+            disabled={signingOut || savingProfile}
+            onClick={async () => {
+              setSigningOut(true);
+              try {
+                const result = await supabase?.auth.signOut({ scope: "local" });
+                if (result?.error) throw result.error;
+                navigate("/login", { replace: true });
+              } catch {
+                notify("Không đăng xuất được. Vui lòng thử lại.");
+              } finally {
+                setSigningOut(false);
+              }
+            }}
+          >
+            {signingOut ? "Đang đăng xuất…" : "Đăng xuất"}
+          </Button>
+        )}
       </Card>
     </>
   );
 }
 export function SettingsPage() {
-  const { preferences, setPreferences, profile, setProfile, notify } = useApp();
+  const {
+    preferences,
+    setPreferences,
+    profile,
+    setProfile,
+    notify,
+    savingProfile,
+    user,
+  } = useApp();
   return (
     <>
       <div className="page-heading">
@@ -236,9 +342,13 @@ export function SettingsPage() {
             id="daily-goal"
             className="input"
             value={profile.goal}
-            onChange={(e) => {
-              setProfile({ ...profile, goal: Number(e.target.value) });
-              notify("Đã lưu mục tiêu học tập.");
+            disabled={savingProfile}
+            onChange={async (e) => {
+              if (
+                await setProfile({ ...profile, goal: Number(e.target.value) })
+              ) {
+                notify("Đã lưu mục tiêu học tập.");
+              }
             }}
           >
             {[5, 10, 15, 20, 30].map((n) => (
@@ -249,8 +359,9 @@ export function SettingsPage() {
           </select>
         </div>
         <p className="muted">
-          Các tùy chọn được lưu tự động trên trình duyệt này. Giao diện tối sẽ
-          được bổ sung trong giai đoạn sau.
+          {user
+            ? "Mục tiêu được lưu theo tài khoản. Tùy chọn trình phát được lưu trên trình duyệt này."
+            : "Các tùy chọn được lưu tự động trên trình duyệt này."}
         </p>
       </Card>
     </>

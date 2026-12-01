@@ -134,9 +134,7 @@ export default function AudioPlayer({
           <Headphones size={18} /> LẮNG NGHE VÀ KHÁM PHÁ
         </span>
         <span className="badge neutral">
-          {pronunciation
-            ? "Tiếng Anh · Giọng tổng hợp"
-            : "English · Demo audio"}
+          {pronunciation ? "Tiếng Anh · Giọng tổng hợp" : "Hội thoại tiếng Anh"}
         </span>
       </div>
       <div className="audio-timeline">

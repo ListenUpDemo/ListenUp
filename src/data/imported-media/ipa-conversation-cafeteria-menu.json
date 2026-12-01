@@ -1,0 +1,62 @@
+[
+  {
+    "start": 0.24,
+    "end": 3.02,
+    "speaker": "Audio",
+    "text": "Do you know what's on the menu at the cafeteria today?"
+  },
+  {
+    "start": 3.7,
+    "end": 7.78,
+    "speaker": "Audio",
+    "text": "They have grilled chicken, a vegetarian pasta, and a soup of the day."
+  },
+  {
+    "start": 8.54,
+    "end": 10.36,
+    "speaker": "Audio",
+    "text": "Do you know if they have any gluten-free options?"
+  },
+  {
+    "start": 11.06,
+    "end": 12.06,
+    "speaker": "Audio",
+    "text": "I'm trying to avoid gluten."
+  },
+  {
+    "start": 12.82,
+    "end": 13.46,
+    "speaker": "Audio",
+    "text": "Let me check."
+  },
+  {
+    "start": 14.08,
+    "end": 16.36,
+    "speaker": "Audio",
+    "text": "Okay, the grilled chicken is gluten-free."
+  },
+  {
+    "start": 16.94,
+    "end": 19.54,
+    "speaker": "Audio",
+    "text": "They also have a quinoa salad that should be safe."
+  },
+  {
+    "start": 20.14,
+    "end": 20.76,
+    "speaker": "Audio",
+    "text": "Great, thanks."
+  },
+  {
+    "start": 21.38,
+    "end": 23.48,
+    "speaker": "Audio",
+    "text": "Do you have any idea what the soup of the day is?"
+  },
+  {
+    "start": 23.84,
+    "end": 27.16,
+    "speaker": "Audio",
+    "text": "I think it's mushroom soup, but you might want to ask them to be sure."
+  }
+]

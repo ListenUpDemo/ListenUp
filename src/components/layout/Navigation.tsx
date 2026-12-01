@@ -32,7 +32,7 @@ export function Brand() {
 export function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const { profile } = useApp();
+  const { profile, user } = useApp();
   useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
@@ -49,8 +49,8 @@ export function Header() {
           <NavLink to="/dashboard">Góc học tập</NavLink>
         </nav>
         <div className="header-actions">
-          <Link className="login-link" to="/login">
-            Đăng nhập
+          <Link className="login-link" to={user ? "/profile" : "/login"}>
+            {user ? "Tài khoản" : "Đăng nhập"}
           </Link>
           <Link className="btn btn-primary btn-small" to="/adventure/daily">
             Luyện hằng ngày <ArrowUpRight size={16} />
@@ -77,7 +77,9 @@ export function Header() {
           <NavLink to="/adventure/daily">Luyện hằng ngày</NavLink>
           <NavLink to="/dashboard">Góc học tập</NavLink>
           <NavLink to="/bookmarks">Bài học đã lưu</NavLink>
-          <NavLink to="/login">Đăng nhập</NavLink>
+          <NavLink to={user ? "/profile" : "/login"}>
+            {user ? "Tài khoản" : "Đăng nhập"}
+          </NavLink>
         </nav>
       )}
     </header>

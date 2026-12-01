@@ -1,0 +1,80 @@
+[
+  {
+    "start": 0.0,
+    "end": 0.96,
+    "speaker": "Audio",
+    "text": "Is she single?"
+  },
+  {
+    "start": 2.18,
+    "end": 3.98,
+    "speaker": "Audio",
+    "text": "Today is my cousin's birthday."
+  },
+  {
+    "start": 4.48,
+    "end": 5.48,
+    "speaker": "Audio",
+    "text": "What's your cousin's name?"
+  },
+  {
+    "start": 5.84,
+    "end": 7.9,
+    "speaker": "Audio",
+    "text": "Kathy, I'm going to her house after dinner."
+  },
+  {
+    "start": 8.36,
+    "end": 9.14,
+    "speaker": "Audio",
+    "text": "How old is she?"
+  },
+  {
+    "start": 9.44,
+    "end": 10.14,
+    "speaker": "Audio",
+    "text": "She's 24."
+  },
+  {
+    "start": 10.58,
+    "end": 12.22,
+    "speaker": "Audio",
+    "text": "Mmm, she's my age."
+  },
+  {
+    "start": 12.8,
+    "end": 13.38,
+    "speaker": "Audio",
+    "text": "Is she pretty?"
+  },
+  {
+    "start": 13.84,
+    "end": 15.74,
+    "speaker": "Audio",
+    "text": "Yes, and she's very nice too."
+  },
+  {
+    "start": 16.2,
+    "end": 17.04,
+    "speaker": "Audio",
+    "text": "Is she single?"
+  },
+  {
+    "start": 17.52,
+    "end": 19.8,
+    "speaker": "Audio",
+    "text": "No, she's married and has two children."
+  },
+  {
+    "start": 20.32,
+    "end": 21.88,
+    "speaker": "Audio",
+    "text": "Oh, that's too bad."
+  },
+  {
+    "start": 22.34,
+    "end": 23.1,
+    "speaker": "Audio",
+    "text": "Not for her."
+  }
+]

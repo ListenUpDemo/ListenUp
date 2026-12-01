@@ -1,0 +1,74 @@
+[
+  {
+    "start": 0.21,
+    "end": 1.53,
+    "speaker": "Audio",
+    "text": "It's beginning to snow."
+  },
+  {
+    "start": 2.67,
+    "end": 3.89,
+    "speaker": "Audio",
+    "text": "Do you like snow?"
+  },
+  {
+    "start": 4.27,
+    "end": 5.67,
+    "speaker": "Audio",
+    "text": "No. I hate it."
+  },
+  {
+    "start": 5.97,
+    "end": 7.89,
+    "speaker": "Audio",
+    "text": "Why? Snow is so pretty."
+  },
+  {
+    "start": 8.25,
+    "end": 10.47,
+    "speaker": "Audio",
+    "text": "Yes, but I don't like to drive in it."
+  },
+  {
+    "start": 10.69,
+    "end": 12.35,
+    "speaker": "Audio",
+    "text": "Well, it's beginning to snow."
+  },
+  {
+    "start": 12.75,
+    "end": 14.57,
+    "speaker": "Audio",
+    "text": "And I have to drive to work."
+  },
+  {
+    "start": 15.03,
+    "end": 16.39,
+    "speaker": "Audio",
+    "text": "How far is it to work?"
+  },
+  {
+    "start": 16.65,
+    "end": 19.03,
+    "speaker": "Audio",
+    "text": "Six miles. Are we going to get much snow?"
+  },
+  {
+    "start": 19.59,
+    "end": 21.13,
+    "speaker": "Audio",
+    "text": "About twelve inches, they say."
+  },
+  {
+    "start": 21.43,
+    "end": 24.71,
+    "speaker": "Audio",
+    "text": "Oh no. Driving will be dangerous. Please be careful."
+  },
+  {
+    "start": 25.11,
+    "end": 28.03,
+    "speaker": "Audio",
+    "text": "I will. By the way, can I borrow your car?"
+  }
+]

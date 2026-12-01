@@ -5,10 +5,12 @@ import {
 } from "./legacyLessons";
 import stories from "./us-lessons.json";
 import audioTimings from "./usAudioTimings.json";
+import { importedLessons } from "./importedLessons";
+import { importedTopics } from "./importedTopic";
 
 export { levelLabels } from "./legacyLessons";
 
-export const topics = [
+export const sampleTopics = [
   {
     slug: "arrival",
     name: "Những ngày đầu",
@@ -41,8 +43,8 @@ export const topics = [
 
 const assetBase = `${import.meta.env.BASE_URL}assets`;
 
-export const lessons: Lesson[] = stories.map((story) => {
-  const topic = topics.find(({ slug }) => slug === story.topic);
+const sampleLessons: Lesson[] = stories.map((story) => {
+  const topic = sampleTopics.find(({ slug }) => slug === story.topic);
   const timing = audioTimings[story.id as keyof typeof audioTimings];
   if (!topic || !timing) throw new Error(`Missing lesson data for ${story.id}`);
 
@@ -73,5 +75,18 @@ export const lessons: Lesson[] = stories.map((story) => {
   };
 });
 
-export const allLessons = [...lessons, ...legacyLessons];
-export const allTopics = [...topics, ...legacyTopics];
+const availableTopics = importedTopics.filter(({ slug }) =>
+  importedLessons.some(({ topic }) => topic === slug),
+);
+export const topics = importedLessons.length ? availableTopics : sampleTopics;
+export const lessons = importedLessons.length
+  ? topics.flatMap(({ slug }) =>
+      importedLessons.filter(({ topic }) => topic === slug),
+    )
+  : sampleLessons;
+export const allLessons = [
+  ...importedLessons,
+  ...sampleLessons,
+  ...legacyLessons,
+];
+export const allTopics = [...availableTopics, ...sampleTopics, ...legacyTopics];

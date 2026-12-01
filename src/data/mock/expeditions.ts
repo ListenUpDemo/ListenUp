@@ -1,4 +1,12 @@
-import { allLessons, allTopics, lessons, levelLabels, topics } from "./lessons";
+import {
+  allLessons,
+  allTopics,
+  lessons,
+  levelLabels,
+  sampleTopics,
+  topics,
+} from "./lessons";
+import { isImportedLesson } from "./importedTopic";
 import type { Attempt, Lesson } from "../../types";
 import type {
   AdventureState,
@@ -16,30 +24,42 @@ const stagesFor = (selection: Lesson[]): QuestionStage[] =>
   );
 
 const levels = Object.keys(levelLabels) as (keyof typeof levelLabels)[];
-export const campaigns: Expedition[] = allTopics.flatMap((topic) =>
-  levels.flatMap((level) => {
-    const selection = allLessons.filter(
-      (lesson) => lesson.topic === topic.slug && lesson.level === level,
-    );
-    return selection.length
+export const campaigns: Expedition[] = allTopics.flatMap((topic) => {
+  const selection = allLessons.filter((lesson) => lesson.topic === topic.slug);
+  if (selection.some(({ id }) => isImportedLesson(id))) {
+    return selection.map((lesson) => ({
+      id: lesson.id,
+      kind: "campaign",
+      title: lesson.title,
+      topic: topic.slug,
+      stages: stagesFor([lesson]),
+    }));
+  }
+  return levels.flatMap((level) => {
+    const atLevel = selection.filter((lesson) => lesson.level === level);
+    return atLevel.length
       ? [
           {
             id: `${topic.slug}-${level.toLowerCase()}`,
             kind: "campaign" as const,
             title: `${topic.name} · ${level}`,
             topic: topic.slug,
-            stages: stagesFor(selection),
+            stages: stagesFor(atLevel),
           },
         ]
       : [];
-  }),
+  });
+});
+
+const rewardTopicSlugs = new Set(
+  [...topics, ...sampleTopics].map(({ slug }) => slug),
 );
 
 export const campaignTopics = Object.fromEntries(
-  topics.map((topic) => [
-    topic.slug,
+  [...rewardTopicSlugs].map((slug) => [
+    slug,
     campaigns
-      .filter((campaign) => campaign.topic === topic.slug)
+      .filter((campaign) => campaign.topic === slug)
       .map((campaign) => campaign.id),
   ]),
 );
@@ -55,8 +75,8 @@ export function getJourneyProgress(
   const attempted = new Set(
     [...earlierAttempts, ...state.attempts].map(({ lessonId }) => lessonId),
   );
-  const completed = new Set(
-    journeyCampaigns
+  const completedCampaigns = new Set(
+    campaigns
       .filter(
         ({ id, stages }) =>
           state.clearedCampaigns.includes(id) ||
@@ -64,13 +84,24 @@ export function getJourneyProgress(
       )
       .map(({ id }) => id),
   );
+  const completed = new Set(
+    journeyCampaigns
+      .map(({ id }) => id)
+      .filter((id) => completedCampaigns.has(id)),
+  );
   const nextIndex = journeyCampaigns.findIndex(({ id }) => !completed.has(id));
   const lockedCampaigns =
     nextIndex < 0
       ? []
-      : journeyCampaigns
-          .slice(nextIndex + 1)
-          .filter(({ id }) => !completed.has(id));
+      : journeyCampaigns.slice(nextIndex + 1).filter((campaign) => {
+          const run = state.runs[runKey(campaign)];
+          const inProgress =
+            isImportedLesson(campaign.id) &&
+            run &&
+            !run.finished &&
+            !run.failed;
+          return !completed.has(campaign.id) && !inProgress;
+        });
   const lockedLessons = new Set(
     lockedCampaigns.flatMap(({ stages }) =>
       stages.map(({ lesson }) => lesson.id),
@@ -78,6 +109,7 @@ export function getJourneyProgress(
   );
   return {
     completed,
+    completedCampaigns,
     next: journeyCampaigns[nextIndex],
     lockedCampaigns: new Set(lockedCampaigns.map(({ id }) => id)),
     lockedLessons,
@@ -107,15 +139,12 @@ export function dailyExpedition(
   ].join("-");
   const id = `us-daily-${stamp}`;
   const existing = runs[`daily:${id}`];
-  const pool = existing
-    ? lessons
-    : lessons.filter(({ id }) => !lockedLessons.has(id));
+  const pool = lessons.filter(({ id }) => !lockedLessons.has(id));
+  const savedIds = existing?.dailyLessonIds;
   const offset =
     Math.floor(Date.UTC(year, month, day) / 86_400_000) % pool.length;
-  const selection = existing?.dailyLessonIds
-    ? existing.dailyLessonIds.flatMap((id) =>
-        lessons.filter((lesson) => lesson.id === id),
-      )
+  const selection = savedIds
+    ? savedIds.flatMap((id) => allLessons.filter((lesson) => lesson.id === id))
     : [
         ...new Set(
           [0, 1, pool.length > 3 ? 3 : 2].map(
@@ -127,9 +156,14 @@ export function dailyExpedition(
     id,
     kind: "daily",
     title: "Luyện tập hằng ngày",
-    stages: stagesFor(selection),
+    stages:
+      savedIds && savedIds.length !== selection.length
+        ? []
+        : stagesFor(selection),
   };
 }
 
 export const runKey = (expedition: Expedition) =>
-  `${expedition.kind}:${expedition.id}`;
+  expedition.kind === "campaign" && isImportedLesson(expedition.id)
+    ? `lesson:${expedition.id}`
+    : `${expedition.kind}:${expedition.id}`;
