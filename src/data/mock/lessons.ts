@@ -7,6 +7,7 @@ import stories from "./us-lessons.json";
 import audioTimings from "./usAudioTimings.json";
 import { importedLessons } from "./importedLessons";
 import { importedTopics } from "./importedTopic";
+import { sortByLevel } from "../../utils/scoring.mjs";
 
 export { levelLabels } from "./legacyLessons";
 
@@ -78,15 +79,21 @@ const sampleLessons: Lesson[] = stories.map((story) => {
 const availableTopics = importedTopics.filter(({ slug }) =>
   importedLessons.some(({ topic }) => topic === slug),
 );
+const orderedImportedLessons = sortByLevel(
+  availableTopics.flatMap(({ slug }) =>
+    importedLessons.filter(({ topic }) => topic === slug),
+  ),
+);
+const orderedSampleLessons = sortByLevel(sampleLessons);
+const orderedLegacyLessons = sortByLevel(legacyLessons);
+
 export const topics = importedLessons.length ? availableTopics : sampleTopics;
 export const lessons = importedLessons.length
-  ? topics.flatMap(({ slug }) =>
-      importedLessons.filter(({ topic }) => topic === slug),
-    )
-  : sampleLessons;
-export const allLessons = [
-  ...importedLessons,
-  ...sampleLessons,
-  ...legacyLessons,
-];
+  ? orderedImportedLessons
+  : orderedSampleLessons;
+export const allLessons = sortByLevel([
+  ...orderedImportedLessons,
+  ...orderedSampleLessons,
+  ...orderedLegacyLessons,
+]);
 export const allTopics = [...availableTopics, ...sampleTopics, ...legacyTopics];

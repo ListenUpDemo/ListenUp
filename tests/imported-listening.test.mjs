@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import test from "node:test";
 import lessons from "../src/data/mock/imported-exercises.json" with { type: "json" };
 import { importedTopics } from "../src/data/mock/importedTopic.ts";
+import { compareLevels, sortByLevel } from "../src/utils/scoring.mjs";
 
 const media = new URL("../src/data/imported-media/", import.meta.url);
 
@@ -15,6 +16,28 @@ test("the imported catalog uses each of the 11 archive topics", () => {
     lessons.filter(({ topic }) => topic === "transport-and-travel").length,
     8,
   );
+});
+
+test("IPA listening lessons sort in ascending A1 -> A2 -> B1 order", () => {
+  const ordered = sortByLevel(
+    importedTopics.flatMap(({ slug }) =>
+      lessons.filter(({ topic }) => topic === slug),
+    ),
+  );
+  assert.equal(ordered.length, 43);
+  for (let i = 1; i < ordered.length; i++) {
+    assert.ok(compareLevels(ordered[i - 1].level, ordered[i].level) <= 0);
+  }
+  assert.deepEqual(
+    ordered.slice(0, 2).map(({ id, level }) => [id, level]),
+    [
+      ["ipa-46-how-about-a-drink", "A1"],
+      ["ipa-conversation-1-talking-about-pets", "A1"],
+    ],
+  );
+  assert.equal(ordered.filter(({ level }) => level === "A1").length, 2);
+  assert.equal(ordered.filter(({ level }) => level === "A2").length, 23);
+  assert.equal(ordered.filter(({ level }) => level === "B1").length, 18);
 });
 
 test("IPA listening lessons have unique IDs and valid answer choices", () => {

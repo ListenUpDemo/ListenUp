@@ -14,3 +14,13 @@ export function normalizeSearch(value) {
     .toLowerCase()
     .trim();
 }
+const LEVEL_ORDER = { A1: 0, A2: 1, B1: 2, B2: 3 };
+export function compareLevels(a, b) {
+  return (
+    (LEVEL_ORDER[a] ?? Number.MAX_SAFE_INTEGER) -
+    (LEVEL_ORDER[b] ?? Number.MAX_SAFE_INTEGER)
+  );
+}
+export function sortByLevel(items, getLevel = (item) => item.level) {
+  return [...items].sort((a, b) => compareLevels(getLevel(a), getLevel(b)));
+}

@@ -110,7 +110,7 @@ Transcript line-height 1.7–1.8. Các card hoặc màn hình nhỏ có thể đ
 
 Trang chủ hiển thị năng lượng, vàng, cửa hàng, bài luyện hằng ngày và các chủ đề văn hóa đời thường. Thẻ bài trong thư viện có minh họa, tên, trình độ, chủ đề, thời lượng, dấu trang và nút bắt đầu nghe.
 
-Trang chủ và `/topics` dùng chung lộ trình dọc có đường cong, mỗi điểm dừng là một bài luyện theo trình độ. Bấm bất kỳ đâu trên thẻ đã mở để vào bài. Nếu nhân vật cần di chuyển, trang bài luyện mở khi chuyển động kết thúc. Bài đầu mở sẵn. Hoàn thành bài đang mở trên lộ trình hoặc qua thư viện hay bài luyện hằng ngày mở bài chưa hoàn thành kế tiếp. Tại màn hình hoàn thành, bạn học và pet đã trang bị di chuyển từ bài vừa làm đến bài vừa mở. Khi quay lại lộ trình, nhân vật đứng ở bài đang học. Bạn học dùng tư thế đứng tĩnh và pet dùng sprite đi bộ. Chế độ giảm chuyển động đưa nhân vật tới điểm mới ngay.
+Trang chủ và `/topics` dùng chung lộ trình dọc có đường cong, mỗi điểm dừng là một bài luyện được sắp xếp theo trình độ tăng dần (A1 → A2 → B1 → B2). Bấm bất kỳ đâu trên thẻ đã mở để vào bài. Nếu nhân vật cần di chuyển, trang bài luyện mở khi chuyển động kết thúc. Bài đầu mở sẵn. Hoàn thành bài đang mở trên lộ trình hoặc qua thư viện hay bài luyện hằng ngày mở bài chưa hoàn thành kế tiếp. Tại màn hình hoàn thành, bạn học và pet đã trang bị di chuyển từ bài vừa làm đến bài vừa mở. Khi quay lại lộ trình, nhân vật đứng ở bài đang học. Bạn học dùng tư thế đứng tĩnh và pet dùng sprite đi bộ. Chế độ giảm chuyển động đưa nhân vật tới điểm mới ngay.
 
 Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc dấu tiếng Việt. Kết hợp được trình độ A1/A2/B1/B2 và chủ đề. Hiển thị số bài phù hợp, empty state và thao tác xóa bộ lọc. Chi tiết bài học hiển thị mục tiêu, số câu, transcript, lưu bài và bắt đầu luyện nghe.
 
@@ -189,7 +189,7 @@ tests/
 | Transcript          | JSON `{ start, end, speaker, text }[]`, đơn vị giây; có thể mở rộng WebVTT |
 | Font                | WOFF2, hiện do @fontsource/inter đóng gói vào build                        |
 
-Khi có bộ MP3, 43 bài và 86 câu hỏi thuộc 11 chủ đề dùng chung ở Hành trình, Thư viện, gợi ý học và bài luyện hằng ngày mới. Một điểm dừng tương ứng một bài. Câu hỏi kết hợp nghe hiểu với nguyên âm đơn, nguyên âm đôi, âm yếu và nối âm theo nội dung hội thoại. Supabase đồng bộ dấu trang và lượt làm của bộ MP3 theo tài khoản. Trình duyệt gửi lại dữ liệu IPA đã lưu cục bộ của cùng tài khoản. Thư mục `src/data/imported-media/` (43 MP3 và transcript) được lưu trong kho mã nguồn và đóng gói vào bản build GitHub Pages.
+Khi có bộ MP3, 43 bài và 86 câu hỏi thuộc 11 chủ đề dùng chung ở Hành trình, Thư viện, gợi ý học và bài luyện hằng ngày mới, sắp xếp theo trình độ tăng dần (A1 → A2 → B1 → B2). Một điểm dừng tương ứng một bài. Câu hỏi kết hợp nghe hiểu với nguyên âm đơn, nguyên âm đôi, âm yếu và nối âm theo nội dung hội thoại. Supabase đồng bộ dấu trang và lượt làm của bộ MP3 theo tài khoản. Trình duyệt gửi lại dữ liệu IPA đã lưu cục bộ của cùng tài khoản. Thư mục `src/data/imported-media/` (43 MP3 và transcript) được lưu trong kho mã nguồn và đóng gói vào bản build GitHub Pages.
 
 Khi không có dữ liệu trong `src/data/imported-media/`, ứng dụng dùng danh mục dự phòng gồm 6 bài mẫu, 18 câu hỏi và 4 chủ đề. Bài mẫu vẫn mở được từ dấu trang, lịch sử hoặc đường dẫn bài đã lưu khi có bộ MP3. Mức CEFR là nhãn minh họa.
 

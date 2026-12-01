@@ -8,12 +8,12 @@ Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu h�
 
 - Nhập 43 MP3 nguyên bản từ ZIP do người dùng cung cấp và tạo transcript có mốc thời gian bằng Whisper chạy cục bộ.
 - Dùng 11 nhóm thư mục trong ZIP làm chủ đề chính ở Hành trình, Thư viện, gợi ý học và bài luyện hằng ngày. Mỗi bài có một câu nghe hiểu và một câu phát âm dựa trên từ hoặc cụm từ trong hội thoại, tổng cộng 86 câu. Các câu IPA bao gồm nguyên âm đơn, nguyên âm đôi, nối âm, đồng hóa và âm yếu.
-- Mỗi bài MP3 là một điểm dừng. Lượt đang làm dùng chung giữa Hành trình và Thư viện. Bài mẫu trước đây vẫn mở qua lịch sử, dấu trang hoặc đường dẫn bài đã lưu.
+- Mỗi bài MP3 là một điểm dừng. Các bài trên Hành trình, Thư viện và danh mục tổng hợp được sắp xếp theo trình độ tăng dần (A1 → A2 → B1 → B2), giữ nguyên thứ tự chủ đề trong từng trình độ. Lượt đang làm dùng chung giữa Hành trình và Thư viện. Bài mẫu trước đây vẫn mở qua lịch sử, dấu trang hoặc đường dẫn bài đã lưu.
 - Các bài dùng luồng luyện hiện có. Dấu trang và lượt làm đồng bộ với Supabase khi đăng nhập. Dữ liệu IPA từng lưu cục bộ được gửi lại khi mở lại đúng tài khoản trên trình duyệt cũ.
 
 ### Đã kiểm chứng
 
-- `npm test` đạt 27/27. `npm run build` thành công. Bản build chế độ Pages đã được cập nhật để đóng gói đủ 43 MP3 và transcript của bộ IPA từ `src/data/imported-media/`.
+- `npm test` đạt 29/29 (bổ sung kiểm thử `compareLevels`, `sortByLevel` và thứ tự A1 → A2 → B1 của 43 bài IPA). `npm run build` và `npm run build -- --mode pages` thành công. Bản build chế độ Pages đã được cập nhật để đóng gói đủ 43 MP3 và transcript của bộ IPA từ `src/data/imported-media/`.
 - Chromium xác nhận thư viện có 43 bài và lộ trình có 11 nhóm, bộ lọc Đi lại và du lịch trả 8 bài. Hoàn thành *Meeting an Old Friend* từ hai đường vào dùng chung một lượt, tua MP3 từ transcript, giữ kết quả 2/2 sau khi tải lại và mở đúng bài kế tiếp. Bài luyện hằng ngày dùng MP3. Trang chủ, Thư viện và Lộ trình không tràn ngang ở 360, 768 và 1280 px.
 - Đối chiếu 43 MP3 với nội dung trong ZIP theo từng byte. Kiểm tra mốc thời gian transcript trong phạm vi thời lượng audio.
 - Chromium mở đủ 43 bài từ bộ lọc, giữ dấu trang sau khi tải lại, phát MP3 và tua từ transcript tới 11,96 giây. Hoàn thành *Would You Call Me?* với 2/2 câu đúng và mở lại được kết quả sau khi tải lại trang.

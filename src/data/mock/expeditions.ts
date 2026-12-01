@@ -7,6 +7,7 @@ import {
   topics,
 } from "./lessons";
 import { isImportedLesson } from "./importedTopic";
+import { sortByLevel } from "../../utils/scoring.mjs";
 import type { Attempt, Lesson } from "../../types";
 import type {
   AdventureState,
@@ -24,32 +25,37 @@ const stagesFor = (selection: Lesson[]): QuestionStage[] =>
   );
 
 const levels = Object.keys(levelLabels) as (keyof typeof levelLabels)[];
-export const campaigns: Expedition[] = allTopics.flatMap((topic) => {
-  const selection = allLessons.filter((lesson) => lesson.topic === topic.slug);
-  if (selection.some(({ id }) => isImportedLesson(id))) {
-    return selection.map((lesson) => ({
-      id: lesson.id,
-      kind: "campaign",
-      title: lesson.title,
-      topic: topic.slug,
-      stages: stagesFor([lesson]),
-    }));
-  }
-  return levels.flatMap((level) => {
-    const atLevel = selection.filter((lesson) => lesson.level === level);
-    return atLevel.length
-      ? [
-          {
-            id: `${topic.slug}-${level.toLowerCase()}`,
-            kind: "campaign" as const,
-            title: `${topic.name} · ${level}`,
-            topic: topic.slug,
-            stages: stagesFor(atLevel),
-          },
-        ]
-      : [];
-  });
-});
+export const campaigns: Expedition[] = sortByLevel(
+  allTopics.flatMap((topic) => {
+    const selection = allLessons.filter(
+      (lesson) => lesson.topic === topic.slug,
+    );
+    if (selection.some(({ id }) => isImportedLesson(id))) {
+      return selection.map((lesson) => ({
+        id: lesson.id,
+        kind: "campaign" as const,
+        title: lesson.title,
+        topic: topic.slug,
+        stages: stagesFor([lesson]),
+      }));
+    }
+    return levels.flatMap((level) => {
+      const atLevel = selection.filter((lesson) => lesson.level === level);
+      return atLevel.length
+        ? [
+            {
+              id: `${topic.slug}-${level.toLowerCase()}`,
+              kind: "campaign" as const,
+              title: `${topic.name} · ${level}`,
+              topic: topic.slug,
+              stages: stagesFor(atLevel),
+            },
+          ]
+        : [];
+    });
+  }),
+  (campaign) => campaign.stages[0].lesson.level,
+);
 
 const rewardTopicSlugs = new Set(
   [...topics, ...sampleTopics].map(({ slug }) => slug),

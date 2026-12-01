@@ -72,7 +72,7 @@ python scripts/import-listening.py "C:\Users\ngotr\Downloads\drive-download-2026
 npm run dev
 ```
 
-Sau khi nhập, mở **Hành trình** hoặc **Bài học** để xem 11 chủ đề chính từ bộ MP3. Bài đầu là *Meeting an Old Friend*. Mỗi bài có một câu nghe hiểu và một câu nhận diện âm, giải thích bằng tiếng Việt. Phiên âm dùng quy ước Anh Mỹ khi cần chỉ rõ giọng. Câu về biến thể nối âm ghi rõ ngữ cảnh nói nhanh. Transcript nhận dạng tự động có thể sai ở tên riêng hoặc từ nói nhanh.
+Sau khi nhập, mở **Hành trình** hoặc **Bài học** để xem 11 chủ đề chính từ bộ MP3 được sắp xếp theo trình độ tăng dần (A1 → A2 → B1 → B2). Bài đầu là *How About a Drink?* (A1). Mỗi bài có một câu nghe hiểu và một câu nhận diện âm, giải thích bằng tiếng Việt. Phiên âm dùng quy ước Anh Mỹ khi cần chỉ rõ giọng. Câu về biến thể nối âm ghi rõ ngữ cảnh nói nhanh. Transcript nhận dạng tự động có thể sai ở tên riêng hoặc từ nói nhanh.
 
 Các MP3 và transcript đã nhập nằm trong `src/data/imported-media/`, được theo dõi trong Git và đóng gói vào bản build GitHub Pages triển khai từ nhánh `main`. Nếu thư mục này chưa có tệp, ứng dụng dùng danh mục dự phòng gồm 6 bài mẫu. Quyền phân phối công khai bộ MP3 từ nguồn người dùng cung cấp chưa được xác nhận chính thức. Supabase lưu mã bài và dữ liệu chấm điểm để đồng bộ dấu trang và lượt làm khi đăng nhập. Dấu trang và lượt IPA từng lưu trên máy được gửi lên khi mở lại đúng tài khoản trong trình duyệt đã làm bài. Khách tiếp tục lưu trên thiết bị.
 
