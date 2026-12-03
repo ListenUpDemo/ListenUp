@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -17,6 +18,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
@@ -56,7 +59,29 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_xdP6qLtGIcr4RmjkLMGI1g_Gr7__A9T' }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
+        id: upload
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: dist
+      - name: Wait for Pages artifact
+        shell: bash
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPLOADED_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=${PAGES_ARTIFACT_NAME}"
+          for attempt in {1..20}; do
+            if listed_id="$(gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id')" &&
+               [[ "$listed_id" == "$UPLOADED_ARTIFACT_ID" && -n "$listed_id" ]]; then
+              echo "Pages artifact ${PAGES_ARTIFACT_NAME} is available."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "::error::Uploaded Pages artifact ${PAGES_ARTIFACT_NAME} did not become available."
+          exit 1
       - uses: actions/deploy-pages@v5
         id: publish
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}

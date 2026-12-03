@@ -19,7 +19,7 @@ Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu h�
 
 ### Còn lại
 
-- Bản GitHub Pages cần bốn Actions Secrets để nhúng ảnh mùa. Đã chuẩn bị thay đổi workflow và kiểm tra bản build chế độ Pages tại máy, có đủ bốn AVIF nhúng và dòng ghi công. Cần cấu hình secret trên kho GitHub trước khi xác nhận bản công khai.
+- Bản build chế độ Pages tại máy có đủ bốn AVIF nhúng và dòng ghi công. Đã cấu hình bốn Actions Secrets trên kho chính. GitHub Actions đã build và tải gói web lên nhưng bước xuất bản gặp lỗi tra cứu artifact. Cần kiểm chứng bản công khai sau khi workflow chờ đúng gói của từng lần chạy.
 
 ## Bộ hội thoại luyện IPA · 01/12/2026
 
