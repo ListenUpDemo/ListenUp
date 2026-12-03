@@ -2,6 +2,25 @@
 
 Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu hình Supabase cho báo cáo môn học. Đặc tả đầy đủ nằm trong PROJECT_SPEC.md. Quy tắc phát triển nằm trong AGENTS.md.
 
+## Giao diện bốn mùa
+
+### Đã triển khai
+
+- Thêm Mặc định, Mùa xuân, Mùa hạ, Mùa thu và Mùa đông. Giao diện mùa đổi bảng màu và nền toàn trang, với ảnh cắt từ ZIP của macrovector trên Magnific. Nền phong cảnh CSS hiển thị khi không có ảnh cục bộ.
+- Thêm nhóm Giao diện trong Cửa hàng. Mỗi mùa giá 60 vàng, mua một lần, áp dụng trong Cửa hàng hoặc Cài đặt. Mặc định luôn có sẵn. Vật phẩm đã mua và giao diện đang dùng lưu cùng tiến trình phiêu lưu trong trình duyệt.
+- Thêm script nhập ảnh trên Windows và hiển thị dòng ghi công “designed by macrovector - Magnific.com” theo chứng nhận Free của bộ tranh.
+
+### Đã kiểm chứng
+
+- `npm test` đạt 31/31, gồm kiểm tra đủ vàng, chống mua trùng, áp dụng đúng vật phẩm đã sở hữu và đọc trạng thái đã lưu.
+- `npm run build` thành công với và không có ảnh nhập.
+- Chrome headless mở được bốn ảnh cắt 1500 × 600, mua và áp dụng từng giao diện, đổi bằng bàn phím và Cài đặt, quay về Mặc định và giữ lựa chọn qua tải lại. Kiểm tra Cửa hàng, Hành trình, Cài đặt, Đăng nhập và Thư viện tại 360, 768 và 1280 px không tràn ngang.
+- Trong giao diện Mùa thu, Chrome xác nhận thư viện → luyện nghe → kết quả. Đã thử lưu bài qua tải lại, phát/tạm dừng audio, tua bằng transcript, nhận vàng và tải lại kết quả.
+
+### Còn lại
+
+- Ảnh nhập nằm ngoài Git. Kiểm tra giao diện đợt này thực hiện cục bộ trên Chrome ở chế độ demo.
+
 ## Bộ hội thoại luyện IPA · 01/12/2026
 
 ### Đã triển khai

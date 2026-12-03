@@ -29,6 +29,9 @@ import {
 } from "../../services/learningData";
 import { supabase } from "../../services/supabase";
 import { Button, ErrorState, Loading } from "../../components/ui";
+import { activeTheme } from "../../features/themes/selection";
+import { themeArtwork } from "../../features/themes/artwork";
+import ThemeArtworkCredit from "../../features/themes/ThemeArtworkCredit";
 
 type LearningData = Awaited<ReturnType<typeof loadLearningData>>;
 
@@ -216,7 +219,20 @@ function LearningProvider({
   data?: LearningData;
 }) {
   const state = useAppState(user, data);
-  return <AppContext.Provider value={state}>{children}</AppContext.Provider>;
+  const theme = activeTheme(state.adventure);
+  const artwork = themeArtwork(theme);
+  return (
+    <AppContext.Provider value={state}>
+      <div className="app-theme" data-theme={theme} style={artwork}>
+        {children}
+        {artwork && (
+          <div className="container theme-background-credit">
+            <ThemeArtworkCredit />
+          </div>
+        )}
+      </div>
+    </AppContext.Provider>
+  );
 }
 
 function AccountData({ user, children }: { user: User; children: ReactNode }) {

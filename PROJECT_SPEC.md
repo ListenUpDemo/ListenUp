@@ -39,7 +39,7 @@ Backend cho báo cáo môn học dùng Supabase Free. Khi có cấu hình, ứng
 | `/practice/:lessonId/result`               | Điểm, đáp án, giải thích và luyện lại               | LearningLayout  |
 | `/adventure/campaign/:campaignId`          | Bài luyện theo chủ đề và trình độ                   | LearningLayout  |
 | `/adventure/daily`                         | Bài luyện tập theo ngày                             | LearningLayout  |
-| `/shop`                                    | Mua đồ ăn, nạp lượt dụng cụ, chọn bạn đồng hành     | PublicLayout    |
+| `/shop`                                    | Mua đồ ăn, nạp lượt dụng cụ, chọn bạn đồng hành và giao diện | PublicLayout    |
 | `/topics`                                  | Lộ trình dọc để chọn chủ đề và trình độ             | PublicLayout    |
 | `/topics/:slug`                            | Thư viện theo chủ đề                                | PublicLayout    |
 | `/dashboard`                               | Tổng quan, gợi ý bài học, thống kê và lịch sử       | DashboardLayout |
@@ -48,7 +48,7 @@ Backend cho báo cáo môn học dùng Supabase Free. Khi có cấu hình, ứng
 | `/login`                                   | Đăng nhập Supabase hoặc mở hồ sơ demo               | AuthLayout      |
 | `/register`                                | Đăng ký Supabase hoặc tạo hồ sơ demo                | AuthLayout      |
 | `/profile`                                 | Hồ sơ và đăng xuất                                  | DashboardLayout |
-| `/settings`                                | Tốc độ, âm lượng, transcript và mục tiêu học        | DashboardLayout |
+| `/settings`                                | Giao diện, tốc độ, âm lượng, transcript và mục tiêu học | DashboardLayout |
 | URL không hợp lệ                           | Trang không tìm thấy, có đường về thư viện          | PublicLayout    |
 | `/admin`, `/admin/lessons`, `/admin/media` | Dự kiến quản trị, chưa triển khai                   | Giai đoạn sau   |
 
@@ -76,6 +76,8 @@ Header dẫn đến Hành trình, Bài học, Cửa hàng và Góc học tập, 
 | Journey Gold | `#EBBD68` | Điểm nhấn trên nền hành trình tối |
 
 Trang chủ dùng nền tối, đường chân trời thành phố và minh họa toàn thân của bạn học. Trong buổi luyện, khung phản hồi hiển thị minh họa từ đầu đến thắt lưng với bốn biểu cảm riêng cho trạng thái bình thường, trả lời sai, trả lời đúng và hoàn thành bài. Khung nằm cạnh câu hỏi trên desktop và nằm ngay trước nút kiểm tra hoặc đi tiếp trên màn hình nhỏ. Biểu cảm vui có hiệu ứng ngắn và hỗ trợ reduced motion. Chữ thường cần tương phản tối thiểu 4.5:1.
+
+Giao diện Mặc định dùng bảng màu trên. Mùa xuân dùng hồng hoa và xanh non, Mùa hạ dùng xanh lá và xanh trời, Mùa thu dùng cam và vàng ấm, Mùa đông dùng xanh băng và trắng tuyết. Token áp dụng cho cả bốn layout. Nền tranh có lớp màu giảm độ nổi để giữ chữ và nội dung luyện nghe dễ đọc. Nhập ảnh từ ZIP trước khi build để dùng tranh có ghi công trên website. Bản thiếu ảnh dùng nền phong cảnh CSS theo mùa.
 
 ### Font và kích thước
 
@@ -131,6 +133,7 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 - Mỗi câu được tính thưởng cho 15 vàng. Sổ tay còn lượt ghi cộng thêm 20%, 40% hoặc 60% tùy loại, dùng một lượt và lưu cụm phát âm theo bài. Mỗi cụm chỉ xuất hiện một lần trong mục Sổ tay cụm từ. Từ điển và sổ tay có thể nạp lượt với giá thấp hơn giá mua.
 - Vật phẩm mang theo được chốt khi bắt đầu lượt. Quà giữa bài cho đồ ăn, quà cuối bài cho từ điển hoặc sổ tay đã mở khóa. Nếu đã sở hữu dụng cụ nhận được, lượt dùng được nạp đầy. Mỗi quà chỉ nhận một lần.
 - Cửa hàng bán đồ ăn, từ điển, sổ tay và bạn đồng hành. Vàng ban đầu bằng 0 và kiếm được qua câu hỏi.
+- Cửa hàng → Giao diện (`/shop?category=theme`) hiển thị ảnh xem trước của năm giao diện. Mặc định luôn có sẵn. Mỗi giao diện mùa có giá 60 vàng, mua một lần và không yêu cầu hoàn thành chủ đề. Có thể áp dụng giao diện đã sở hữu tại Cửa hàng hoặc Cài đặt. Giao diện đang dùng và vật phẩm đã mua lưu cùng tiến trình phiêu lưu trong trình duyệt.
 
 ### Kết quả, tiến độ và hồ sơ
 

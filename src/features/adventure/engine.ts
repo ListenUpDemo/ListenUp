@@ -1,5 +1,7 @@
 import { findItem, items, slots } from "../../data/mock/adventureItems.ts";
+import { findTheme } from "../../data/mock/themes.ts";
 import { gradeAnswers } from "../../utils/scoring.mjs";
+import { ownsTheme, themeInventoryKey } from "../themes/selection.ts";
 import type { AdventureItem } from "../../data/mock/adventureItems";
 import type {
   AdventureState,
@@ -44,6 +46,7 @@ type ExpeditionAction = { expedition: Expedition; key: string };
 type RunAction = ExpeditionAction & { index: number; version: string };
 export type AdventureAction =
   | { type: "buy" | "repair" | "equip"; itemId: string; unlocked: number }
+  | { type: "buy-theme" | "equip-theme"; themeId: string }
   | { type: "drink"; itemId: string }
   | ({ type: "start"; version: string } & ExpeditionAction)
   | ({
@@ -172,6 +175,22 @@ export function applyAdventureAction(
 ): AdventureState {
   let state = settleHealth(current, now);
   if ("itemId" in action) return manageGear(state, action);
+  if ("themeId" in action) {
+    const theme = findTheme(action.themeId);
+    if (!theme) return state;
+    const owned = ownsTheme(state, theme.id);
+    if (action.type === "equip-theme") {
+      return owned && theme.id !== state.themeId
+        ? { ...state, themeId: theme.id }
+        : state;
+    }
+    if (owned || state.coins < theme.price) return state;
+    return {
+      ...state,
+      coins: state.coins - theme.price,
+      inventory: { ...state.inventory, [themeInventoryKey(theme.id)]: 1 },
+    };
+  }
   const { key, expedition } = action;
   const run = state.runs[key];
   if (action.type === "start") {

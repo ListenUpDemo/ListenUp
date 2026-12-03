@@ -7,8 +7,60 @@ import {
   resolvedStage,
   settleHealth,
 } from "../src/features/adventure/engine.ts";
+import { findTheme } from "../src/data/mock/themes.ts";
+import { activeTheme, ownsTheme } from "../src/features/themes/selection.ts";
 
 const now = 1_000_000;
+
+test("giao diện mùa chỉ được mua một lần và dùng vàng hiện có", () => {
+  const themeId = "spring";
+  const { price } = findTheme(themeId);
+  const legacy = {
+    ...initialAdventure,
+    coins: price - 1,
+    inventory: { "cat-1": 1 },
+  };
+  const buy = { type: "buy-theme", themeId };
+  assert.equal(applyAdventureAction(legacy, buy, now), legacy);
+  assert.equal(activeTheme(legacy), "default");
+  assert.equal(ownsTheme(legacy, "default"), true);
+  assert.equal(
+    applyAdventureAction(legacy, { ...buy, themeId: "default" }, now),
+    legacy,
+  );
+  const bought = applyAdventureAction(
+    { ...legacy, coins: price * 2 },
+    buy,
+    now,
+  );
+  assert.equal(ownsTheme(bought, themeId), true);
+  assert.equal(bought.coins, price);
+  assert.equal(bought.inventory["cat-1"], 1);
+  assert.equal(activeTheme(bought), "default");
+  assert.equal(applyAdventureAction(bought, buy, now), bought);
+});
+
+test("chỉ áp dụng giao diện đã sở hữu, giữ qua lưu và có thể trở về mặc định", () => {
+  const equip = { type: "equip-theme", themeId: "winter" };
+  const legacy = { ...initialAdventure, loadout: { pet: "cat-2" } };
+  assert.equal(applyAdventureAction(legacy, equip, now), legacy);
+  assert.equal(activeTheme({ ...legacy, themeId: "winter" }), "default");
+  assert.equal(activeTheme({ ...legacy, themeId: "unknown" }), "default");
+  const owned = { ...legacy, inventory: { "theme-winter": 1, "cat-2": 1 } };
+  const selected = applyAdventureAction(owned, equip, now);
+  const restored = JSON.parse(JSON.stringify(selected));
+  assert.equal(activeTheme(restored), "winter");
+  assert.equal(restored.coins, owned.coins);
+  assert.deepEqual(restored.loadout, owned.loadout);
+  const reset = applyAdventureAction(
+    restored,
+    { ...equip, themeId: "default" },
+    now,
+  );
+  assert.equal(activeTheme(reset), "default");
+  assert.equal(ownsTheme(reset, "winter"), true);
+});
+
 const questions = Array.from({ length: 3 }, (_, index) => ({
   id: `q${index}`,
   options: ["A", "B", "C", "D"],

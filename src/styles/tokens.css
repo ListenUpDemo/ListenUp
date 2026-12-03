@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="default"] {
   --primary: #315d48;
   --primary-dark: #224737;
   --primary-text: #305843;
@@ -28,4 +29,8 @@
   --dark-background: #0f172a;
   --dark-surface: #172237;
   --dark-text: #f8fafc;
+  --theme-landscape:
+    radial-gradient(ellipse at 72% 135%, #65866c 0 40%, transparent 41%),
+    radial-gradient(ellipse at 18% 120%, #afc3a2 0 47%, transparent 48%),
+    linear-gradient(#e9f1e7, #f7f4e9);
 }

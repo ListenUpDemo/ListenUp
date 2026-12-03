@@ -5,6 +5,7 @@ dist/
 .env.*
 !.env.example
 test-results/
+/src/assets/themes/*.jpg
 *.tsbuildinfo
 supabase/.temp/
 .vscode/

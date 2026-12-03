@@ -52,6 +52,8 @@ Năng lượng tối đa 5 và tự hồi 1 điểm sau mỗi 10 phút. Dùng đ
 
 Sổ tay cụm từ cộng thêm vàng mỗi câu được tính thưởng và lưu cụm phát âm của bài. Xem cụm đã lưu ở Cửa hàng → Sổ tay cụm từ. Có thể nạp lượt dùng cho từ điển và sổ tay. Hoàn thành mọi bài luyện trong một chủ đề mở khóa thêm vật phẩm.
 
+Trong **Cửa hàng → Giao diện**, bạn có thể mở khóa Mùa xuân, Mùa hạ, Mùa thu và Mùa đông với giá 60 vàng mỗi mùa. Mua một lần rồi chọn **Dùng giao diện**, hoặc đổi ở **Cài đặt → Giao diện**. Mặc định luôn có sẵn. Lựa chọn và quyền sở hữu được lưu trong trình duyệt cùng dữ liệu vàng.
+
 Nhánh Git cục bộ `backup/adventure-theme` giữ theme phiêu lưu tại commit `0531a5b`. Bài cũ, dấu trang, tiến độ đã nộp và vật phẩm đã mua vẫn đọc được trên trình duyệt.
 
 Danh mục dự phòng có 6 bài, 18 câu hỏi và 4 chủ đề. WAV có sẵn và dùng một giọng tổng hợp tiếng Anh. Các bài này có ghi chú văn hóa và đoạn mẫu để nhắc lại thành tiếng. Điểm số dựa trên trắc nghiệm. Sinh lại audio trên Windows có giọng en-US bằng:
@@ -61,6 +63,17 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-audio.p
 ```
 
 Transcript JSON và mốc của đoạn luyện phát âm được sinh cùng audio, dựa trên độ dài PCM. Font đóng gói từ @fontsource/inter (SIL Open Font License), icon từ lucide-react (ISC); giấy phép nằm trong các package tương ứng.
+
+## Nhập ảnh nền bốn mùa
+
+Trên Windows, dùng ZIP `four-seasons-landscape-banners-set.zip` tải từ Magnific. Script cắt `10795.jpg` thành bốn ảnh 1500 × 600 trong `src/assets/themes/`. [Bộ tranh của macrovector](https://www.magnific.com/free-vector/four-seasons-landscape-banners-set_3817343.htm)
+
+```powershell
+./scripts/import-seasonal-backgrounds.ps1 -ZipPath "C:\Users\ngotr\Downloads\four-seasons-landscape-banners-set.zip"
+npm run dev
+```
+
+Giấy phép Free của bộ tranh cho phép chỉnh sửa và dùng trên website, kể cả mục đích thương mại, khi có ghi công. Ứng dụng hiển thị dòng “designed by macrovector - Magnific.com” có liên kết theo chứng nhận. Nhập ảnh trước khi build để đưa tranh vào website. ZIP và các ảnh cắt nằm ngoài kho mã nguồn công khai vì giấy phép hạn chế phân phối tệp riêng. Workflow GitHub Pages hiện dùng nền phong cảnh CSS theo mùa khi không có ảnh nhập. [Quyền sử dụng trên website](https://www.magnific.com/ai/docs/usage-rights-digital)
 
 ## Nhập bộ MP3 luyện IPA
 

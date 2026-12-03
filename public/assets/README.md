@@ -11,5 +11,6 @@
 - `character/reaction-*.png`: bốn ảnh từ đầu đến thắt lưng, ghép nét mắt, lông mày và miệng từ bốn biểu cảm vào hai tư thế thân có sẵn. Khung phản hồi dùng các ảnh này cho trạng thái bình thường, trả lời sai, trả lời đúng và hoàn thành.
 - `adventure/hero-*.png`: khung đứng và đi của Male Hero Free, cắt từ sprite sheet do người dùng cung cấp. Tác giả Ozzbit Games. Giấy phép bản Free cho phép sửa đổi và dùng cá nhân, phi thương mại, yêu cầu ghi công và cấm bán lại dưới dạng asset hoặc NFT.
 - `adventure/cat-*.png`: khung đứng và đi của sáu mẫu trong Pet Cats Pack do người dùng cung cấp. Gói dùng giấy phép CC0.
+- Ảnh giao diện bốn mùa lấy từ `10795.jpg` trong `four-seasons-landscape-banners-set.zip`. Script `scripts/import-seasonal-backgrounds.ps1` cắt ảnh vào `src/assets/themes/`. Giao diện có ghi công macrovector và Magnific theo giấy phép Free và dùng nền CSS khi thiếu ảnh. [Bộ tranh của macrovector](https://www.magnific.com/free-vector/four-seasons-landscape-banners-set_3817343.htm) · [Hướng dẫn ghi công](https://www.magnific.com/ai/docs/licenses-attribution)
 
 Không thêm asset thiếu quyền sử dụng. Khi đổi audio, cập nhật transcript và duration trong dữ liệu bài rồi chạy npm test.

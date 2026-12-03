@@ -1,5 +1,6 @@
 import type { Attempt, Lesson, Question } from "./index";
 import type { Slot } from "../data/mock/adventureItems";
+import type { ThemeId } from "./theme";
 
 export interface QuestionStage {
   kind: "question";
@@ -49,6 +50,7 @@ export interface AdventureState {
   inventory: Record<string, number>;
   loadout: Loadout;
   runs: Record<string, ExpeditionRun>;
+  themeId?: ThemeId;
   clearedCampaigns: string[];
   notebookLessonIds?: string[];
   attempts: Attempt[];

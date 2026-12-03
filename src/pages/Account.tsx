@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Info, Save, Volume2 } from "lucide-react";
 import { useApp } from "../app/providers/AppProvider";
 import { Button, Input, Card, ErrorState } from "../components/ui";
 import { supabase } from "../services/supabase";
+import ThemeSettings from "../features/themes/ThemeSettings";
 
 export function AuthPage({ register = false }: { register?: boolean }) {
   const { profile, setProfile, notify, user } = useApp();
@@ -265,6 +266,7 @@ export function SettingsPage() {
         <h1>Cài đặt</h1>
         <p>Điều chỉnh trải nghiệm cho những buổi nghe thoải mái hơn.</p>
       </div>
+      <ThemeSettings />
       <Card className="form-card">
         <h2>Trình phát & transcript</h2>
         <div className="setting-row">
