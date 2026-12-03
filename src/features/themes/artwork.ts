@@ -7,10 +7,19 @@ const images = import.meta.glob<string>("../../assets/themes/*.jpg", {
   query: "?url",
 });
 
-export const hasSeasonalArtwork = Object.keys(images).length > 0;
+const embeddedImages = import.meta.glob<string>("../../assets/themes/*.avif", {
+  eager: true,
+  import: "default",
+  query: "?inline",
+});
+
+export const hasSeasonalArtwork =
+  Object.keys(images).length > 0 || Object.keys(embeddedImages).length > 0;
 
 export function themeArtwork(id: ThemeId): CSSProperties | undefined {
-  const url = images[`../../assets/themes/${id}.jpg`];
+  const url =
+    images[`../../assets/themes/${id}.jpg`] ??
+    embeddedImages[`../../assets/themes/${id}.avif`];
   return url
     ? ({ "--theme-image": `url("${url}")` } as CSSProperties)
     : undefined;

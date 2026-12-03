@@ -6,6 +6,7 @@ dist/
 !.env.example
 test-results/
 /src/assets/themes/*.jpg
+/src/assets/themes/*.avif
 *.tsbuildinfo
 supabase/.temp/
 .vscode/

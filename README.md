@@ -73,7 +73,9 @@ Trên Windows, dùng ZIP `four-seasons-landscape-banners-set.zip` tải từ Mag
 npm run dev
 ```
 
-Giấy phép Free của bộ tranh cho phép chỉnh sửa và dùng trên website, kể cả mục đích thương mại, khi có ghi công. Ứng dụng hiển thị dòng “designed by macrovector - Magnific.com” có liên kết theo chứng nhận. Nhập ảnh trước khi build để đưa tranh vào website. ZIP và các ảnh cắt nằm ngoài kho mã nguồn công khai vì giấy phép hạn chế phân phối tệp riêng. Workflow GitHub Pages hiện dùng nền phong cảnh CSS theo mùa khi không có ảnh nhập. [Quyền sử dụng trên website](https://www.magnific.com/ai/docs/usage-rights-digital)
+Giấy phép Free của bộ tranh cho phép chỉnh sửa và dùng trên website, kể cả mục đích thương mại, khi có ghi công. Ứng dụng hiển thị dòng “designed by macrovector - Magnific.com” có liên kết theo chứng nhận. ZIP và các ảnh cắt nằm ngoài kho mã nguồn công khai vì giấy phép hạn chế phân phối tệp riêng. [Quyền sử dụng trên website](https://www.magnific.com/ai/docs/usage-rights-digital)
+
+Để GitHub Pages dùng tranh thật, tạo bốn secret Actions `THEME_SPRING_AVIF`, `THEME_SUMMER_AVIF`, `THEME_AUTUMN_AVIF` và `THEME_WINTER_AVIF`. Mỗi giá trị là nội dung Base64 của ảnh AVIF tương ứng, dưới 48 KB. Workflow **Deploy ListenUp** nạp ảnh trước khi build và nhúng vào ứng dụng. Khi chưa cấu hình secret nào, bản build dùng nền CSS. [Hướng dẫn nhập tệp vào Actions Secrets](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#storing-base64-binary-blobs-as-secrets)
 
 ## Nhập bộ MP3 luyện IPA
 

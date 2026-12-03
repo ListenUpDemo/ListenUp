@@ -29,6 +29,27 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Import seasonal artwork
+        shell: bash
+        env:
+          SPRING: ${{ secrets.THEME_SPRING_AVIF }}
+          SUMMER: ${{ secrets.THEME_SUMMER_AVIF }}
+          AUTUMN: ${{ secrets.THEME_AUTUMN_AVIF }}
+          WINTER: ${{ secrets.THEME_WINTER_AVIF }}
+        run: |
+          if [[ -z "${SPRING}${SUMMER}${AUTUMN}${WINTER}" ]]; then
+            echo '::notice::No seasonal artwork configured. Using the CSS backgrounds.'
+            exit 0
+          fi
+
+          mkdir -p src/assets/themes
+          for season in SPRING SUMMER AUTUMN WINTER; do
+            if [[ -z "${!season}" ]]; then
+              echo "::error::Missing THEME_${season}_AVIF. Configure all four seasons before deploying."
+              exit 1
+            fi
+            printf '%s' "${!season}" | base64 --decode > "src/assets/themes/${season,,}.avif"
+          done
       - run: npm run build -- --mode pages
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://uozqqyglrkinnddeqwhu.supabase.co' }}

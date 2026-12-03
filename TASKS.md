@@ -19,7 +19,7 @@ Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu h�
 
 ### Còn lại
 
-- Ảnh nhập nằm ngoài Git. Kiểm tra giao diện đợt này thực hiện cục bộ trên Chrome ở chế độ demo.
+- Bản GitHub Pages cần bốn Actions Secrets để nhúng ảnh mùa. Đã chuẩn bị thay đổi workflow và kiểm tra bản build chế độ Pages tại máy, có đủ bốn AVIF nhúng và dòng ghi công. Cần cấu hình secret trên kho GitHub trước khi xác nhận bản công khai.
 
 ## Bộ hội thoại luyện IPA · 01/12/2026
 
