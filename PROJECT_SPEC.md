@@ -112,7 +112,7 @@ Transcript line-height 1.7–1.8. Các card hoặc màn hình nhỏ có thể đ
 
 Trang chủ hiển thị năng lượng, vàng, cửa hàng, bài luyện hằng ngày và các chủ đề văn hóa đời thường. Thẻ bài trong thư viện có minh họa, tên, trình độ, chủ đề, thời lượng, dấu trang và nút bắt đầu nghe.
 
-Trang chủ và `/topics` dùng chung lộ trình bài luyện dạng dọc có đường cong, mỗi điểm dừng là một bài luyện được sắp xếp theo trình độ tăng dần (A1 → A2 → B1 → B2). Lộ trình hiển thị riêng số bài và số chủ đề đã hoàn thành. Bấm bất kỳ đâu trên thẻ đã mở để vào bài. Nếu nhân vật cần di chuyển, trang bài luyện mở khi chuyển động kết thúc. Bài đầu mở sẵn. Hoàn thành bài đang mở trên lộ trình hoặc qua thư viện hay bài luyện hằng ngày mở bài chưa hoàn thành kế tiếp. Tại màn hình hoàn thành, bạn học và pet đã trang bị di chuyển từ bài vừa làm đến bài vừa mở. Khi quay lại lộ trình, nhân vật đứng ở bài đang học. Bạn học dùng tư thế đứng tĩnh và pet dùng sprite đi bộ. Chế độ giảm chuyển động đưa nhân vật tới điểm mới ngay.
+Trang chủ và `/topics` dùng chung lộ trình bài luyện dạng dọc có đường cong, mỗi điểm dừng là một bài luyện được sắp xếp theo trình độ tăng dần (A1 → A2 → B1 → B2). Lộ trình hiển thị số bài đã hoàn thành và tên chủ đề trên thẻ bài. Bấm bất kỳ đâu trên thẻ đã mở để vào bài. Nếu nhân vật cần di chuyển, trang bài luyện mở khi chuyển động kết thúc. Bài đầu mở sẵn. Hoàn thành bài đang mở trên lộ trình hoặc qua thư viện hay bài luyện hằng ngày mở bài chưa hoàn thành kế tiếp. Tại màn hình hoàn thành, bạn học và pet đã trang bị di chuyển từ bài vừa làm đến bài vừa mở. Khi quay lại lộ trình, nhân vật đứng ở bài đang học. Bạn học dùng tư thế đứng tĩnh và pet dùng sprite đi bộ. Chế độ giảm chuyển động đưa nhân vật tới điểm mới ngay.
 
 Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc dấu tiếng Việt. Kết hợp được trình độ A1/A2/B1/B2 và chủ đề. Hiển thị số bài phù hợp, empty state và thao tác xóa bộ lọc. Chi tiết bài học hiển thị mục tiêu, số câu, transcript, lưu bài và bắt đầu luyện nghe.
 
@@ -128,13 +128,13 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 
 ### Chủ đề, năng lượng và dụng cụ
 
-- Hoàn thành mọi bài của chủ đề sẽ hoàn thành chủ đề và mở khóa hàng. Bài đã hoàn thành có thể luyện lại. Lộ trình, thư viện và đường dẫn trực tiếp áp dụng cùng điều kiện mở khóa. Bài luyện hằng ngày chọn tối đa ba bài đã mở trong danh mục chính, giữ nguyên bộ câu hỏi sau khi bắt đầu và có thể hoàn thành một lần mỗi ngày. Lượt làm đã lưu từ trước vẫn được tính.
+- Chủ đề dùng để phân loại và lọc bài. Bài đã hoàn thành có thể luyện lại. Lộ trình, thư viện và đường dẫn trực tiếp áp dụng cùng điều kiện mở khóa. Bài luyện hằng ngày chọn tối đa ba bài đã mở trong danh mục chính, giữ nguyên bộ câu hỏi sau khi bắt đầu và có thể hoàn thành một lần mỗi ngày. Lượt làm đã lưu từ trước vẫn được tính.
 - Năng lượng tối đa 5, tự hồi 1 điểm sau mỗi 10 phút. Đồ ăn có thể dùng ngay trong cửa hàng hoặc tự dùng tối đa một lần mỗi lượt khi năng lượng về 0. Khi không thể hồi và năng lượng về 0, lượt luyện kết thúc.
 - Mỗi câu được tính thưởng cho 15 vàng. Sổ tay còn lượt ghi cộng thêm 20%, 40% hoặc 60% tùy loại, dùng một lượt và lưu cụm phát âm theo bài. Mỗi cụm chỉ xuất hiện một lần trong mục Sổ tay cụm từ. Từ điển và sổ tay có thể nạp lượt với giá thấp hơn giá mua.
 - Vật phẩm mang theo được chốt khi bắt đầu lượt. Quà giữa bài cho đồ ăn, quà cuối bài cho từ điển hoặc sổ tay đã mở khóa. Nếu đã sở hữu dụng cụ nhận được, lượt dùng được nạp đầy. Mỗi quà chỉ nhận một lần.
 - Cửa hàng bán đồ ăn, từ điển, sổ tay và bạn đồng hành. Vàng ban đầu bằng 0 và kiếm được qua câu hỏi.
-- Các mục Bạn đồng hành, Từ điển và Sổ tay cụm từ hiển thị số chủ đề đã hoàn thành và số bài đã nộp trong từng chủ đề. Thẻ vật phẩm ghi số chủ đề hoặc số vàng còn thiếu để mua. Tiến độ gộp lượt đã lưu cục bộ với lượt đồng bộ của tài khoản và chỉ tính một lần cho mỗi bài. Các chủ đề mẫu và chiến dịch đã hoàn thành trước đây vẫn được tính.
-- Cửa hàng → Giao diện (`/shop?category=theme`) hiển thị ảnh xem trước của năm giao diện. Mặc định luôn có sẵn. Mỗi giao diện mùa có giá 60 vàng, mua một lần và không yêu cầu hoàn thành chủ đề. Có thể áp dụng giao diện đã sở hữu tại Cửa hàng hoặc Cài đặt. Giao diện đang dùng và vật phẩm đã mua lưu cùng tiến trình phiêu lưu trong trình duyệt.
+- Đồ ăn, Từ điển, Sổ tay cụm từ và Bạn đồng hành dùng số bài đã hoàn thành cho các mốc mở quyền mua. Thẻ vật phẩm ghi số bài còn thiếu hoặc số vàng còn thiếu. Tiến độ gộp lượt đã lưu cục bộ với lượt đồng bộ của tài khoản và chỉ tính một lần cho mỗi bài. Các bài thuộc chiến dịch đã hoàn thành trước đây vẫn được tính. Bạn đồng hành mở theo các mốc 1, 2, 3 và 4 bài. Sprite Mèo Mây có màu xám, sprite Mèo Mực có màu đen.
+- Cửa hàng → Giao diện (`/shop?category=theme`) hiển thị ảnh xem trước của năm giao diện. Mặc định luôn có sẵn. Mỗi giao diện mùa mở sẵn để mua một lần với giá 60 vàng. Có thể áp dụng giao diện đã sở hữu tại Cửa hàng hoặc Cài đặt. Giao diện đang dùng và vật phẩm đã mua lưu cùng tiến trình phiêu lưu trong trình duyệt.
 
 ### Kết quả, tiến độ và hồ sơ
 

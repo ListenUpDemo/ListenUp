@@ -13,7 +13,7 @@ import { getCompletionProgress } from "../src/features/adventure/progress.ts";
 
 const now = 1_000_000;
 
-test("pet mở mua khi cả chủ đề đã hoàn thành bằng lượt lưu cục bộ và đồng bộ", () => {
+test("bạn đồng hành, từ điển và sổ tay mở mua theo số bài đã hoàn thành", () => {
   const makeCampaign = (id, ...lessonIds) => ({
     id,
     stages: lessonIds.map((lessonId) => ({ lesson: { id: lessonId } })),
@@ -23,51 +23,54 @@ test("pet mở mua khi cả chủ đề đã hoàn thành bằng lượt lưu c�
     makeCampaign("old", "c", "d"),
     makeCampaign("b", "b"),
   ];
-  const topics = [
-    { slug: "plans", name: "Lên kế hoạch", lessonIds: ["a", "b"] },
-    { slug: "weather", name: "Thời tiết", lessonIds: ["c", "d"] },
-  ];
   const saved = {
     ...initialAdventure,
-    coins: 70,
+    coins: 263,
     attempts: [{ lessonId: "a", score: 0 }],
   };
-  const synced = [{ lessonId: "a" }, { lessonId: "c" }];
-  const before = getCompletionProgress(campaigns, topics, saved, synced);
-  assert.deepEqual(before.masteredTopics, []);
-  assert.deepEqual(
-    before.topicProgress.map(({ completed }) => completed),
-    [1, 1],
-  );
-  const buyPet = (state, progress) =>
+  const synced = [{ lessonId: "a" }, { lessonId: "unknown" }];
+  const before = getCompletionProgress(campaigns, saved, synced);
+  assert.deepEqual([...before.completedLessons], ["a"]);
+  const buy = (itemId, progress) =>
     applyAdventureAction(
-      state,
+      saved,
       {
         type: "buy",
-        itemId: "cat-1",
-        unlocked: progress.masteredTopics.length,
+        itemId,
+        unlocked: progress.completedLessons.size,
       },
       now,
     );
-  assert.equal(buyPet(saved, before), saved);
+  for (const itemId of ["cat-1", "cat-2"]) {
+    assert.equal(buy(itemId, before).inventory[itemId], 1);
+  }
 
-  const after = getCompletionProgress(campaigns, topics, saved, [
+  const after = getCompletionProgress(campaigns, saved, [
     ...synced,
     { lessonId: "b" },
   ]);
-  assert.deepEqual(after.masteredTopics, ["plans"]);
-  const purchased = buyPet(saved, after);
-  assert.equal(purchased.inventory["cat-1"], 1);
-  assert.equal(purchased.coins, 0);
+  assert.deepEqual([...after.completedLessons], ["a", "b"]);
+  for (const itemId of ["cat-3", "cat-4", "shield-2", "sword-2"]) {
+    assert.equal(buy(itemId, before), saved);
+    assert.ok(buy(itemId, after).inventory[itemId] > 0);
+  }
+  assert.equal(buy("cat-5", after), saved);
 
   const legacy = getCompletionProgress(
     campaigns,
-    topics,
     { ...saved, clearedCampaigns: ["old"] },
     synced,
   );
-  assert.deepEqual(legacy.masteredTopics, ["weather"]);
+  assert.deepEqual([...legacy.completedLessons], ["a", "c", "d"]);
   assert.ok(legacy.completedCampaigns.has("old"));
+  assert.equal(buy("cat-5", legacy).inventory["cat-5"], 1);
+  assert.equal(buy("cat-6", legacy), saved);
+  const allDone = getCompletionProgress(
+    campaigns,
+    { ...saved, clearedCampaigns: ["old"] },
+    [{ lessonId: "b" }],
+  );
+  assert.equal(buy("cat-6", allDone).inventory["cat-6"], 1);
 });
 
 test("giao diện mùa chỉ được mua một lần và dùng vàng hiện có", () => {

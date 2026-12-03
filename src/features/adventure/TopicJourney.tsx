@@ -5,7 +5,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useApp } from "../../app/providers/AppProvider";
 import { TopicIcon } from "../../components/ui";
 import { journeyCampaigns, runKey } from "../../data/mock/expeditions";
-import { topics } from "../../data/mock/lessons";
+import { lessons, topics } from "../../data/mock/lessons";
 import { Sprite } from "./AdventureVisuals";
 import { CharacterPortrait } from "./Character";
 
@@ -129,11 +129,9 @@ export default function TopicJourney({
     <>
       {!unlock && (
         <p className="topic-journey-summary">
-          <span>
-            <Trophy size={17} aria-hidden="true" />
-            {journey.completed.size}/{journeyCampaigns.length} bài đã hoàn thành
-          </span>
-          <span>{journey.masteredTopics.length} chủ đề đã hoàn thành</span>
+          <Trophy size={17} aria-hidden="true" />
+          {journey.completedJourneyLessonCount}/{lessons.length} bài đã hoàn
+          thành
         </p>
       )}
       <div

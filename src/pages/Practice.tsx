@@ -143,8 +143,6 @@ function ExpeditionPage({
     if (finished && !wasFinished.current) completionHeading.current?.focus();
     wasFinished.current = finished;
   }, [finished]);
-  const topicComplete =
-    expedition.topic && journey.masteredTopics.includes(expedition.topic);
   const { health } = settleHealth(adventure, now);
   const canStart = health > 0;
   const start = () =>
@@ -224,8 +222,7 @@ function ExpeditionPage({
       ) : run.finished ? (
         <section className="card expedition-panel">
           <h2 ref={completionHeading} tabIndex={-1}>
-            <Trophy size={25} />{" "}
-            {topicComplete ? "Chủ đề đã hoàn thành" : "Hoàn thành bài luyện"}
+            <Trophy size={25} /> Hoàn thành bài luyện
           </h2>
           {justUnlocked && unlockFrom.current && next && (
             <div className="expedition-unlock">
@@ -237,9 +234,8 @@ function ExpeditionPage({
             </div>
           )}
           <CharacterReaction mood="complete">
-            {topicComplete
-              ? "Mình đã luyện xong mọi bài trong chủ đề này. Cùng thử dùng những cụm vừa học nhé!"
-              : "Mình luyện xong buổi này rồi! Cùng xem lại câu trả lời và nhắc lại mẫu phát âm nhé."}
+            Mình luyện xong buổi này rồi! Cùng xem lại câu trả lời và nhắc lại
+            mẫu phát âm nhé.
           </CharacterReaction>
           <p>
             {run.outcomes.filter((stage) => stage.correct).length}/
@@ -265,13 +261,6 @@ function ExpeditionPage({
               </li>
             ))}
           </ul>
-          {topicComplete && (
-            <p>
-              <Link className="text-link" to="/shop?category=pet">
-                Xem bạn đồng hành trong Cửa hàng <ArrowRight size={16} />
-              </Link>
-            </p>
-          )}
           {expedition.kind !== "daily" && (
             <Button disabled={!canStart} onClick={start}>
               Luyện lại
@@ -500,7 +489,7 @@ function ExpeditionStage({
                 act({
                   ...runAction,
                   type: "answer",
-                  unlocked: journey.masteredTopics.length,
+                  unlocked: journey.completedLessonCount,
                   random: Math.random(),
                 })
               }

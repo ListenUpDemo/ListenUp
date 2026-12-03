@@ -23,6 +23,10 @@ export const slotIcons = {
   pet: PawPrint,
 } satisfies Record<Slot, typeof Zap>;
 const assetBase = `${import.meta.env.BASE_URL}assets/adventure/`;
+const petSpriteIds: Partial<Record<string, string>> = {
+  "cat-2": "cat-3",
+  "cat-3": "cat-2",
+};
 
 export function useAdventureClock() {
   const [now, setNow] = useState(Date.now);
@@ -75,6 +79,7 @@ export function Sprite({
   id: string;
   walking?: boolean;
 }) {
+  const spriteId = petSpriteIds[id] ?? id;
   return (
     <span
       aria-hidden="true"
@@ -82,7 +87,7 @@ export function Sprite({
       style={
         {
           "--sprite-frames": walking ? 8 : 10,
-          backgroundImage: `url("${assetBase}${id}-${walking ? "walk" : "idle"}.png")`,
+          backgroundImage: `url("${assetBase}${spriteId}-${walking ? "walk" : "idle"}.png")`,
         } as CSSProperties
       }
     />

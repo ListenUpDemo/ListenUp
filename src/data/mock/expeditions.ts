@@ -1,11 +1,4 @@
-import {
-  allLessons,
-  allTopics,
-  lessons,
-  levelLabels,
-  sampleTopics,
-  topics,
-} from "./lessons";
+import { allLessons, allTopics, lessons, levelLabels, topics } from "./lessons";
 import { isImportedLesson } from "./importedTopic";
 import { getCompletionProgress } from "../../features/adventure/progress";
 import { sortByLevel } from "../../utils/scoring.mjs";
@@ -58,19 +51,6 @@ export const campaigns: Expedition[] = sortByLevel(
   (campaign) => campaign.stages[0].lesson.level,
 );
 
-const rewardTopics = Array.from(
-  new Map(
-    [...topics, ...sampleTopics].map((topic) => [topic.slug, topic]),
-  ).values(),
-  ({ slug, name }) => ({
-    slug,
-    name,
-    lessonIds: allLessons
-      .filter((lesson) => lesson.topic === slug)
-      .map(({ id }) => id),
-  }),
-);
-
 export const journeyCampaigns = campaigns.filter(({ topic }) =>
   topics.some(({ slug }) => slug === topic),
 );
@@ -79,8 +59,11 @@ export function getJourneyProgress(
   state: AdventureState,
   earlierAttempts: Attempt[] = [],
 ) {
-  const { completedCampaigns, topicProgress, masteredTopics } =
-    getCompletionProgress(campaigns, rewardTopics, state, earlierAttempts);
+  const { completedCampaigns, completedLessons } = getCompletionProgress(
+    campaigns,
+    state,
+    earlierAttempts,
+  );
   const completed = new Set(
     journeyCampaigns
       .map(({ id }) => id)
@@ -106,8 +89,10 @@ export function getJourneyProgress(
   );
   return {
     completed,
-    topicProgress,
-    masteredTopics,
+    completedLessonCount: completedLessons.size,
+    completedJourneyLessonCount: lessons.filter(({ id }) =>
+      completedLessons.has(id),
+    ).length,
     next: journeyCampaigns[nextIndex],
     lockedCampaigns: new Set(lockedCampaigns.map(({ id }) => id)),
     lockedLessons,
@@ -118,7 +103,6 @@ export const lessonExpeditions: Expedition[] = allLessons.map((lesson) => ({
   id: lesson.id,
   kind: "lesson",
   title: lesson.title,
-  topic: lesson.topic,
   stages: stagesFor([lesson]),
 }));
 

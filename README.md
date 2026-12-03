@@ -50,7 +50,7 @@ Trên trang Hành trình, bắt đầu với bài đang mở. Hoàn thành bài 
 
 Năng lượng tối đa 5 và tự hồi 1 điểm sau mỗi 10 phút. Dùng đồ ăn ở cửa hàng để hồi ngay hoặc mang theo để tự dùng một lần khi năng lượng về 0. Từ điển dùng một lượt để giữ năng lượng khi chọn sai. Ở câu thường, bạn được xem đáp án và đi tiếp. Ở câu cuối, hãy thử lại.
 
-Sổ tay cụm từ cộng thêm vàng mỗi câu được tính thưởng và lưu cụm phát âm của bài. Xem cụm đã lưu ở Cửa hàng → Sổ tay cụm từ. Có thể nạp lượt dùng cho từ điển và sổ tay. Hoàn thành mọi bài luyện trong một chủ đề mở khóa thêm vật phẩm.
+Sổ tay cụm từ cộng thêm vàng mỗi câu được tính thưởng và lưu cụm phát âm của bài. Xem cụm đã lưu ở Cửa hàng → Sổ tay cụm từ. Có thể nạp lượt dùng cho từ điển và sổ tay. Số bài luyện đã hoàn thành mở quyền mua thêm vật phẩm, gồm cả bạn đồng hành. Chủ đề dùng để phân loại bài.
 
 Trong **Cửa hàng → Giao diện**, bạn có thể mở khóa Mùa xuân, Mùa hạ, Mùa thu và Mùa đông với giá 60 vàng mỗi mùa. Mua một lần rồi chọn **Dùng giao diện**, hoặc đổi ở **Cài đặt → Giao diện**. Mặc định luôn có sẵn. Lựa chọn và quyền sở hữu được lưu trong trình duyệt cùng dữ liệu vàng.
 

@@ -224,18 +224,12 @@
 }
 .topic-journey-summary {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
+  gap: 7px;
   margin-block: 0 10px;
   color: var(--primary-text);
   font-size: 0.85rem;
   font-weight: 700;
-}
-.topic-journey-summary > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
 }
 .topic-journey {
   position: relative;
@@ -622,35 +616,14 @@ a.topic-stop-card:hover h3 {
 .shop-tabs .btn {
   padding: 8px 13px;
 }
-.shop-topic-progress {
+.shop-lesson-progress {
   display: grid;
   gap: 8px;
   padding: 14px 16px;
   margin-bottom: 13px;
   font-size: 0.875rem;
 }
-.shop-topic-progress summary {
-  cursor: pointer;
-  font-weight: 650;
-}
-.shop-topic-progress ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-  gap: 6px 16px;
-  margin-top: 8px;
-}
-.shop-topic-progress li {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px;
-  background: var(--primary-soft);
-  border-radius: var(--radius-small);
-}
-.shop-topic-progress li strong {
-  white-space: nowrap;
-}
-.shop-topic-progress > a {
+.shop-lesson-progress > a {
   justify-self: start;
 }
 .shop-grid {

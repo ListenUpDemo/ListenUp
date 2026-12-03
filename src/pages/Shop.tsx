@@ -48,9 +48,7 @@ export default function Shop() {
     else next.set("category", id);
     setSearchParams(next, { replace: true, preventScrollReset: true });
   };
-  const unlocked = journey.masteredTopics.length;
-  const showsTopicProgress =
-    slot === "pet" || slot === "sword" || slot === "shield";
+  const { completedLessonCount } = journey;
   const notebook = allLessons.filter((lesson) =>
     adventure.notebookLessonIds?.includes(lesson.id),
   );
@@ -90,28 +88,14 @@ export default function Shop() {
           ăn mang theo tự dùng một lần khi năng lượng về 0.
         </p>
       )}
-      {showsTopicProgress && (
+      {slot !== "theme" && (
         <section
-          className="card shop-topic-progress"
+          className="card shop-lesson-progress"
           aria-label="Tiến độ mở khóa vật phẩm"
         >
-          <p>Hoàn thành tất cả bài trong một chủ đề để tính mốc mở khóa.</p>
-          <details>
-            <summary>
-              {unlocked}/{journey.topicProgress.length} chủ đề đã hoàn thành ·
-              Xem tiến độ
-            </summary>
-            <ul>
-              {journey.topicProgress.map(({ slug, name, completed, total }) => (
-                <li key={slug}>
-                  <span>{name}</span>
-                  <strong>
-                    {completed}/{total} bài
-                  </strong>
-                </li>
-              ))}
-            </ul>
-          </details>
+          <p>
+            <strong>{completedLessonCount} bài đã hoàn thành</strong>
+          </p>
           {journey.next && (
             <Link
               className="text-link"
@@ -133,10 +117,10 @@ export default function Shop() {
               const owned =
                 slot === "potion" ? (value ?? 0) > 0 : value !== undefined;
               const equipped = owned && adventure.loadout[slot] === item.id;
-              const locked = item.unlockedAt > unlocked;
+              const locked = item.unlockedAt > completedLessonCount;
               const Icon = slotIcons[slot];
               const transact = (type: "buy" | "equip" | "repair") => {
-                act({ type, itemId: item.id, unlocked });
+                act({ type, itemId: item.id, unlocked: completedLessonCount });
                 notify(
                   type === "buy"
                     ? `Đã mua ${item.name}.`
@@ -172,7 +156,7 @@ export default function Shop() {
                     {locked && !owned && (
                       <small className="item-lock">
                         <LockKeyhole size={14} /> Còn{" "}
-                        {item.unlockedAt - unlocked} chủ đề để mở khóa
+                        {item.unlockedAt - completedLessonCount} bài để mở khóa
                       </small>
                     )}
                     {!owned && !locked && adventure.coins < item.price && (
