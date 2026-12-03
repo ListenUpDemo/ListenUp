@@ -77,7 +77,7 @@ Header dẫn đến Hành trình, Bài học, Cửa hàng và Góc học tập, 
 
 Trang chủ dùng nền tối, đường chân trời thành phố và minh họa toàn thân của bạn học. Trong buổi luyện, khung phản hồi hiển thị minh họa từ đầu đến thắt lưng với bốn biểu cảm riêng cho trạng thái bình thường, trả lời sai, trả lời đúng và hoàn thành bài. Khung nằm cạnh câu hỏi trên desktop và nằm ngay trước nút kiểm tra hoặc đi tiếp trên màn hình nhỏ. Biểu cảm vui có hiệu ứng ngắn và hỗ trợ reduced motion. Chữ thường cần tương phản tối thiểu 4.5:1.
 
-Giao diện Mặc định dùng bảng màu trên. Mùa xuân dùng hồng hoa và xanh non, Mùa hạ dùng xanh lá và xanh trời, Mùa thu dùng cam và vàng ấm, Mùa đông dùng xanh băng và trắng tuyết. Token áp dụng cho cả bốn layout. Nền tranh có lớp màu giảm độ nổi để giữ chữ và nội dung luyện nghe dễ đọc. Bản cục bộ nhập ảnh từ ZIP. GitHub Pages nạp ảnh từ Actions Secrets và nhúng vào bản build có ghi công. Bản thiếu ảnh dùng nền phong cảnh CSS theo mùa.
+Giao diện Mặc định dùng bảng màu trên. Ô xem trước của Mặc định dùng cùng nền kem trơn với nền trang. Mùa xuân dùng hồng hoa và xanh non, Mùa hạ dùng xanh lá và xanh trời, Mùa thu dùng cam và vàng ấm, Mùa đông dùng xanh băng và trắng tuyết. Token áp dụng cho cả bốn layout. Nền tranh có lớp màu giảm độ nổi để giữ chữ và nội dung luyện nghe dễ đọc. Bản cục bộ nhập ảnh từ ZIP. GitHub Pages nạp ảnh từ Actions Secrets và nhúng vào bản build có ghi công. Bản thiếu ảnh dùng nền phong cảnh CSS theo mùa.
 
 ### Font và kích thước
 

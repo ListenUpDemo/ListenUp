@@ -140,8 +140,11 @@
   aspect-ratio: 5 / 2;
   padding: 12px;
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
-  background: var(--theme-image, var(--theme-landscape)) center / cover
-    no-repeat;
+  background-color: var(--background);
+  background-image: var(--theme-image, var(--theme-landscape));
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .theme-swatches {

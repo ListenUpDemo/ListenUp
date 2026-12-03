@@ -16,10 +16,12 @@ Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu h�
 - `npm run build` thành công với và không có ảnh nhập.
 - Chrome headless mở được bốn ảnh cắt 1500 × 600, mua và áp dụng từng giao diện, đổi bằng bàn phím và Cài đặt, quay về Mặc định và giữ lựa chọn qua tải lại. Kiểm tra Cửa hàng, Hành trình, Cài đặt, Đăng nhập và Thư viện tại 360, 768 và 1280 px không tràn ngang.
 - Trong giao diện Mùa thu, Chrome xác nhận thư viện → luyện nghe → kết quả. Đã thử lưu bài qua tải lại, phát/tạm dừng audio, tua bằng transcript, nhận vàng và tải lại kết quả.
+- GitHub Pages đã nhúng đủ bốn ảnh mùa và hiển thị dòng ghi công sau khi workflow chờ đúng gói của từng lần chạy.
+- Ô xem trước Mặc định dùng nền kem trơn của trang. Chrome xác nhận màu nền khớp khi đang dùng Mặc định và khi chuyển sang Mùa đông. Đã kiểm tra lại bốn ảnh mùa, `npm test` đạt 31/31 và build thành công.
 
 ### Còn lại
 
-- Bản build chế độ Pages tại máy có đủ bốn AVIF nhúng và dòng ghi công. Đã cấu hình bốn Actions Secrets trên kho chính. GitHub Actions đã build và tải gói web lên nhưng bước xuất bản gặp lỗi tra cứu artifact. Cần kiểm chứng bản công khai sau khi workflow chờ đúng gói của từng lần chạy.
+- Bản không được cấu hình Actions Secrets dùng nền CSS thay thế cho bốn mùa.
 
 ## Bộ hội thoại luyện IPA · 01/12/2026
 
