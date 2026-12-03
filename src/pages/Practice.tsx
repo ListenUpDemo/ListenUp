@@ -128,7 +128,7 @@ function ExpeditionPage({
   expedition: Expedition;
   now: number;
 }) {
-  const { adventure, act, journey, masteredTopics } = useApp();
+  const { adventure, act, journey } = useApp();
   const key = runKey(expedition);
   const run = adventure.runs[key];
   const finished = Boolean(run?.finished);
@@ -144,7 +144,7 @@ function ExpeditionPage({
     wasFinished.current = finished;
   }, [finished]);
   const topicComplete =
-    expedition.topic && masteredTopics.includes(expedition.topic);
+    expedition.topic && journey.masteredTopics.includes(expedition.topic);
   const { health } = settleHealth(adventure, now);
   const canStart = health > 0;
   const start = () =>
@@ -265,6 +265,13 @@ function ExpeditionPage({
               </li>
             ))}
           </ul>
+          {topicComplete && (
+            <p>
+              <Link className="text-link" to="/shop?category=pet">
+                Xem bạn đồng hành trong Cửa hàng <ArrowRight size={16} />
+              </Link>
+            </p>
+          )}
           {expedition.kind !== "daily" && (
             <Button disabled={!canStart} onClick={start}>
               Luyện lại
@@ -298,7 +305,7 @@ function ExpeditionStage({
   health: number;
   onBeforeFinish: () => void;
 }) {
-  const { act, masteredTopics } = useApp();
+  const { act, journey } = useApp();
   const [playback, setPlayback] = useState({ lessonId: "", time: 0 });
   const audioRef = useRef<HTMLAudioElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -493,7 +500,7 @@ function ExpeditionStage({
                 act({
                   ...runAction,
                   type: "answer",
-                  unlocked: masteredTopics.length,
+                  unlocked: journey.masteredTopics.length,
                   random: Math.random(),
                 })
               }

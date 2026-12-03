@@ -10,10 +10,7 @@ import type { ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 import type { Attempt, Profile } from "../../types";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
-import {
-  campaignTopics,
-  getJourneyProgress,
-} from "../../data/mock/expeditions";
+import { getJourneyProgress } from "../../data/mock/expeditions";
 import {
   applyAdventureAction,
   initialAdventure,
@@ -57,12 +54,6 @@ function useAppState(user?: User, loaded?: LearningData) {
   const sync = useAttemptSync(user?.id, localAttempts, loaded?.attempts ?? []);
   const earlierAttempts = user ? sync.confirmed : legacyAttempts;
   const journey = getJourneyProgress(adventure, earlierAttempts);
-  const masteredTopics = Object.entries(campaignTopics)
-    .filter(
-      ([, ids]) =>
-        ids.length && ids.every((id) => journey.completedCampaigns.has(id)),
-    )
-    .map(([topic]) => topic);
   const act = (action: AdventureAction) => {
     const now = Date.now();
     setAdventure((previous) => {
@@ -189,7 +180,6 @@ function useAppState(user?: User, loaded?: LearningData) {
     attempts: sync.attempts,
     adventure,
     journey,
-    masteredTopics,
     act,
     profile,
     setProfile,

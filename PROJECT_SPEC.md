@@ -133,6 +133,7 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 - Mỗi câu được tính thưởng cho 15 vàng. Sổ tay còn lượt ghi cộng thêm 20%, 40% hoặc 60% tùy loại, dùng một lượt và lưu cụm phát âm theo bài. Mỗi cụm chỉ xuất hiện một lần trong mục Sổ tay cụm từ. Từ điển và sổ tay có thể nạp lượt với giá thấp hơn giá mua.
 - Vật phẩm mang theo được chốt khi bắt đầu lượt. Quà giữa bài cho đồ ăn, quà cuối bài cho từ điển hoặc sổ tay đã mở khóa. Nếu đã sở hữu dụng cụ nhận được, lượt dùng được nạp đầy. Mỗi quà chỉ nhận một lần.
 - Cửa hàng bán đồ ăn, từ điển, sổ tay và bạn đồng hành. Vàng ban đầu bằng 0 và kiếm được qua câu hỏi.
+- Cửa hàng → Bạn đồng hành hiển thị số chủ đề đã hoàn thành, số bài đã nộp trong từng chủ đề và số chủ đề hoặc vàng còn thiếu để mua. Tiến độ gộp lượt đã lưu cục bộ với lượt đồng bộ của tài khoản và chỉ tính một lần cho mỗi bài. Các chủ đề mẫu và chiến dịch đã hoàn thành trước đây vẫn được tính.
 - Cửa hàng → Giao diện (`/shop?category=theme`) hiển thị ảnh xem trước của năm giao diện. Mặc định luôn có sẵn. Mỗi giao diện mùa có giá 60 vàng, mua một lần và không yêu cầu hoàn thành chủ đề. Có thể áp dụng giao diện đã sở hữu tại Cửa hàng hoặc Cài đặt. Giao diện đang dùng và vật phẩm đã mua lưu cùng tiến trình phiêu lưu trong trình duyệt.
 
 ### Kết quả, tiến độ và hồ sơ

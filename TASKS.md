@@ -2,6 +2,12 @@
 
 Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu hình Supabase cho báo cáo môn học. Đặc tả đầy đủ nằm trong PROJECT_SPEC.md. Quy tắc phát triển nằm trong AGENTS.md.
 
+## Mở khóa bạn đồng hành
+
+- Cửa hàng hiển thị tiến độ mở khóa theo chủ đề, bài đang mở và số chủ đề hoặc vàng còn thiếu để mua pet. Màn hình luyện xong chủ đề dẫn về nhóm Bạn đồng hành, kể cả khi bắt đầu bài từ thư viện.
+- Kiểm thử tự động xác nhận chủ đề hoàn thành dựa trên lượt đã nộp, gộp lượt đồng bộ và lượt cục bộ, loại lượt trùng và giữ công nhận chiến dịch cũ. `npm test` đạt 32/32.
+- Chrome với API Supabase giả lập xác nhận chủ đề Lên kế hoạch chuyển từ 3/4 sang 4/4 bài sau khi nộp bài cuối, mở mua Mèo Hạt Dẻ, trang bị và giữ trạng thái qua tải lại. Đã kiểm tra bố cục Cửa hàng ở 360, 768 và 1280 px.
+
 ## Giao diện bốn mùa
 
 ### Đã triển khai

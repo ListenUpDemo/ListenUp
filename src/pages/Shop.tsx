@@ -38,7 +38,7 @@ function describe(item: AdventureItem) {
 }
 
 export default function Shop() {
-  const { adventure, act, masteredTopics, notify } = useApp();
+  const { adventure, act, journey, notify } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const slot =
     categories.find((id) => id === searchParams.get("category")) ?? "potion";
@@ -48,7 +48,7 @@ export default function Shop() {
     else next.set("category", id);
     setSearchParams(next, { replace: true, preventScrollReset: true });
   };
-  const unlocked = masteredTopics.length;
+  const unlocked = journey.masteredTopics.length;
   const notebook = allLessons.filter((lesson) =>
     adventure.notebookLessonIds?.includes(lesson.id),
   );
@@ -87,6 +87,38 @@ export default function Shop() {
           Dùng đồ ăn tại đây để hồi năng lượng hoặc mang theo cho lượt sau. Đồ
           ăn mang theo tự dùng một lần khi năng lượng về 0.
         </p>
+      )}
+      {slot === "pet" && (
+        <section
+          className="card shop-topic-progress"
+          aria-label="Tiến độ mở khóa bạn đồng hành"
+        >
+          <p>Hoàn thành tất cả bài trong một chủ đề để tính mốc mở khóa.</p>
+          <details>
+            <summary>
+              {unlocked}/{journey.topicProgress.length} chủ đề đã hoàn thành ·
+              Xem tiến độ
+            </summary>
+            <ul>
+              {journey.topicProgress.map(({ slug, name, completed, total }) => (
+                <li key={slug}>
+                  <span>{name}</span>
+                  <strong>
+                    {completed}/{total} bài
+                  </strong>
+                </li>
+              ))}
+            </ul>
+          </details>
+          {journey.next && (
+            <Link
+              className="text-link"
+              to={`/adventure/campaign/${journey.next.id}`}
+            >
+              Tiếp tục bài đang mở
+            </Link>
+          )}
+        </section>
       )}
       {slot === "theme" ? (
         <ThemeShop />
@@ -135,12 +167,20 @@ export default function Shop() {
                             : "Đã sở hữu"}
                       </small>
                     )}
-                    {locked && (
+                    {locked && !owned && (
                       <small className="item-lock">
-                        <LockKeyhole size={14} /> Hoàn thành {item.unlockedAt}{" "}
-                        chủ đề để mua
+                        <LockKeyhole size={14} /> Còn{" "}
+                        {item.unlockedAt - unlocked} chủ đề để mở khóa
                       </small>
                     )}
+                    {slot === "pet" &&
+                      !owned &&
+                      !locked &&
+                      adventure.coins < item.price && (
+                        <small>
+                          Còn thiếu {item.price - adventure.coins} vàng
+                        </small>
+                      )}
                   </div>
                   <div className="shop-item-actions">
                     {slot === "potion" && owned && (

@@ -616,6 +616,37 @@ a.topic-stop-card:hover h3 {
 .shop-tabs .btn {
   padding: 8px 13px;
 }
+.shop-topic-progress {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  margin-bottom: 13px;
+  font-size: 0.875rem;
+}
+.shop-topic-progress summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.shop-topic-progress ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 6px 16px;
+  margin-top: 8px;
+}
+.shop-topic-progress li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--primary-soft);
+  border-radius: var(--radius-small);
+}
+.shop-topic-progress li strong {
+  white-space: nowrap;
+}
+.shop-topic-progress > a {
+  justify-self: start;
+}
 .shop-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

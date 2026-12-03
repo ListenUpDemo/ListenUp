@@ -9,8 +9,66 @@ import {
 } from "../src/features/adventure/engine.ts";
 import { findTheme } from "../src/data/mock/themes.ts";
 import { activeTheme, ownsTheme } from "../src/features/themes/selection.ts";
+import { getCompletionProgress } from "../src/features/adventure/progress.ts";
 
 const now = 1_000_000;
+
+test("pet mở mua khi cả chủ đề đã hoàn thành bằng lượt lưu cục bộ và đồng bộ", () => {
+  const makeCampaign = (id, ...lessonIds) => ({
+    id,
+    stages: lessonIds.map((lessonId) => ({ lesson: { id: lessonId } })),
+  });
+  const campaigns = [
+    makeCampaign("a", "a"),
+    makeCampaign("old", "c", "d"),
+    makeCampaign("b", "b"),
+  ];
+  const topics = [
+    { slug: "plans", name: "Lên kế hoạch", lessonIds: ["a", "b"] },
+    { slug: "weather", name: "Thời tiết", lessonIds: ["c", "d"] },
+  ];
+  const saved = {
+    ...initialAdventure,
+    coins: 70,
+    attempts: [{ lessonId: "a", score: 0 }],
+  };
+  const synced = [{ lessonId: "a" }, { lessonId: "c" }];
+  const before = getCompletionProgress(campaigns, topics, saved, synced);
+  assert.deepEqual(before.masteredTopics, []);
+  assert.deepEqual(
+    before.topicProgress.map(({ completed }) => completed),
+    [1, 1],
+  );
+  const buyPet = (state, progress) =>
+    applyAdventureAction(
+      state,
+      {
+        type: "buy",
+        itemId: "cat-1",
+        unlocked: progress.masteredTopics.length,
+      },
+      now,
+    );
+  assert.equal(buyPet(saved, before), saved);
+
+  const after = getCompletionProgress(campaigns, topics, saved, [
+    ...synced,
+    { lessonId: "b" },
+  ]);
+  assert.deepEqual(after.masteredTopics, ["plans"]);
+  const purchased = buyPet(saved, after);
+  assert.equal(purchased.inventory["cat-1"], 1);
+  assert.equal(purchased.coins, 0);
+
+  const legacy = getCompletionProgress(
+    campaigns,
+    topics,
+    { ...saved, clearedCampaigns: ["old"] },
+    synced,
+  );
+  assert.deepEqual(legacy.masteredTopics, ["weather"]);
+  assert.ok(legacy.completedCampaigns.has("old"));
+});
 
 test("giao diện mùa chỉ được mua một lần và dùng vàng hiện có", () => {
   const themeId = "spring";

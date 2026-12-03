@@ -7,6 +7,7 @@ import {
   topics,
 } from "./lessons";
 import { isImportedLesson } from "./importedTopic";
+import { getCompletionProgress } from "../../features/adventure/progress";
 import { sortByLevel } from "../../utils/scoring.mjs";
 import type { Attempt, Lesson } from "../../types";
 import type {
@@ -57,17 +58,17 @@ export const campaigns: Expedition[] = sortByLevel(
   (campaign) => campaign.stages[0].lesson.level,
 );
 
-const rewardTopicSlugs = new Set(
-  [...topics, ...sampleTopics].map(({ slug }) => slug),
-);
-
-export const campaignTopics = Object.fromEntries(
-  [...rewardTopicSlugs].map((slug) => [
+const rewardTopics = Array.from(
+  new Map(
+    [...topics, ...sampleTopics].map((topic) => [topic.slug, topic]),
+  ).values(),
+  ({ slug, name }) => ({
     slug,
-    campaigns
-      .filter((campaign) => campaign.topic === slug)
-      .map((campaign) => campaign.id),
-  ]),
+    name,
+    lessonIds: allLessons
+      .filter((lesson) => lesson.topic === slug)
+      .map(({ id }) => id),
+  }),
 );
 
 export const journeyCampaigns = campaigns.filter(({ topic }) =>
@@ -78,18 +79,8 @@ export function getJourneyProgress(
   state: AdventureState,
   earlierAttempts: Attempt[] = [],
 ) {
-  const attempted = new Set(
-    [...earlierAttempts, ...state.attempts].map(({ lessonId }) => lessonId),
-  );
-  const completedCampaigns = new Set(
-    campaigns
-      .filter(
-        ({ id, stages }) =>
-          state.clearedCampaigns.includes(id) ||
-          stages.every(({ lesson }) => attempted.has(lesson.id)),
-      )
-      .map(({ id }) => id),
-  );
+  const { completedCampaigns, topicProgress, masteredTopics } =
+    getCompletionProgress(campaigns, rewardTopics, state, earlierAttempts);
   const completed = new Set(
     journeyCampaigns
       .map(({ id }) => id)
@@ -115,7 +106,8 @@ export function getJourneyProgress(
   );
   return {
     completed,
-    completedCampaigns,
+    topicProgress,
+    masteredTopics,
     next: journeyCampaigns[nextIndex],
     lockedCampaigns: new Set(lockedCampaigns.map(({ id }) => id)),
     lockedLessons,
@@ -126,6 +118,7 @@ export const lessonExpeditions: Expedition[] = allLessons.map((lesson) => ({
   id: lesson.id,
   kind: "lesson",
   title: lesson.title,
+  topic: lesson.topic,
   stages: stagesFor([lesson]),
 }));
 
