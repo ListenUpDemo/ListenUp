@@ -129,8 +129,11 @@ export default function TopicJourney({
     <>
       {!unlock && (
         <p className="topic-journey-summary">
-          <Trophy size={17} aria-hidden="true" />
-          {journey.completed.size}/{journeyCampaigns.length} bài hoàn thành
+          <span>
+            <Trophy size={17} aria-hidden="true" />
+            {journey.completed.size}/{journeyCampaigns.length} bài đã hoàn thành
+          </span>
+          <span>{journey.masteredTopics.length} chủ đề đã hoàn thành</span>
         </p>
       )}
       <div

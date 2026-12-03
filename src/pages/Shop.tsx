@@ -49,6 +49,8 @@ export default function Shop() {
     setSearchParams(next, { replace: true, preventScrollReset: true });
   };
   const unlocked = journey.masteredTopics.length;
+  const showsTopicProgress =
+    slot === "pet" || slot === "sword" || slot === "shield";
   const notebook = allLessons.filter((lesson) =>
     adventure.notebookLessonIds?.includes(lesson.id),
   );
@@ -88,10 +90,10 @@ export default function Shop() {
           ăn mang theo tự dùng một lần khi năng lượng về 0.
         </p>
       )}
-      {slot === "pet" && (
+      {showsTopicProgress && (
         <section
           className="card shop-topic-progress"
-          aria-label="Tiến độ mở khóa bạn đồng hành"
+          aria-label="Tiến độ mở khóa vật phẩm"
         >
           <p>Hoàn thành tất cả bài trong một chủ đề để tính mốc mở khóa.</p>
           <details>
@@ -173,14 +175,11 @@ export default function Shop() {
                         {item.unlockedAt - unlocked} chủ đề để mở khóa
                       </small>
                     )}
-                    {slot === "pet" &&
-                      !owned &&
-                      !locked &&
-                      adventure.coins < item.price && (
-                        <small>
-                          Còn thiếu {item.price - adventure.coins} vàng
-                        </small>
-                      )}
+                    {!owned && !locked && adventure.coins < item.price && (
+                      <small>
+                        Còn thiếu {item.price - adventure.coins} vàng
+                      </small>
+                    )}
                   </div>
                   <div className="shop-item-actions">
                     {slot === "potion" && owned && (

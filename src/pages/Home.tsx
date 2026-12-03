@@ -47,9 +47,9 @@ export default function Home() {
             các câu hỏi phát âm.
           </p>
           <div className="adventure-actions">
-            <a className="btn btn-adventure" href="#campaigns">
-              Chọn chủ đề <ArrowDown size={16} />
-            </a>
+            <Link className="btn btn-adventure" to="/#campaigns">
+              Xem lộ trình <ArrowDown size={16} />
+            </Link>
             <Link className="btn btn-adventure-outline" to="/shop">
               <Store size={17} /> Cửa hàng
             </Link>
@@ -99,8 +99,8 @@ export default function Home() {
         aria-labelledby="campaign-heading"
       >
         <div className="campaign-heading">
-          <h2 id="campaign-heading">Lộ trình chủ đề</h2>
-          <p>Hoàn thành bài đang mở để đi tiếp trên lộ trình.</p>
+          <h2 id="campaign-heading">Lộ trình bài luyện</h2>
+          <p>Mỗi điểm dừng là một bài. Hoàn thành bài đang mở để đi tiếp.</p>
         </div>
         <TopicJourney />
       </section>

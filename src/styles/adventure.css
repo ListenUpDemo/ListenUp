@@ -224,12 +224,18 @@
 }
 .topic-journey-summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 4px 16px;
   margin-block: 0 10px;
   color: var(--primary-text);
   font-size: 0.85rem;
   font-weight: 700;
+}
+.topic-journey-summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 .topic-journey {
   position: relative;

@@ -5,6 +5,8 @@ Cập nhật 30/11/2026. ListenUp có chế độ khách cục bộ và cấu h�
 ## Mở khóa bạn đồng hành
 
 - Cửa hàng hiển thị tiến độ mở khóa theo chủ đề, bài đang mở và số chủ đề hoặc vàng còn thiếu để mua pet. Màn hình luyện xong chủ đề dẫn về nhóm Bạn đồng hành, kể cả khi bắt đầu bài từ thư viện.
+- Từ điển và Sổ tay cụm từ dùng cùng bảng tiến độ chủ đề. Chrome xác nhận ở mốc 1 chủ đề, dụng cụ cấp 2 còn thiếu 1 chủ đề và thẻ đủ chủ đề nhưng thiếu vàng hiển thị phần vàng còn thiếu. Đã xác nhận bảng tiến độ của Sổ tay trên bản đang mở cục bộ.
+- Lộ trình bài luyện hiển thị hai bộ đếm riêng. Chrome xác nhận 8/43 bài và 0 chủ đề trước bài cuối của Lên kế hoạch, sau đó là 9/43 bài và 1 chủ đề. Đã kiểm tra nút Xem lộ trình mở đúng khu vực trên trang chủ.
 - Kiểm thử tự động xác nhận chủ đề hoàn thành dựa trên lượt đã nộp, gộp lượt đồng bộ và lượt cục bộ, loại lượt trùng và giữ công nhận chiến dịch cũ. `npm test` đạt 32/32.
 - Chrome với API Supabase giả lập xác nhận chủ đề Lên kế hoạch chuyển từ 3/4 sang 4/4 bài sau khi nộp bài cuối, mở mua Mèo Hạt Dẻ, trang bị và giữ trạng thái qua tải lại. Đã kiểm tra bố cục Cửa hàng ở 360, 768 và 1280 px.
 
