@@ -208,6 +208,50 @@ test("khiên giữ sinh mệnh và cho bỏ qua chặng thường mà vẫn lưu
   assert.deepEqual(completed.notebookLessonIds, [lesson.id]);
 });
 
+test("sổ tay lưu mục phát âm IPA theo bài khi có lượt ghi và giữ các mục cũ", () => {
+  const ipaLesson = {
+    id: "ipa-lesson",
+    questions: [
+      questions[0],
+      {
+        ...questions[1],
+        pronunciationTarget: "five",
+        options: ["/aɪ/", "/eɪ/"],
+      },
+    ],
+  };
+  const map = {
+    ...expedition,
+    stages: ipaLesson.questions.map((question) => ({
+      kind: "question",
+      lesson: ipaLesson,
+      question,
+    })),
+  };
+  const oldState = { ...initialAdventure, notebookLessonIds: [lesson.id] };
+  const withoutNotebook = answer(prepare(oldState, map), 0, 0, {
+    expedition: map,
+  });
+  assert.deepEqual(withoutNotebook.notebookLessonIds, [lesson.id]);
+  const equipped = prepare(
+    {
+      ...oldState,
+      inventory: { "sword-1": 5 },
+      loadout: { sword: "sword-1" },
+    },
+    map,
+  );
+  const saved = answer(equipped, 0, 0, { expedition: map });
+  assert.deepEqual(saved.notebookLessonIds, [lesson.id, ipaLesson.id]);
+  const next = act(act(saved, "open", 0, { expedition: map }), "advance", 0, {
+    expedition: map,
+  });
+  const restored = JSON.parse(JSON.stringify(next));
+  const final = answer(restored, 1, 0, { expedition: map });
+  assert.ok(resolvedStage(map, final.runs[key])?.correct);
+  assert.deepEqual(final.notebookLessonIds, [lesson.id, ipaLesson.id]);
+});
+
 test("chặng thường với khiên hết độ bền trừ sinh mệnh và phải trả lời đúng", () => {
   const run = prepare({
     ...initialAdventure,

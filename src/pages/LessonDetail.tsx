@@ -1,3 +1,4 @@
+import { useLanguage } from "../app/providers/LanguageProvider";
 import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -21,6 +22,7 @@ import {
 } from "../components/ui";
 import { useApp } from "../app/providers/AppProvider";
 export default function LessonDetail() {
+  const { t } = useLanguage();
   const { slug } = useParams();
   const lesson = allLessons.find((l) => l.slug === slug);
   const { bookmarks, toggleBookmark, savingBookmark, attempts, journey } =
@@ -28,22 +30,27 @@ export default function LessonDetail() {
   if (!lesson)
     return (
       <EmptyState
-        title="Không tìm thấy bài học"
-        description="Bài học này chưa có trong thư viện."
+        title={t("Không tìm thấy bài học", "Challenge unavailable")}
+        description={t(
+          "Bài học này chưa có trong thư viện.",
+          "This challenge is unavailable in the library.",
+        )}
         action={
           <Link className="btn btn-primary" to="/lessons">
-            Xem bài học
+            {t("Xem bài học", "View challenges")}
           </Link>
         }
       />
     );
+  const topic = allTopics.find(({ slug }) => slug === lesson.topic);
   const completed = attempts.some((a) => a.lessonId === lesson.id);
   const locked = journey.lockedLessons.has(lesson.id);
   const imported = isImportedLesson(lesson.id);
   return (
     <div className="container page-content">
       <Link className="back-link" to="/lessons">
-        <ArrowLeft size={16} /> Thư viện bài nghe
+        <ArrowLeft size={16} />
+        {t(" Thư viện bài nghe", " Challenge library")}
       </Link>
       <div className="detail-grid">
         <div>
@@ -51,37 +58,44 @@ export default function LessonDetail() {
             <LevelBadge level={lesson.level} />
             {completed && (
               <span className="badge level-A1">
-                <Check size={14} /> Đã hoàn thành
+                <Check size={14} />
+                {t(" Đã hoàn thành", " Completed")}
               </span>
             )}
           </div>
           <h1>{lesson.title}</h1>
-          <p className="detail-description">{lesson.description}</p>
+          <p className="detail-description">
+            {t(lesson.description, lesson.descriptionEn)}
+          </p>
           <div className="detail-meta">
             <span>
               <Clock3 size={18} />
-              {Math.ceil(lesson.duration / 60)} phút
+              {Math.ceil(lesson.duration / 60)}
+              {t(" phút", " min")}
             </span>
             <span>
               <ListChecks size={18} />
-              {lesson.questions.length} câu hỏi
+              {lesson.questions.length}
+              {t(" câu hỏi", " questions")}
             </span>
             <span>
               <FileText size={18} />
-              {imported ? "Transcript tự động" : "Có transcript"}
+              {imported
+                ? t("Transcript tự động", "Auto-generated transcript")
+                : t("Có transcript", "Includes transcript")}
             </span>
           </div>
-          <p className="eyebrow">
-            {allTopics.find((t) => t.slug === lesson.topic)?.name}
-          </p>
+          <p className="eyebrow">{topic && t(topic.name, topic.nameEn)}</p>
           <div className="detail-actions">
             {locked ? (
               <Link className="btn btn-secondary" to="/topics">
-                <LockKeyhole size={18} /> Chưa mở khóa · Xem lộ trình
+                <LockKeyhole size={18} />
+                {t(" Chưa mở khóa · Xem lộ trình", " Locked · View route")}
               </Link>
             ) : (
               <Link className="btn btn-primary" to={`/practice/${lesson.id}`}>
-                <Headphones size={18} /> Bắt đầu luyện nghe{" "}
+                <Headphones size={18} />
+                {t(" Bắt đầu luyện nghe", " Start listening")}{" "}
                 <ArrowRight size={18} />
               </Link>
             )}
@@ -92,61 +106,86 @@ export default function LessonDetail() {
               aria-pressed={bookmarks.includes(lesson.id)}
             >
               <Bookmark size={18} />
-              {bookmarks.includes(lesson.id) ? "Đã lưu" : "Lưu bài học"}
+              {bookmarks.includes(lesson.id)
+                ? t("Đã lưu", "Saved")
+                : t("Lưu bài học", "Save challenge")}
             </Button>
           </div>
           <small className="muted">
             {imported
-              ? "Audio từ bộ MP3 đã nhập · Dấu trang và kết quả lưu trên thiết bị"
-              : "Audio giọng tổng hợp tiếng Anh · Nội dung mẫu của ListenUp"}
+              ? t(
+                  "Audio từ bộ MP3 đã nhập · Dấu trang và kết quả lưu trên thiết bị",
+                  "Audio from the imported MP3 collection",
+                )
+              : t(
+                  "Audio giọng tổng hợp tiếng Anh · Nội dung mẫu của ListenUp",
+                  "ListenUp sample · Synthetic English voice",
+                )}
           </small>
         </div>
         <LessonArt lesson={lesson} big />
       </div>
       <div className="detail-overview card">
-        <h2>Trong bài học này</h2>
+        <h2>{t("Trong bài học này", "In this challenge")}</h2>
         <div className="overview-grid">
           <div>
             <Headphones />
-            <h3>Lắng nghe chủ động</h3>
+            <h3>{t("Lắng nghe chủ động", "Listen actively")}</h3>
             <p>
-              Nghe hội thoại, tùy chỉnh tốc độ và tua lại những đoạn bạn cần.
+              {t(
+                "Nghe hội thoại, tùy chỉnh tốc độ và tua lại những đoạn bạn cần.",
+                "Listen to the conversation, adjust the speed and replay sections as needed.",
+              )}
             </p>
           </div>
           <div>
             <ListChecks />
             <h3>
               {lesson.pronunciation || imported
-                ? "Nghe và nhận diện âm"
-                : "Kiểm tra khả năng hiểu"}
+                ? t("Nghe và nhận diện âm", "Listen for sounds")
+                : t("Kiểm tra khả năng hiểu", "Check your understanding")}
             </h3>
             <p>
-              Trả lời {lesson.questions.length} câu hỏi và xem giải thích cụ thể
-              cho từng đáp án.
+              {t("Trả lời ", "Answer ")}
+              {lesson.questions.length}
+              {t(
+                " câu hỏi và xem giải thích cụ thể cho từng đáp án.",
+                " questions and review the explanation for each answer.",
+              )}
             </p>
           </div>
           <div>
             <FileText />
             <h3>
               {lesson.pronunciation
-                ? "Nhắc lại theo mẫu"
-                : "Học cùng transcript"}
+                ? t("Nhắc lại theo mẫu", "Listen and repeat")
+                : t("Học cùng transcript", "Follow the transcript")}
             </h3>
             {lesson.pronunciation ? (
               <p>
                 <span lang="en-US">{lesson.pronunciation.phrase}</span>{" "}
-                {lesson.pronunciation.ipa} · {lesson.pronunciation.tip}
+                {lesson.pronunciation.ipa} ·{" "}
+                {t(
+                  lesson.pronunciation.tip,
+                  lesson.pronunciation.tipEn ?? lesson.pronunciation.tip,
+                )}
               </p>
             ) : (
-              <p>Theo dõi từng câu theo thời gian phát và nhấn để nghe lại.</p>
+              <p>
+                {t(
+                  "Theo dõi từng câu theo thời gian phát và nhấn để nghe lại.",
+                  "Follow each line as it plays and select a line to seek to it.",
+                )}
+              </p>
             )}
           </div>
         </div>
       </div>
       <div className="section-heading">
-        <h2>Tiếp tục khám phá</h2>
+        <h2>{t("Tiếp tục khám phá", "Keep exploring")}</h2>
         <Link className="text-link" to="/lessons">
-          Tất cả bài học <ArrowRight size={16} />
+          {t("Tất cả bài học ", "All challenges ")}
+          <ArrowRight size={16} />
         </Link>
       </div>
       <div className="lesson-grid">

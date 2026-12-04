@@ -1,3 +1,4 @@
+import { useLanguage } from "../app/providers/LanguageProvider";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -7,17 +8,23 @@ import {
   Coins,
   Flag,
   Gift,
-  BatteryMedium,
   BookOpen,
   Store,
   Trophy,
+  RotateCcw,
   XCircle,
 } from "lucide-react";
 import { useApp } from "../app/providers/AppProvider";
 import AudioPlayer from "../components/audio/AudioPlayer";
+import type { AudioControls } from "../components/audio/AudioPlayer";
 import QuestionCard from "../components/exercises/QuestionCard";
 import { Button, EmptyState } from "../components/ui";
-import { findItem, slots, slotLabels } from "../data/mock/adventureItems";
+import {
+  findItem,
+  slots,
+  slotLabels,
+  slotLabelsEn,
+} from "../data/mock/adventureItems";
 import {
   campaigns,
   dailyExpedition,
@@ -27,12 +34,14 @@ import {
 import type { Expedition, ExpeditionRun, Loadout } from "../types/adventure";
 import {
   AdventureHud,
+  EnergyIcon,
   slotIcons,
   Sprite,
   StageMap,
   useAdventureClock,
 } from "../features/adventure/AdventureVisuals";
 import { CharacterReaction } from "../features/adventure/Character";
+import { allTopics } from "../data/mock/lessons";
 import TopicJourney from "../features/adventure/TopicJourney";
 import {
   STAGE_COINS,
@@ -40,12 +49,14 @@ import {
   settleHealth,
 } from "../features/adventure/engine";
 import TranscriptPanel from "../features/listening/TranscriptPanel";
+import { questionClip } from "../data/mock/questionClips";
 
 export default function Practice({
   kind = "lesson",
 }: {
   kind?: Expedition["kind"];
 }) {
+  const { t } = useLanguage();
   const { lessonId, campaignId } = useParams();
   const { adventure, journey } = useApp();
   const now = useAdventureClock();
@@ -61,11 +72,14 @@ export default function Practice({
   ) {
     return (
       <EmptyState
-        title="Bài này chưa mở khóa"
-        description="Hoàn thành bài đang mở trên lộ trình để học tiếp."
+        title={t("Bài này chưa mở khóa", "This challenge is locked")}
+        description={t(
+          "Hoàn thành bài đang mở trên lộ trình để học tiếp.",
+          "Complete the current stop to unlock the next one.",
+        )}
         action={
           <Link className="btn btn-primary" to="/topics">
-            Xem lộ trình
+            {t("Xem lộ trình", "View the route")}
           </Link>
         }
       />
@@ -79,15 +93,21 @@ export default function Practice({
     />
   ) : (
     <EmptyState
-      title="Không tìm thấy bài luyện"
+      title={t("Không tìm thấy bài luyện", "Challenge unavailable")}
       description={
         expedition?.kind === "daily"
-          ? "Tài nguyên của lượt luyện hôm nay không có trên thiết bị này."
-          : "Hãy chọn một chủ đề hoặc một bài trong thư viện."
+          ? t(
+              "Tài nguyên của lượt luyện hôm nay không có trên thiết bị này.",
+              "Today’s challenge needs content that is unavailable on this device.",
+            )
+          : t(
+              "Hãy chọn một chủ đề hoặc một bài trong thư viện.",
+              "Choose a topic or a challenge from the library.",
+            )
       }
       action={
         <Link className="btn btn-primary" to="/">
-          Về hành trình
+          {t("Về hành trình", "Back to the map")}
         </Link>
       }
     />
@@ -95,15 +115,22 @@ export default function Practice({
 }
 
 function Equipment({ loadout }: { loadout: Loadout }) {
+  const { t } = useLanguage();
   const { adventure } = useApp();
   return (
-    <ul className="loadout-list" aria-label="Vật phẩm mang theo">
+    <ul
+      className="loadout-list"
+      aria-label={t("Vật phẩm mang theo", "Packed items")}
+    >
       {slots.map((slot) => {
         const Icon = slotIcons[slot];
         const item = findItem(loadout[slot]);
         const value = item ? (adventure.inventory[item.id] ?? 0) : 0;
         const stock = item?.durability
-          ? ` · ${value}/${item.durability} lượt`
+          ? t(
+              ` · ${value}/${item.durability} lượt`,
+              ` · ${value}/${item.durability} uses`,
+            )
           : item?.slot === "potion"
             ? ` ×${value}`
             : "";
@@ -111,8 +138,12 @@ function Equipment({ loadout }: { loadout: Loadout }) {
           <li key={slot}>
             <Icon size={18} />
             <span>
-              <small>{slotLabels[slot]}</small>
-              <strong>{item ? item.name + stock : "Chưa trang bị"}</strong>
+              <small>{t(slotLabels[slot], slotLabelsEn[slot])}</small>
+              <strong>
+                {item
+                  ? t(item.name, item.nameEn) + stock
+                  : t("Chưa trang bị", "Nothing equipped")}
+              </strong>
             </span>
           </li>
         );
@@ -128,6 +159,7 @@ function ExpeditionPage({
   expedition: Expedition;
   now: number;
 }) {
+  const { t } = useLanguage();
   const { adventure, act, journey } = useApp();
   const key = runKey(expedition);
   const run = adventure.runs[key];
@@ -153,17 +185,29 @@ function ExpeditionPage({
       : "/#campaigns";
   const label =
     expedition.kind === "daily"
-      ? "Luyện tập hằng ngày"
+      ? t("Luyện tập hằng ngày", "Daily challenge")
       : expedition.kind === "campaign"
-        ? "Chủ đề đời thường"
-        : "Luyện nghe và phát âm";
+        ? t("Chủ đề đời thường", "Everyday situations")
+        : t("Luyện nghe và phát âm", "Listening and pronunciation");
 
+  const topic = allTopics.find(({ slug }) => slug === expedition.topic);
+  const title =
+    expedition.kind === "daily"
+      ? t("Luyện tập hằng ngày", "Daily challenge")
+      : topic && expedition.title.startsWith(topic.name + " · ")
+        ? t(
+            expedition.title,
+            expedition.title.replace(topic.name, topic.nameEn),
+          )
+        : expedition.title;
   return (
     <div className="expedition-page">
       <div className="expedition-topline">
         <Link className="back-link" to={back}>
           <ArrowLeft size={17} />{" "}
-          {expedition.kind === "lesson" ? "Về bài học" : "Về chủ đề"}
+          {expedition.kind === "lesson"
+            ? t("Về bài học", "Back to challenge details")
+            : t("Về chủ đề", "Back to the map")}
         </Link>
         <AdventureHud />
       </div>
@@ -171,62 +215,63 @@ function ExpeditionPage({
         <p>
           <Flag size={16} /> {label}
         </p>
-        <h1>{expedition.title}</h1>
+        <h1>{title}</h1>
       </header>
       <StageMap run={run} count={expedition.stages.length} />
       {!run ? (
         <section className="card expedition-panel">
-          <h2>Chuẩn bị luyện tập</h2>
+          <h2>{t("Chuẩn bị luyện tập", "Get ready")}</h2>
           <CharacterReaction>
             {expedition.stages[0].lesson.pronunciation
-              ? "Cùng mình nghe hội thoại, nghe mẫu phát âm rồi nhắc lại thành tiếng."
-              : "Nghe hội thoại rồi chọn đáp án. Bạn có thể tua lại những đoạn cần nghe thêm."}
+              ? t(
+                  "Cùng mình nghe hội thoại, nghe mẫu phát âm rồi nhắc lại thành tiếng.",
+                  "Listen to the conversation and the pronunciation sample, then repeat the sample aloud.",
+                )
+              : t(
+                  "Nghe hội thoại rồi chọn đáp án. Bạn có thể tua lại những đoạn cần nghe thêm.",
+                  "Listen to the conversation and choose your answer. You can replay sections as needed.",
+                )}
           </CharacterReaction>
           <p>
-            {expedition.stages.length} câu hỏi · {STAGE_COINS} vàng mỗi câu ·
-            Quà giữa và cuối bài
+            {expedition.stages.length}
+            {t(" câu hỏi · ", " questions · ")}
+            {STAGE_COINS}
+            {t(
+              " vàng mỗi câu · Quà giữa và cuối bài",
+              " gold per cleared question · Gifts along the way",
+            )}
           </p>
           <Equipment loadout={adventure.loadout} />
           {!canStart && (
             <p role="status">
-              Bạn đã hết năng lượng. Hãy đợi hồi hoặc dùng đồ ăn ở cửa hàng.
+              {t(
+                "Bạn đã hết năng lượng. Hãy đợi hồi hoặc dùng đồ ăn ở cửa hàng.",
+                "You’re out of energy. Wait for it to recover or use food from the shop.",
+              )}
             </p>
           )}
           <div className="adventure-actions">
             <Button onClick={start} disabled={!canStart}>
-              Bắt đầu hành trình <ArrowRight size={17} />
+              {t("Bắt đầu thử thách ", "Start challenge ")}
+              <ArrowRight size={17} />
             </Button>
             <Link className="btn btn-secondary" to="/shop">
-              <Store size={17} /> Cửa hàng & trang bị
-            </Link>
-          </div>
-        </section>
-      ) : run.failed ? (
-        <section className="card expedition-panel">
-          <h2>
-            <XCircle size={25} /> Đã hết năng lượng
-          </h2>
-          <CharacterReaction mood="retry">
-            Mình nghỉ một chút rồi quay lại luyện tiếp nhé.
-          </CharacterReaction>
-          <p>Hồi năng lượng để bắt đầu lượt mới.</p>
-          <div className="adventure-actions">
-            <Button disabled={!canStart} onClick={start}>
-              Thử lại <ArrowRight size={17} />
-            </Button>
-            <Link className="btn btn-secondary" to="/shop">
-              <Store size={17} /> Đến cửa hàng
+              <Store size={17} />
+              {t(" Cửa hàng & trang bị", " Shop and gear")}
             </Link>
           </div>
         </section>
       ) : run.finished ? (
         <section className="card expedition-panel">
           <h2 ref={completionHeading} tabIndex={-1}>
-            <Trophy size={25} /> Hoàn thành bài luyện
+            <Trophy size={25} />
+            {t(" Hoàn thành bài luyện", " Finish challenge")}
           </h2>
           {justUnlocked && unlockFrom.current && next && (
             <div className="expedition-unlock">
-              <h3>Đã mở khóa bài tiếp theo</h3>
+              <h3>
+                {t("Đã mở khóa bài tiếp theo", "Next challenge unlocked")}
+              </h3>
               <TopicJourney
                 key={`${unlockFrom.current}:${next.id}`}
                 unlock={{ from: unlockFrom.current, to: next.id }}
@@ -234,14 +279,17 @@ function ExpeditionPage({
             </div>
           )}
           <CharacterReaction mood="complete">
-            Mình luyện xong buổi này rồi! Cùng xem lại câu trả lời và nhắc lại
-            mẫu phát âm nhé.
+            {t(
+              "Mình luyện xong buổi này rồi! Cùng xem lại câu trả lời và nhắc lại mẫu phát âm nhé.",
+              "You made it! Review your answers and try saying the sample aloud.",
+            )}
           </CharacterReaction>
           <p>
             {run.outcomes.filter((stage) => stage.correct).length}/
-            {run.outcomes.length} câu đúng ·{" "}
-            {run.outcomes.reduce((total, stage) => total + stage.coins, 0)} vàng
-            đã nhận
+            {run.outcomes.length}
+            {t(" câu đúng ·", " correct ·")}{" "}
+            {run.outcomes.reduce((total, stage) => total + stage.coins, 0)}
+            {t(" vàng đã nhận", " gold earned")}
           </p>
           <ul className="expedition-results">
             {run.attempts.map((attempt) => (
@@ -255,18 +303,25 @@ function ExpeditionPage({
                       (stage) => stage.lesson.id === attempt.lessonId,
                     )?.lesson.title
                   }{" "}
-                  · {attempt.score}/{attempt.total} đúng{" "}
-                  <ArrowRight size={16} />
+                  · {attempt.score}/{attempt.total}
+                  {t(" đúng", " correct")} <ArrowRight size={16} />
                 </Link>
               </li>
             ))}
           </ul>
           {expedition.kind !== "daily" && (
             <Button disabled={!canStart} onClick={start}>
-              Luyện lại
+              {t("Luyện lại", "Play again")}
             </Button>
           )}
-          {expedition.kind === "daily" && <p>Bài luyện mới mở vào ngày mai.</p>}
+          {expedition.kind === "daily" && (
+            <p>
+              {t(
+                "Bài luyện mới mở vào ngày mai.",
+                "The next daily challenge opens tomorrow.",
+              )}
+            </p>
+          )}
         </section>
       ) : (
         <ExpeditionStage
@@ -274,6 +329,7 @@ function ExpeditionPage({
           expedition={expedition}
           run={run}
           health={health}
+          onRestart={start}
           onBeforeFinish={() => {
             unlockFrom.current = next?.id;
           }}
@@ -287,18 +343,22 @@ function ExpeditionStage({
   expedition,
   run,
   health,
+  onRestart,
   onBeforeFinish,
 }: {
   expedition: Expedition;
   run: ExpeditionRun;
   health: number;
+  onRestart: () => void;
   onBeforeFinish: () => void;
 }) {
-  const { act, journey } = useApp();
+  const { t } = useLanguage();
+  const { act, adventure, journey } = useApp();
   const [playback, setPlayback] = useState({ lessonId: "", time: 0 });
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const controlsRef = useRef<AudioControls>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const { lesson, question } = expedition.stages[run.index];
+  const clip = questionClip(lesson, question.id);
   const time = playback.lessonId === lesson.id ? playback.time : 0;
   const finalStage = run.index === expedition.stages.length - 1;
   const outcome = resolvedStage(expedition, run);
@@ -334,14 +394,15 @@ function ExpeditionStage({
   return (
     <>
       <details className="card equipped-panel">
-        <summary>Trang bị của lượt này</summary>
+        <summary>{t("Trang bị của lượt này", "Gear for this run")}</summary>
         <Equipment loadout={run.loadout} />
       </details>
       <div className="active-stage-heading">
         <div>
           <p>
-            Câu {run.index + 1}/{expedition.stages.length}
-            {finalStage && " · Câu cuối"}
+            {t("Câu ", "Question ")}
+            {run.index + 1}/{expedition.stages.length}
+            {finalStage && t("· Câu cuối", "· Final question")}
           </p>
           <h2 ref={headingRef} tabIndex={-1}>
             <span lang="en-US">{lesson.title}</span>
@@ -350,8 +411,8 @@ function ExpeditionStage({
       </div>
       {lesson.culture && (
         <details className="card culture-note">
-          <summary>Ghi chú văn hóa</summary>
-          <p>{lesson.culture}</p>
+          <summary>{t("Ghi chú văn hóa", "Culture note")}</summary>
+          <p>{t(lesson.culture, lesson.cultureEn ?? lesson.culture)}</p>
         </details>
       )}
       <AudioPlayer
@@ -360,18 +421,22 @@ function ExpeditionStage({
         renderProgressMarker={
           pet ? (playing) => <Sprite id={pet} walking={playing} /> : undefined
         }
-        audioRef={audioRef}
+        controlsRef={controlsRef}
+        clipScope={question.id}
         onTimeChange={(value) =>
           setPlayback({ lessonId: lesson.id, time: value })
         }
       />
-      {health === 0 && !outcome && (
+      {health === 0 && !outcome && !run.failed && (
         <p className="stage-alert" role="status">
-          <BatteryMedium size={18} />
+          <EnergyIcon size={18} />
           <span>
-            Hết năng lượng. Đợi hồi hoặc{" "}
+            {t(
+              "Hết năng lượng. Đợi hồi hoặc",
+              "Out of energy. Wait for it to recover or",
+            )}{" "}
             <Link className="text-link" to="/shop">
-              đến cửa hàng dùng đồ ăn
+              {t("đến cửa hàng dùng đồ ăn", "use food from the shop")}
             </Link>
             .
           </span>
@@ -379,26 +444,38 @@ function ExpeditionStage({
       )}
       {run.usedPotion && potion && (
         <p className="stage-alert" role="status">
-          <BatteryMedium size={18} /> Đã tự dùng {potion.name} khi năng lượng về
-          0. Lượt luyện sẽ kết thúc nếu lại hết năng lượng.
+          <EnergyIcon size={18} />{" "}
+          {t(
+            `Đã tự dùng ${potion.name} khi năng lượng về 0. Lượt luyện sẽ kết thúc nếu lại hết năng lượng.`,
+            `You used ${potion.nameEn} when your energy reached zero. If you run out again, this run ends.`,
+          )}
         </p>
       )}
       {!outcome && (feedback || finalStage) && (
         <p className="stage-alert" role="status">
           {feedback === "shield" ? (
             <>
-              <BookOpen size={18} /> Đã dùng một lượt từ điển để giữ năng lượng.
-              Hãy thử lại câu cuối.
+              <BookOpen size={18} />
+              {t(
+                " Đã dùng một lượt từ điển để giữ năng lượng. Hãy thử lại câu cuối.",
+                " Your dictionary protected your energy. Try the final question again.",
+              )}
             </>
           ) : feedback === "damage" ? (
             <>
-              <XCircle size={18} /> Chưa đúng. Bạn mất 1 năng lượng. Hãy chọn
-              lại.
+              <XCircle size={18} />
+              {t(
+                " Chưa đúng. Bạn mất 1 năng lượng. Hãy chọn lại.",
+                " Incorrect. You lost 1 energy. Choose again.",
+              )}
             </>
           ) : (
             <>
-              <Flag size={18} /> Hãy trả lời đúng câu cuối để hoàn thành bài
-              luyện.
+              <Flag size={18} />
+              {t(
+                " Hãy trả lời đúng câu cuối để hoàn thành bài luyện.",
+                " Answer the final question correctly to finish the challenge.",
+              )}
             </>
           )}
         </p>
@@ -409,7 +486,7 @@ function ExpeditionStage({
           index={run.index}
           value={outcome?.answer ?? selected}
           checked={!finalStage && Boolean(outcome)}
-          inactive={health === 0 || Boolean(outcome)}
+          inactive={run.failed || health === 0 || Boolean(outcome)}
           onChange={(value) =>
             act({ ...runAction, type: "select", answer: value })
           }
@@ -427,45 +504,108 @@ function ExpeditionStage({
           }
         >
           {outcome?.correct
-            ? "Bạn nghe đúng rồi! Thử nhắc lại câu mẫu cùng mình nhé."
+            ? t(
+                "Bạn nghe đúng rồi! Thử nhắc lại câu mẫu cùng mình nhé.",
+                "You heard it right! Try repeating that line aloud.",
+              )
             : outcome?.skipped
-              ? "Cùng xem đáp án rồi chuyển sang câu tiếp theo nhé."
+              ? t(
+                  "Cùng xem đáp án rồi chuyển sang câu tiếp theo nhé.",
+                  "Review the answer, then move on to the next question.",
+                )
               : feedback
-                ? "Nghe thêm một lần và để ý âm hoặc cụm từ trong câu hỏi."
-                : "Mình nghe đoạn hội thoại rồi chọn đáp án nhé."}
+                ? t(
+                    "Nghe thêm một lần và để ý âm hoặc cụm từ trong câu hỏi.",
+                    "Listen again for the sound or phrase in the question.",
+                  )
+                : t(
+                    "Mình nghe đoạn hội thoại rồi chọn đáp án nhé.",
+                    "Listen to the conversation and choose an answer.",
+                  )}
         </CharacterReaction>
+        {(outcome || feedback) && (
+          <div className="card stage-replay">
+            <strong className={outcome?.correct ? "text-green" : "text-red"}>
+              {outcome?.correct ? (
+                <CheckCircle2 size={19} />
+              ) : (
+                <XCircle size={19} />
+              )}
+              {outcome?.correct
+                ? t("Chính xác!", "Correct!")
+                : t("Chưa đúng.", "Incorrect.")}
+            </strong>
+            {clip && (
+              <Button
+                variant="secondary"
+                onClick={() => controlsRef.current?.playClip(clip)}
+              >
+                <RotateCcw size={17} />
+                {t(" Nghe lại", " Listen again")}
+              </Button>
+            )}
+          </div>
+        )}
         {outcome ? (
           <div className="card stage-reward">
             {finalStage && (
               <p role="status">
-                <CheckCircle2 size={18} /> Đã trả lời đúng câu cuối.
+                <CheckCircle2 size={18} />
+                {t(
+                  " Đã trả lời đúng câu cuối.",
+                  " You answered the final question correctly.",
+                )}
               </p>
             )}
             <p>
-              <Coins size={19} /> <strong>+{outcome.coins} vàng</strong>
-              {outcome.bonus > 0 && <span>Gồm +{outcome.bonus} từ sổ tay</span>}
+              <Coins size={19} />{" "}
+              <strong>
+                +{outcome.coins}
+                {t(" vàng", " gold")}
+              </strong>
+              {outcome.bonus > 0 && (
+                <span>
+                  {t(
+                    `Gồm +${outcome.bonus} từ sổ tay`,
+                    `Includes +${outcome.bonus} from your notebook`,
+                  )}
+                </span>
+              )}
             </p>
+            {question.pronunciationTarget &&
+              adventure.notebookLessonIds?.includes(lesson.id) && (
+                <p>
+                  <BookOpen size={18} aria-hidden="true" />
+                  <Link className="text-link" to="/shop?category=sword">
+                    {t("Đã lưu vào sổ tay", "Saved to your notebook")}
+                  </Link>
+                </p>
+              )}
             {!outcome.correct && !outcome.skipped && (
               <p>
-                <BatteryMedium size={17} /> −1 năng lượng
+                <EnergyIcon size={17} />
+                {t(" −1 năng lượng", " −1 energy")}
               </p>
             )}
             {chest &&
               loot &&
               (chest.opened ? (
                 <p role="status">
-                  <CheckCircle2 size={18} /> {loot.name}{" "}
+                  <CheckCircle2 size={18} /> {t(loot.name, loot.nameEn)}{" "}
                   {loot.durability
-                    ? "· Đã nạp đầy lượt dùng"
-                    : "· Đã thêm vào túi"}
+                    ? t("· Đã nạp đầy lượt dùng", "· Fully refilled")
+                    : t("· Đã thêm vào túi", "· Added to your bag")}
                 </p>
               ) : (
                 <Button
                   variant="secondary"
                   onClick={() => act({ ...runAction, type: "open" })}
                 >
-                  <Gift size={18} /> Mở quà{" "}
-                  {chest.kind === "potion" ? "đồ ăn" : "dụng cụ"}
+                  <Gift size={18} />
+                  {t(" Mở quà", " Open gift")}{" "}
+                  {chest.kind === "potion"
+                    ? t("đồ ăn", "food")
+                    : t("dụng cụ", "tool")}
                 </Button>
               ))}
             <Button
@@ -476,10 +616,28 @@ function ExpeditionStage({
               }}
             >
               {run.index + 1 === expedition.stages.length
-                ? "Hoàn thành bài luyện"
-                : "Câu tiếp theo"}{" "}
+                ? t("Hoàn thành bài luyện", "Finish challenge")
+                : t("Câu tiếp theo", "Next question")}{" "}
               <ArrowRight size={17} />
             </Button>
+          </div>
+        ) : run.failed ? (
+          <div className="card stage-reward">
+            <p role="status">
+              <EnergyIcon size={18} />
+              {t(
+                " Hồi năng lượng để bắt đầu lượt mới.",
+                " Recover energy to start a new run.",
+              )}
+            </p>
+            <Button disabled={health === 0} onClick={onRestart}>
+              {t("Thử lại ", "Try again ")}
+              <ArrowRight size={17} />
+            </Button>
+            <Link className="btn btn-secondary" to="/shop">
+              <Store size={17} />
+              {t(" Đến cửa hàng", " Visit the shop")}
+            </Link>
           </div>
         ) : (
           <div className="stage-submit">
@@ -494,7 +652,8 @@ function ExpeditionStage({
                 })
               }
             >
-              Kiểm tra đáp án <ArrowRight size={17} />
+              {t("Kiểm tra đáp án ", "Check answer ")}
+              <ArrowRight size={17} />
             </Button>
           </div>
         )}
@@ -502,12 +661,7 @@ function ExpeditionStage({
       <TranscriptPanel
         url={lesson.transcriptUrl}
         currentTime={time}
-        onSeek={(value) => {
-          if (audioRef.current) {
-            audioRef.current.currentTime = value;
-            setPlayback({ lessonId: lesson.id, time: value });
-          }
-        }}
+        onSeek={(value) => controlsRef.current?.seek(value)}
       />
     </>
   );

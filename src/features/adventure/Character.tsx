@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/providers/LanguageProvider";
 import { BookOpen, CheckCircle2, MessageCircle, Trophy } from "lucide-react";
 import type { ReactNode, Ref } from "react";
 import { preload } from "react-dom";
@@ -26,25 +27,29 @@ export function CharacterPortrait() {
 const reactions = {
   ready: {
     icon: MessageCircle,
-    title: "Cùng luyện nhé",
+    title: { vi: "Cùng luyện nhé", en: "Let’s listen" },
     image: portraits.neutral,
   },
   correct: {
     icon: CheckCircle2,
-    title: "Chính xác!",
+    title: { vi: "Chính xác!", en: "Correct!" },
     image: portraits.correct,
   },
   dictionary: {
     icon: BookOpen,
-    title: "Đã dùng một lượt từ điển",
+    title: { vi: "Đã dùng một lượt từ điển", en: "Dictionary used" },
     image: portraits.incorrect,
   },
   retry: {
     icon: MessageCircle,
-    title: "Thử nghe lại nhé",
+    title: { vi: "Thử nghe lại nhé", en: "Try listening again" },
     image: portraits.incorrect,
   },
-  complete: { icon: Trophy, title: "Hoàn thành!", image: portraits.complete },
+  complete: {
+    icon: Trophy,
+    title: { vi: "Hoàn thành!", en: "Challenge complete!" },
+    image: portraits.complete,
+  },
 };
 
 export function CharacterReaction({
@@ -56,6 +61,7 @@ export function CharacterReaction({
   children: ReactNode;
   reactionRef?: Ref<HTMLElement>;
 }) {
+  const { t } = useLanguage();
   const { icon: Icon, title, image } = reactions[mood];
   if (mood === "ready") {
     preload(portraits.incorrect, { as: "image" });
@@ -66,7 +72,7 @@ export function CharacterReaction({
   return (
     <aside
       className={`character-reaction character-${mood}`}
-      aria-label="Phản hồi của bạn học"
+      aria-label={t("Phản hồi của bạn học", "Companion feedback")}
       ref={reactionRef}
       tabIndex={reactionRef ? -1 : undefined}
     >
@@ -81,7 +87,7 @@ export function CharacterReaction({
       </div>
       <div className="character-dialogue" role="status">
         <strong>
-          <Icon size={20} aria-hidden="true" /> {title}
+          <Icon size={20} aria-hidden="true" /> {t(title.vi, title.en)}
         </strong>
         <p>{children}</p>
       </div>

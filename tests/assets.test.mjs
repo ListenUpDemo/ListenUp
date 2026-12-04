@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import stories from "../src/data/mock/us-lessons.json" with { type: "json" };
 import timings from "../src/data/mock/usAudioTimings.json" with { type: "json" };
+import clips from "../src/data/mock/question-clips.json" with { type: "json" };
 const samples = [
   ["beginner", "coffee-shop"],
   ["beginner", "airport"],
@@ -32,8 +33,15 @@ for (const [level, id] of samples)
       end = line.end;
     }
     assert.ok(Math.abs(end - duration) < 0.1);
+    for (const [start, stop] of clips[id]) {
+      // WAV transcript timestamps are rounded to hundredths of a second.
+      assert.ok(start >= 0 && start < stop && stop <= duration + 0.01);
+      assert.ok(lines.some((line) => line.start === start));
+      assert.ok(lines.some((line) => line.end === stop));
+    }
     const story = stories.find((story) => story.id === id);
     if (story) {
+      assert.equal(clips[id].length, story.questions.length);
       const sample = lines[story.sample];
       assert.deepEqual(
         [sample.speaker, sample.text],

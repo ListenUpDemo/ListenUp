@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import test from "node:test";
 import lessons from "../src/data/mock/imported-exercises.json" with { type: "json" };
+import clips from "../src/data/mock/question-clips.json" with { type: "json" };
 import { importedTopics } from "../src/data/mock/importedTopic.ts";
 import { compareLevels, sortByLevel } from "../src/utils/scoring.mjs";
 
@@ -46,8 +47,18 @@ test("IPA listening lessons have unique IDs and valid answer choices", () => {
   for (const { id, questions } of lessons) {
     assert.match(id, /^ipa-[a-z0-9-]+$/);
     assert.equal(questions.length, 2);
-    for (const { prompt, options, answer, explanation } of questions) {
+    assert.equal(questions.filter((q) => q.pronunciationTarget).length, 1, id);
+    assert.equal(clips[id].length, questions.length, id);
+    for (const {
+      prompt,
+      options,
+      answer,
+      explanation,
+      pronunciationTarget,
+    } of questions) {
       assert.ok(prompt && explanation, id);
+      if (pronunciationTarget)
+        assert.ok(prompt.includes(`“${pronunciationTarget}”`), id);
       assert.equal(options.length, 3, id);
       assert.equal(new Set(options).size, options.length, id);
       assert.ok(Number.isInteger(answer) && options[answer], id);
@@ -68,7 +79,7 @@ test(
       audioFiles.sort(),
       lessons.map(({ id }) => `${id}.mp3`).sort(),
     );
-    for (const { id } of lessons) {
+    for (const { id, questions } of lessons) {
       assert.ok(statSync(new URL(`${id}.mp3`, media)).size > 0, id);
       const { duration } = JSON.parse(
         readFileSync(new URL(`${id}.meta.json`, media)),
@@ -80,6 +91,28 @@ test(
         assert.ok(text.trim(), id);
         assert.ok(start >= previousEnd && end > start && end <= duration, id);
         previousEnd = end;
+      }
+      for (const [index, [start, end]] of clips[id].entries()) {
+        assert.ok(start >= 0 && start < end && end <= duration, id);
+        assert.ok(
+          lines.some((line) => line.start === start),
+          id,
+        );
+        assert.ok(
+          lines.some((line) => line.end === end),
+          id,
+        );
+        const { pronunciationTarget } = questions[index];
+        if (pronunciationTarget) {
+          const excerpt = lines
+            .filter((line) => line.start >= start && line.end <= end)
+            .map((line) => line.text)
+            .join(" ");
+          assert.ok(
+            excerpt.toLowerCase().includes(pronunciationTarget.toLowerCase()),
+            id,
+          );
+        }
       }
     }
   },

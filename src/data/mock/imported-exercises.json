@@ -4,6 +4,7 @@
     "topic": "catching-up",
     "title": "Meeting an Old Friend",
     "description": "Gặp lại bạn cũ sau nhiều năm.",
+    "descriptionEn": "Reunite with an old friend after several years.",
     "level": "A2",
     "questions": [
       {
@@ -14,6 +15,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “five”?",
+        "pronunciationTarget": "five",
         "options": ["/eɪ/", "/aɪ/", "/ɪ/"],
         "answer": 1,
         "explanation": "Five có nguyên âm đôi /aɪ/ như price."
@@ -25,6 +27,7 @@
     "topic": "jobs",
     "title": "How’s Your New Job Going?",
     "description": "Hỏi thăm bạn về ngày đầu ở chỗ làm mới.",
+    "descriptionEn": "Ask a friend about their first day at a new job.",
     "level": "B1",
     "questions": [
       {
@@ -35,6 +38,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “take”?",
+        "pronunciationTarget": "take",
         "options": ["/aɪ/", "/æ/", "/eɪ/"],
         "answer": 2,
         "explanation": "Take có nguyên âm đôi /eɪ/ như face."
@@ -46,6 +50,7 @@
     "topic": "shopping",
     "title": "Buying a Present in a Jeweller’s Shop",
     "description": "Chọn quà kỷ niệm ngày cưới ở tiệm trang sức.",
+    "descriptionEn": "Pick a wedding anniversary gift at a jewelry shop.",
     "level": "B1",
     "questions": [
       {
@@ -56,6 +61,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “gold”?",
+        "pronunciationTarget": "gold",
         "options": ["/oʊ/", "/aʊ/", "/ɔɪ/"],
         "answer": 0,
         "explanation": "Gold có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ, cùng nhóm với goat."
@@ -67,6 +73,7 @@
     "topic": "everyday-problems",
     "title": "We Must Be Out of Them",
     "description": "Tìm thuốc khi một người có dấu hiệu cảm lạnh.",
+    "descriptionEn": "Look for medicine when someone has cold symptoms.",
     "level": "B1",
     "questions": [
       {
@@ -77,6 +84,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “down”?",
+        "pronunciationTarget": "down",
         "options": ["/oʊ/", "/aʊ/", "/eɪ/"],
         "answer": 1,
         "explanation": "Down có nguyên âm đôi /aʊ/ như mouth."
@@ -88,6 +96,7 @@
     "topic": "everyday-problems",
     "title": "We Eat a Lot",
     "description": "Tìm chìa khóa rồi bàn việc đi siêu thị.",
+    "descriptionEn": "Find the car keys and discuss a trip to the supermarket.",
     "level": "A2",
     "questions": [
       {
@@ -102,6 +111,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “eat”?",
+        "pronunciationTarget": "eat",
         "options": ["/ɪ/", "/ɛ/", "/iː/"],
         "answer": 2,
         "explanation": "Eat có âm /iː/ như sheep. So sánh với it có /ɪ/ như ship."
@@ -113,6 +123,7 @@
     "topic": "jobs",
     "title": "A Cashier",
     "description": "Trò chuyện về công việc thu ngân.",
+    "descriptionEn": "Talk about working as a cashier.",
     "level": "A2",
     "questions": [
       {
@@ -123,6 +134,7 @@
       },
       {
         "prompt": "Which vowel do you hear in the first syllable of “cashier”?",
+        "pronunciationTarget": "cashier",
         "options": ["/æ/", "/ʌ/", "/ɑ/"],
         "answer": 0,
         "explanation": "Âm tiết đầu của cashier có /æ/, như cat."
@@ -134,6 +146,7 @@
     "topic": "phone-calls",
     "title": "Would You Call Me?",
     "description": "Nhờ gọi điện đánh thức để chuẩn bị sinh nhật.",
+    "descriptionEn": "Ask for a wake-up call to get ready for a birthday.",
     "level": "B1",
     "questions": [
       {
@@ -148,6 +161,7 @@
       },
       {
         "prompt": "In fast speech, what sound can /d/ and /j/ form in “would you”?",
+        "pronunciationTarget": "would you",
         "options": ["/tʃ/", "/dʒ/", "/z/"],
         "answer": 1,
         "explanation": "Trong lời nói nhanh, /d/ và /j/ có thể nhập thành /dʒ/, như phụ âm đầu của job."
@@ -159,6 +173,7 @@
     "topic": "enquiries",
     "title": "Is She Single?",
     "description": "Hỏi về người họ hàng nhân dịp sinh nhật.",
+    "descriptionEn": "Ask about a relative on her birthday.",
     "level": "A2",
     "questions": [
       {
@@ -169,6 +184,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “age”?",
+        "pronunciationTarget": "age",
         "options": ["/aɪ/", "/ɛ/", "/eɪ/"],
         "answer": 2,
         "explanation": "Age có nguyên âm đôi /eɪ/ như face."
@@ -180,6 +196,7 @@
     "topic": "catching-up",
     "title": "How Have You Been?",
     "description": "Hỏi thăm chuyến đi Toronto và chuyện gia đình.",
+    "descriptionEn": "Catch up about a trip to Toronto and family news.",
     "level": "B1",
     "questions": [
       {
@@ -194,6 +211,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “game”?",
+        "pronunciationTarget": "game",
         "options": ["/eɪ/", "/aɪ/", "/æ/"],
         "answer": 0,
         "explanation": "Game có nguyên âm đôi /eɪ/ như face."
@@ -205,6 +223,7 @@
     "topic": "making-plans",
     "title": "Weekend Plans",
     "description": "Đổi kế hoạch cuối tuần vì trời mưa.",
+    "descriptionEn": "Change weekend plans because of the rain.",
     "level": "A2",
     "questions": [
       {
@@ -215,6 +234,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “beach”?",
+        "pronunciationTarget": "beach",
         "options": ["/ɪ/", "/iː/", "/ɛ/"],
         "answer": 1,
         "explanation": "Beach có âm /iː/ như sheep. So sánh với /ɪ/ trong bit."
@@ -226,6 +246,7 @@
     "topic": "everyday-problems",
     "title": "Bad Room Service",
     "description": "Báo lễ tân về phòng chưa được dọn.",
+    "descriptionEn": "Report an unclean room to the hotel front desk.",
     "level": "B1",
     "questions": [
       {
@@ -236,6 +257,7 @@
       },
       {
         "prompt": "In fast speech, what sound can /d/ and /j/ form at the start of “did you notice”?",
+        "pronunciationTarget": "did you notice",
         "options": ["/tʃ/", "/s/", "/dʒ/"],
         "answer": 2,
         "explanation": "Trong lời nói nhanh, /d/ cuối did và /j/ đầu you có thể nhập thành /dʒ/."
@@ -247,6 +269,7 @@
     "topic": "weather",
     "title": "Not a Cloud in the Sky",
     "description": "Trò chuyện về ngày thu trời quang.",
+    "descriptionEn": "Talk about a clear autumn day.",
     "level": "A2",
     "questions": [
       {
@@ -257,6 +280,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “cloud”?",
+        "pronunciationTarget": "cloud",
         "options": ["/aʊ/", "/oʊ/", "/ɔɪ/"],
         "answer": 0,
         "explanation": "Cloud có nguyên âm đôi /aʊ/ như mouth."
@@ -268,6 +292,7 @@
     "topic": "everyday-problems",
     "title": "A Lazy Boy",
     "description": "Bàn cách hỗ trợ Harry học ở trường.",
+    "descriptionEn": "Discuss how to help Harry at school.",
     "level": "A2",
     "questions": [
       {
@@ -282,6 +307,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “boy”?",
+        "pronunciationTarget": "boy",
         "options": ["/aɪ/", "/ɔɪ/", "/eɪ/"],
         "answer": 1,
         "explanation": "Boy có nguyên âm đôi /ɔɪ/ như choice."
@@ -293,6 +319,7 @@
     "topic": "transport-and-travel",
     "title": "A Plane Reservation",
     "description": "Xác nhận chuyến bay và giờ làm thủ tục.",
+    "descriptionEn": "Confirm a flight and check-in time.",
     "level": "A2",
     "questions": [
       {
@@ -307,6 +334,7 @@
       },
       {
         "prompt": "What is the first vowel in “hour”?",
+        "pronunciationTarget": "hour",
         "options": ["/oʊ/", "/eɪ/", "/aʊ/"],
         "answer": 2,
         "explanation": "Hour bắt đầu bằng nguyên âm đôi /aʊ/ như mouth. Âm /h/ không được phát ra."
@@ -318,6 +346,7 @@
     "topic": "shopping",
     "title": "On Sale",
     "description": "Hỏi giá một chiếc áo khoác đang giảm giá.",
+    "descriptionEn": "Ask how much a coat on sale cost.",
     "level": "A2",
     "questions": [
       {
@@ -328,6 +357,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “coat”?",
+        "pronunciationTarget": "coat",
         "options": ["/oʊ/", "/aʊ/", "/ɔɪ/"],
         "answer": 0,
         "explanation": "Coat có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ, như goat."
@@ -339,6 +369,7 @@
     "topic": "jobs",
     "title": "A New Job",
     "description": "Trao đổi về việc tìm một công việc khác.",
+    "descriptionEn": "Talk about looking for a different job.",
     "level": "B1",
     "questions": [
       {
@@ -349,6 +380,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “paid”?",
+        "pronunciationTarget": "paid",
         "options": ["/aɪ/", "/eɪ/", "/ɛ/"],
         "answer": 1,
         "explanation": "Paid có nguyên âm đôi /eɪ/ như face."
@@ -360,6 +392,7 @@
     "topic": "phone-calls",
     "title": "A Date (2)",
     "description": "Gọi hỏi lý do lỡ hẹn tối qua.",
+    "descriptionEn": "Call to ask why someone missed a date.",
     "level": "B1",
     "questions": [
       {
@@ -374,6 +407,7 @@
       },
       {
         "prompt": "In “pack”, which vowel matches the vowel in “cat”?",
+        "pronunciationTarget": "pack",
         "options": ["/ɑ/", "/ʌ/", "/æ/"],
         "answer": 2,
         "explanation": "Pack và cat cùng có nguyên âm /æ/."
@@ -385,6 +419,7 @@
     "topic": "weather",
     "title": "It’s Beginning to Snow",
     "description": "Lo lắng vì phải lái xe khi tuyết rơi.",
+    "descriptionEn": "Talk about having to drive in the snow.",
     "level": "A2",
     "questions": [
       {
@@ -399,6 +434,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “snow”?",
+        "pronunciationTarget": "snow",
         "options": ["/oʊ/", "/aʊ/", "/ɔɪ/"],
         "answer": 0,
         "explanation": "Snow có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ."
@@ -410,6 +446,7 @@
     "topic": "enquiries",
     "title": "Talking About Pets",
     "description": "Kể về những con vật nuôi trong nhà.",
+    "descriptionEn": "Talk about pets at home.",
     "level": "A1",
     "questions": [
       {
@@ -420,6 +457,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “cat”?",
+        "pronunciationTarget": "cat",
         "options": ["/ɛ/", "/æ/", "/ʌ/"],
         "answer": 1,
         "explanation": "Cat có nguyên âm /æ/. Mở hàm rộng hơn khi phát âm /ɛ/ trong bed."
@@ -431,6 +469,7 @@
     "topic": "catching-up",
     "title": "Settling Down",
     "description": "Hỏi thăm gia đình sau khi chuyển nhà.",
+    "descriptionEn": "Catch up with a family after their move.",
     "level": "A2",
     "questions": [
       {
@@ -441,6 +480,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “pool”?",
+        "pronunciationTarget": "pool",
         "options": ["/ʊ/", "/oʊ/", "/uː/"],
         "answer": 2,
         "explanation": "Pool có âm /uː/ như goose. So sánh với /ʊ/ trong pull."
@@ -452,6 +492,7 @@
     "topic": "making-plans",
     "title": "Doctor’s Appointment",
     "description": "Chọn giờ khám phù hợp.",
+    "descriptionEn": "Find a suitable time for a doctor’s appointment.",
     "level": "A2",
     "questions": [
       {
@@ -462,6 +503,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “lunch”?",
+        "pronunciationTarget": "lunch",
         "options": ["/ʌ/", "/æ/", "/ʊ/"],
         "answer": 0,
         "explanation": "Lunch có nguyên âm /ʌ/ như strut."
@@ -473,6 +515,7 @@
     "topic": "shopping",
     "title": "Will You Get Some Bread for Me?",
     "description": "Nhờ mua bánh mì khi người kia đi tiệm bánh.",
+    "descriptionEn": "Ask someone to pick up bread from the bakery.",
     "level": "A2",
     "questions": [
       {
@@ -483,6 +526,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “bread”?",
+        "pronunciationTarget": "bread",
         "options": ["/iː/", "/ɛ/", "/eɪ/"],
         "answer": 1,
         "explanation": "Bread có âm /ɛ/ như bed. Trong bảng IPA Lab, âm này được ghi là /e/."
@@ -494,6 +538,7 @@
     "topic": "enquiries",
     "title": "Oral Exams",
     "description": "Kể lại những gì xảy ra trong bài thi vấn đáp.",
+    "descriptionEn": "Describe what happened in an oral exam.",
     "level": "B1",
     "questions": [
       {
@@ -508,6 +553,7 @@
       },
       {
         "prompt": "In fast speech, what sound can /d/ and /j/ form in “did you pass”?",
+        "pronunciationTarget": "did you pass",
         "options": ["/tʃ/", "/ʃ/", "/dʒ/"],
         "answer": 2,
         "explanation": "Âm /d/ cuối did và /j/ đầu you có thể nhập thành /dʒ/ khi nói liền."
@@ -519,6 +565,7 @@
     "topic": "sharing-news",
     "title": "Operating Room",
     "description": "Nghe bác sĩ giải thích vì sao cần phẫu thuật.",
+    "descriptionEn": "Hear a doctor explain why surgery is urgent.",
     "level": "B1",
     "questions": [
       {
@@ -533,6 +580,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “blood”?",
+        "pronunciationTarget": "blood",
         "options": ["/ʌ/", "/uː/", "/ʊ/"],
         "answer": 0,
         "explanation": "Blood có âm /ʌ/ như strut, dù từ này viết bằng hai chữ o."
@@ -544,6 +592,7 @@
     "topic": "phone-calls",
     "title": "A Less Formal Call",
     "description": "Gọi tới văn phòng khi người cần gặp đi vắng.",
+    "descriptionEn": "Call an office while the person you want is away.",
     "level": "A2",
     "questions": [
       {
@@ -554,6 +603,7 @@
       },
       {
         "prompt": "Which vowel can “to” reduce to in “speak to Mr. Scott” when it is unstressed?",
+        "pronunciationTarget": "speak to Mr. Scott",
         "options": ["/æ/", "/ə/", "/ɛ/"],
         "answer": 1,
         "explanation": "Từ chức năng to không mang trọng âm có thể đọc yếu thành /tə/, với schwa /ə/."
@@ -565,6 +615,7 @@
     "topic": "transport-and-travel",
     "title": "A House at the Shore",
     "description": "Kể về nơi sẽ nghỉ trong kỳ nghỉ sắp tới.",
+    "descriptionEn": "Describe where you’ll stay on your next vacation.",
     "level": "A2",
     "questions": [
       {
@@ -579,6 +630,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “house”?",
+        "pronunciationTarget": "house",
         "options": ["/oʊ/", "/eɪ/", "/aʊ/"],
         "answer": 2,
         "explanation": "House có nguyên âm đôi /aʊ/ như mouth."
@@ -590,6 +642,7 @@
     "topic": "cafes",
     "title": "Cafeteria Menu",
     "description": "Hỏi món ăn ở căn tin và lựa chọn không chứa gluten.",
+    "descriptionEn": "Ask about cafeteria meals and gluten-free options.",
     "level": "B1",
     "questions": [
       {
@@ -604,6 +657,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “soup”?",
+        "pronunciationTarget": "soup",
         "options": ["/uː/", "/ʊ/", "/oʊ/"],
         "answer": 0,
         "explanation": "Soup có nguyên âm /uː/ như goose."
@@ -615,6 +669,7 @@
     "topic": "transport-and-travel",
     "title": "Giving Directions",
     "description": "Đi theo chỉ dẫn và phát hiện đã rẽ nhầm phố.",
+    "descriptionEn": "Follow directions and discover you turned onto the wrong street.",
     "level": "B1",
     "questions": [
       {
@@ -625,6 +680,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “street”?",
+        "pronunciationTarget": "street",
         "options": ["/ɪ/", "/iː/", "/ɛ/"],
         "answer": 1,
         "explanation": "Street có âm /iː/ như sheep."
@@ -636,6 +692,7 @@
     "topic": "transport-and-travel",
     "title": "Where Is the Post Office?",
     "description": "Hỏi đường và giờ đóng cửa của bưu điện.",
+    "descriptionEn": "Ask for directions and the post office’s closing time.",
     "level": "A2",
     "questions": [
       {
@@ -646,6 +703,7 @@
       },
       {
         "prompt": "What can link directly to the vowel in “office” when you say “post office” smoothly?",
+        "pronunciationTarget": "post office",
         "options": [
           "The initial /p/ of “post”",
           "The final /s/ of “office”",
@@ -661,6 +719,7 @@
     "topic": "sharing-news",
     "title": "A Birth",
     "description": "Báo tin gia đình Wallace vừa đón em bé.",
+    "descriptionEn": "Share news of the Wallaces’ new baby.",
     "level": "B1",
     "questions": [
       {
@@ -675,6 +734,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “boy”?",
+        "pronunciationTarget": "boy",
         "options": ["/ɔɪ/", "/eɪ/", "/aɪ/"],
         "answer": 0,
         "explanation": "Boy có nguyên âm đôi /ɔɪ/ như choice."
@@ -686,6 +746,7 @@
     "topic": "transport-and-travel",
     "title": "Using Public Transportation",
     "description": "So sánh việc đi xe buýt và tàu điện ngầm.",
+    "descriptionEn": "Compare taking the bus and the subway.",
     "level": "A2",
     "questions": [
       {
@@ -700,6 +761,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “bus”?",
+        "pronunciationTarget": "bus",
         "options": ["/æ/", "/ʌ/", "/ʊ/"],
         "answer": 1,
         "explanation": "Bus có nguyên âm /ʌ/ như strut."
@@ -711,6 +773,7 @@
     "topic": "transport-and-travel",
     "title": "Visiting a National Park",
     "description": "Kể về chuyến đi vườn quốc gia Redwood.",
+    "descriptionEn": "Talk about a trip to Redwood National Park.",
     "level": "B1",
     "questions": [
       {
@@ -721,6 +784,7 @@
       },
       {
         "prompt": "In a smooth pronunciation of “on our own”, which sound can link “on” to “our”?",
+        "pronunciationTarget": "on our own",
         "options": ["/m/", "/t/", "/n/"],
         "answer": 2,
         "explanation": "Âm /n/ cuối on đứng ngay trước nguyên âm đầu our và có thể nối sang âm tiết sau."
@@ -732,6 +796,7 @@
     "topic": "transport-and-travel",
     "title": "To Buy a Bus Ticket",
     "description": "Hỏi giờ và mua vé xe đi Toronto.",
+    "descriptionEn": "Ask about departure times and buy a bus ticket to Toronto.",
     "level": "A2",
     "questions": [
       {
@@ -742,6 +807,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “three”?",
+        "pronunciationTarget": "three",
         "options": ["/iː/", "/ɪ/", "/eɪ/"],
         "answer": 0,
         "explanation": "Three kết thúc bằng nguyên âm /iː/ như sheep."
@@ -753,6 +819,7 @@
     "topic": "cafes",
     "title": "A Cup of Coffee",
     "description": "Gọi cà phê và nói về thói quen uống trà.",
+    "descriptionEn": "Order coffee and talk about tea-drinking habits.",
     "level": "A2",
     "questions": [
       {
@@ -767,6 +834,7 @@
       },
       {
         "prompt": "Which weak form of “of” is common in “a cup of coffee”?",
+        "pronunciationTarget": "a cup of coffee",
         "options": ["/æv/", "/əv/", "/iːv/"],
         "answer": 1,
         "explanation": "Khi không mang trọng âm, of thường đọc là /əv/, với schwa /ə/."
@@ -778,6 +846,7 @@
     "topic": "catching-up",
     "title": "A Coincidence",
     "description": "Tình cờ gặp người quen tại ga tàu.",
+    "descriptionEn": "Run into someone you know at the train station.",
     "level": "B1",
     "questions": [
       {
@@ -788,6 +857,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “train”?",
+        "pronunciationTarget": "train",
         "options": ["/aɪ/", "/ɛ/", "/eɪ/"],
         "answer": 2,
         "explanation": "Train có nguyên âm đôi /eɪ/ như face."
@@ -799,6 +869,7 @@
     "topic": "everyday-problems",
     "title": "I Have a Sore Throat",
     "description": "Nói về cách chăm sóc khi bị đau họng.",
+    "descriptionEn": "Talk about taking care of a sore throat.",
     "level": "A2",
     "questions": [
       {
@@ -813,6 +884,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “voice”?",
+        "pronunciationTarget": "voice",
         "options": ["/ɔɪ/", "/oʊ/", "/aɪ/"],
         "answer": 0,
         "explanation": "Voice có nguyên âm đôi /ɔɪ/ như choice."
@@ -824,6 +896,7 @@
     "topic": "cafes",
     "title": "How About a Drink?",
     "description": "Hẹn địa điểm và giờ gặp mặt buổi tối.",
+    "descriptionEn": "Agree on where and when to meet for an evening drink.",
     "level": "A1",
     "questions": [
       {
@@ -834,6 +907,7 @@
       },
       {
         "prompt": "When the phrase “how about” is linked smoothly, which glide can be heard between the vowels?",
+        "pronunciationTarget": "how about",
         "options": [
           "A /j/-like glide",
           "A /w/-like glide",
@@ -849,6 +923,7 @@
     "topic": "making-plans",
     "title": "A Car Loan",
     "description": "Bàn việc vay tiền mua xe mới.",
+    "descriptionEn": "Discuss taking out a loan to buy a new car.",
     "level": "A2",
     "questions": [
       {
@@ -859,6 +934,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “loan”?",
+        "pronunciationTarget": "loan",
         "options": ["/ʊ/", "/aʊ/", "/oʊ/"],
         "answer": 2,
         "explanation": "Loan có nguyên âm đôi /oʊ/ trong cách phiên âm Anh Mỹ, như goat."
@@ -870,6 +946,7 @@
     "topic": "shopping",
     "title": "Buying a Present in a Toy Shop",
     "description": "Chọn món quà vừa vui vừa có tính giáo dục.",
+    "descriptionEn": "Choose a gift that is both fun and educational.",
     "level": "B1",
     "questions": [
       {
@@ -884,6 +961,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “toy”?",
+        "pronunciationTarget": "toy",
         "options": ["/ɔɪ/", "/aɪ/", "/oʊ/"],
         "answer": 0,
         "explanation": "Toy có nguyên âm đôi /ɔɪ/ như choice."
@@ -895,6 +973,7 @@
     "topic": "sharing-news",
     "title": "A Death",
     "description": "Nghe hai người nói về tin buồn của gia đình Smith.",
+    "descriptionEn": "Hear two people talk about the Smith family’s sad news.",
     "level": "B1",
     "questions": [
       {
@@ -905,6 +984,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “shame”?",
+        "pronunciationTarget": "shame",
         "options": ["/æ/", "/eɪ/", "/aɪ/"],
         "answer": 1,
         "explanation": "Shame có nguyên âm đôi /eɪ/ như face."
@@ -916,6 +996,7 @@
     "topic": "making-plans",
     "title": "Getting Together",
     "description": "Rủ bạn đi chơi nếu bạn vẫn ở trong thành phố.",
+    "descriptionEn": "Invite a friend out if they’re still in town.",
     "level": "A2",
     "questions": [
       {
@@ -930,6 +1011,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “town”?",
+        "pronunciationTarget": "town",
         "options": ["/oʊ/", "/ɔɪ/", "/aʊ/"],
         "answer": 2,
         "explanation": "Town có nguyên âm đôi /aʊ/ như mouth."
@@ -941,6 +1023,7 @@
     "topic": "transport-and-travel",
     "title": "Afraid of Flying",
     "description": "Trao đổi về chuyến bay công tác và nỗi sợ đi máy bay.",
+    "descriptionEn": "Discuss a flight for work and a fear of flying.",
     "level": "A2",
     "questions": [
       {
@@ -951,6 +1034,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “safe”?",
+        "pronunciationTarget": "safe",
         "options": ["/eɪ/", "/aɪ/", "/æ/"],
         "answer": 0,
         "explanation": "Safe có nguyên âm đôi /eɪ/ như face."
@@ -962,6 +1046,7 @@
     "topic": "phone-calls",
     "title": "On the Phone",
     "description": "Để lại lời nhắn cho người vắng mặt ở văn phòng.",
+    "descriptionEn": "Leave a message for someone who’s out of the office.",
     "level": "B1",
     "questions": [
       {
@@ -976,6 +1061,7 @@
       },
       {
         "prompt": "Which vowel do you hear in “name”?",
+        "pronunciationTarget": "name",
         "options": ["/æ/", "/eɪ/", "/ɛ/"],
         "answer": 1,
         "explanation": "Name có nguyên âm đôi /eɪ/ như face."

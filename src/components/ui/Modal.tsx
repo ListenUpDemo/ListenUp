@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/providers/LanguageProvider";
 import { useRef, useEffect, useId } from "react";
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
@@ -12,6 +13,7 @@ export default function Modal({
   children: ReactNode;
   onClose: () => void;
 }) {
+  const { t } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -30,7 +32,11 @@ export default function Modal({
     >
       <div className="flex-between">
         <h2 id={titleId}>{title}</h2>
-        <button className="icon-btn" aria-label="Đóng" onClick={onClose}>
+        <button
+          className="icon-btn"
+          aria-label={t("Đóng", "Close")}
+          onClick={onClose}
+        >
           <X />
         </button>
       </div>

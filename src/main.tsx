@@ -7,6 +7,7 @@ import "@fontsource/inter/800.css";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, HashRouter } from "react-router-dom";
 import { AppProvider } from "./app/providers/AppProvider";
+import { LanguageProvider } from "./app/providers/LanguageProvider";
 import AppRouter from "./app/router/AppRouter";
 import "./styles/globals.css";
 import "./styles/adventure.css";
@@ -17,9 +18,11 @@ const Router = import.meta.env.MODE === "pages" ? HashRouter : BrowserRouter;
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Router>
-      <AppProvider>
-        <AppRouter />
-      </AppProvider>
+      <LanguageProvider>
+        <AppProvider>
+          <AppRouter />
+        </AppProvider>
+      </LanguageProvider>
     </Router>
   </React.StrictMode>,
 );

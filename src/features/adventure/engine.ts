@@ -2,6 +2,7 @@ import { findItem, items, slots } from "../../data/mock/adventureItems.ts";
 import { findTheme } from "../../data/mock/themes.ts";
 import { gradeAnswers } from "../../utils/scoring.mjs";
 import { ownsTheme, themeInventoryKey } from "../themes/selection.ts";
+import { getPronunciationNote } from "../listening/pronunciation.ts";
 import type { AdventureItem } from "../../data/mock/adventureItems";
 import type {
   AdventureState,
@@ -376,7 +377,7 @@ export function applyAdventureAction(
   if (sword && bonus) {
     state = updateItem(state, sword, state.inventory[sword.id] - 1);
     const noted = state.notebookLessonIds ?? [];
-    if (lesson.pronunciation && !noted.includes(lesson.id)) {
+    if (!noted.includes(lesson.id) && getPronunciationNote(lesson)) {
       state = { ...state, notebookLessonIds: [...noted, lesson.id] };
     }
   }

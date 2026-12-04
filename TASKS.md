@@ -2,6 +2,34 @@
 
 Cập nhật 04/12/2026. ListenUp có chế độ khách cục bộ và cấu hình Supabase cho báo cáo môn học. Đặc tả đầy đủ nằm trong PROJECT_SPEC.md. Quy tắc phát triển nằm trong AGENTS.md.
 
+## Đánh dấu phát âm và lưu sổ tay
+
+- Đánh dấu từ hoặc cụm luyện phát âm trong câu hỏi của 43 bài MP3 và 6 bài mẫu có câu phát âm. Dùng cùng cách hiển thị ở phần luyện và trang kết quả.
+- Sổ tay còn lượt ghi lưu mục phát âm của bài MP3 khi vượt câu hỏi. Mỗi mục hiển thị từ hoặc cụm và điểm phát âm, đồng thời giữ các mẫu WAV đã lưu. Lượt luyện IPA cũ có thể luyện lại để bổ sung mục phát âm.
+- `npm test` đạt 33/33, gồm kiểm tra lời thoại trong mốc nghe lại có chứa cụm IPA, lưu khi mang sổ tay và giữ mục cũ. `npm run build` thành công.
+- Chrome kiểm tra đánh dấu ở 360, 768 và 1280 px, lưu từ bài MP3, giữ mục cũ và mục mới sau tải lại, cùng hiển thị ở trang kết quả.
+
+## Góp ý về trải nghiệm hành trình
+
+### Đã triển khai
+
+- Trang chủ giới thiệu chuyến du lịch ở Mỹ và mục tiêu hoàn thành toàn bộ thử thách. Hướng dẫn nêu cách kiếm và dùng vàng, hồi năng lượng và dùng XP để mở quyền mua vật phẩm.
+- Giao diện có nút EN/VI và ghi nhớ lựa chọn. Điều hướng dùng Bản đồ, Thử thách và Nhật ký hành trình (Travel map, Challenges, Travel log).
+- XP dùng số bài đã hoàn thành của hồ sơ hiện tại. Mỗi bài đóng góp 1 XP, kể cả bài hoàn thành trước bản cập nhật.
+- Biểu tượng năng lượng dùng cùng hình tia sét ở thanh trạng thái, hướng dẫn và màn hình luyện nghe.
+- Mỗi câu có chỉ dẫn chọn đáp án. Sau phản hồi đúng hoặc sai, và trong phần xem kết quả, người học có thể phát lại đoạn liên quan dựa trên mốc transcript.
+
+### Đã kiểm chứng
+
+- `npm test` đạt 32/32 và `npm run build` thành công. Kiểm thử kiểm tra các mốc nghe lại theo transcript của 43 MP3 và 12 WAV.
+- Chrome chế độ khách kiểm tra đổi ngôn ngữ và ghi nhớ khi tải lại, đường vào hướng dẫn, luồng thư viện → lưu bài → luyện nghe → kết quả, tua transcript và XP tăng khi hoàn thành. Nút nghe lại phát đúng đoạn sau câu sai, câu đúng, khi hết năng lượng và ở trang kết quả.
+- Chrome kiểm tra tràn ngang tại 360, 768 và 1280 px trên trang chủ, cửa hàng, nhật ký, đăng nhập và trang luyện nghe.
+- Chrome xác nhận biểu tượng năng lượng trong thanh trạng thái và hướng dẫn khớp nhau tại 360, 768 và 1280 px.
+
+### Còn lại
+
+- Chưa kiểm tra hành vi phát theo đoạn trên Safari, Firefox và thiết bị thật.
+
 ## Mở khóa vật phẩm theo số bài học
 
 - Cửa hàng dùng số bài đã hoàn thành cho mốc mở quyền mua đồ ăn, từ điển, sổ tay và bạn đồng hành. Thẻ ghi số bài còn thiếu và báo khi cần thêm vàng. Lộ trình hiển thị số bài đã hoàn thành. Chủ đề dùng để phân loại bài.

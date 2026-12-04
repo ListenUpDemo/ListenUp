@@ -17,7 +17,15 @@ const metadata = import.meta.glob<{ duration: number }>(
 );
 
 export const importedLessons: Lesson[] = exercises.flatMap(
-  ({ id, title, description, level, topic: topicSlug, questions }) => {
+  ({
+    id,
+    title,
+    description,
+    descriptionEn,
+    level,
+    topic: topicSlug,
+    questions,
+  }) => {
     const topic = importedTopics.find(({ slug }) => slug === topicSlug);
     if (!topic) throw new Error(`Unknown imported topic: ${topicSlug}`);
     const path = `../imported-media/${id}`;
@@ -32,6 +40,7 @@ export const importedLessons: Lesson[] = exercises.flatMap(
         slug: id,
         title,
         description,
+        descriptionEn,
         level: level as Lesson["level"],
         topic: topic.slug,
         color: topic.color,

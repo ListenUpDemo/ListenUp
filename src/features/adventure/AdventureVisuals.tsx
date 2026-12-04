@@ -1,8 +1,10 @@
+import { useLanguage } from "../../app/providers/LanguageProvider";
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import {
   Check,
   Coins,
+  Sparkles,
   Sandwich,
   BookOpen,
   NotebookPen,
@@ -42,8 +44,13 @@ export function useAdventureClock() {
   return now;
 }
 
+export function EnergyIcon({ size }: { size: number }) {
+  return <Zap size={size} fill="currentColor" aria-hidden="true" />;
+}
+
 export function AdventureHud() {
-  const { adventure } = useApp();
+  const { t } = useLanguage();
+  const { adventure, journey } = useApp();
   const now = useAdventureClock();
   const { health, nextHeartAt, coins } = settleHealth(adventure, now);
   const remaining = Math.min(
@@ -54,19 +61,28 @@ export function AdventureHud() {
   return (
     <div className="adventure-hud">
       <span className="health-display">
-        <Zap size={17} fill="currentColor" aria-hidden="true" />
-        Năng lượng {health}/{MAX_HEALTH}
+        <EnergyIcon size={17} />
+        {t("Năng lượng ", "Energy ")}
+        {health}/{MAX_HEALTH}
       </span>
       {nextHeartAt !== null && (
         <span
           className="heart-timer"
-          title="Thời gian đến lần hồi năng lượng tiếp theo"
+          title={t(
+            "Thời gian đến lần hồi năng lượng tiếp theo",
+            "Time until the next energy recovery",
+          )}
         >
-          +1 sau {countdown}
+          {t(`+1 sau ${countdown}`, `+1 in ${countdown}`)}
         </span>
       )}
       <span className="coin-display">
-        <Coins size={17} aria-hidden="true" /> {coins} vàng
+        <Coins size={17} aria-hidden="true" /> {coins}
+        {t(" vàng", " gold")}
+      </span>
+      <span className="xp-display" title={t("Kinh nghiệm", "Experience")}>
+        <Sparkles size={17} aria-hidden="true" /> {journey.completedLessonCount}{" "}
+        XP
       </span>
     </div>
   );
@@ -101,6 +117,7 @@ export function StageMap({
   run?: ExpeditionRun;
   count: number;
 }) {
+  const { t } = useLanguage();
   const index = run?.index ?? 0;
 
   return (
@@ -110,7 +127,7 @@ export function StageMap({
         style={{ "--stage-count": count } as CSSProperties}
       >
         <div className="stage-path" />
-        <ol aria-label="Tiến độ câu hỏi">
+        <ol aria-label={t("Tiến độ câu hỏi", "Question progress")}>
           {Array.from({ length: count }, (_, i) => {
             const chest = i === count - 1 || i === Math.ceil(count / 2) - 1;
             const visited = run?.outcomes[i];
@@ -125,12 +142,15 @@ export function StageMap({
                     : null;
             const label = visited
               ? visited.skipped
-                ? "Đã xem đáp án bằng từ điển"
+                ? t(
+                    "Đã xem đáp án bằng từ điển",
+                    "Answer revealed by the dictionary",
+                  )
                 : visited.correct
-                  ? "Đã trả lời đúng"
-                  : "Chưa đúng"
+                  ? t("Đã trả lời đúng", "Answered correctly")
+                  : t("Chưa đúng", "Incorrect")
               : chest
-                ? "Có quà"
+                ? t("Có quà", "Gift available")
                 : "";
             return (
               <li
@@ -140,9 +160,15 @@ export function StageMap({
                 }
                 className={visited ? "visited" : undefined}
               >
-                <span title={`Câu ${i + 1}${label ? ` · ${label}` : ""}`}>
+                <span
+                  title={t(
+                    `Câu ${i + 1}${label ? ` · ${label}` : ""}`,
+                    `Question ${i + 1}${label ? ` · ${label}` : ""}`,
+                  )}
+                >
                   <span className="sr-only">
-                    Câu {i + 1} {label}
+                    {t("Câu ", "Question ")}
+                    {i + 1} {label}
                   </span>
                   {Icon ? (
                     <Icon size={15} aria-hidden="true" />

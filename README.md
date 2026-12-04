@@ -46,11 +46,13 @@ Bản trình diễn công khai triển khai từ nhánh `main` bao gồm đầy 
 
 ## Trải nghiệm mẫu
 
-Trên trang Hành trình, bắt đầu với bài đang mở. Hoàn thành bài để tới điểm dừng kế tiếp. Màn hình kết quả hiển thị bạn học và pet đi đến điểm vừa mở. Bạn cũng có thể luyện trong Thư viện hoặc ôn qua bài luyện hằng ngày với các bài đã mở. Transcript hỗ trợ tua theo từng câu.
+Trên **Bản đồ**, mở **Hướng dẫn** để xem mục tiêu chuyến đi qua nước Mỹ cùng cách dùng vàng, XP và năng lượng. Hoàn thành thử thách đang mở để tới điểm dừng kế tiếp. Bạn cũng có thể luyện qua **Thử thách** hoặc bài hằng ngày, rồi mở **Nhật ký hành trình** để xem lịch sử. Nút **EN / VI** chuyển ngôn ngữ giao diện và ghi nhớ lựa chọn trong trình duyệt.
+
+Trong bài luyện, nghe hội thoại, chọn đáp án đúng nhất và bấm **Kiểm tra đáp án**. Sau phản hồi đúng hoặc sai, bấm **Nghe lại** để phát riêng đoạn liên quan. Trang kết quả có nút nghe lại theo từng câu. Transcript hỗ trợ tua theo từng lời thoại.
 
 Năng lượng tối đa 5 và tự hồi 1 điểm sau mỗi 10 phút. Dùng đồ ăn ở cửa hàng để hồi ngay hoặc mang theo để tự dùng một lần khi năng lượng về 0. Từ điển dùng một lượt để giữ năng lượng khi chọn sai. Ở câu thường, bạn được xem đáp án và đi tiếp. Ở câu cuối, hãy thử lại.
 
-Sổ tay cụm từ cộng thêm vàng mỗi câu được tính thưởng và lưu cụm phát âm của bài. Xem cụm đã lưu ở Cửa hàng → Sổ tay cụm từ. Có thể nạp lượt dùng cho từ điển và sổ tay. Số bài luyện đã hoàn thành mở quyền mua thêm vật phẩm, gồm cả bạn đồng hành. Chủ đề dùng để phân loại bài.
+Mỗi bài hoàn thành lần đầu cho 1 XP, dùng để mở quyền mua vật phẩm. Dùng vàng kiếm khi vượt câu hỏi để mua đồ ăn, dụng cụ, bạn đồng hành, giao diện hoặc nạp lượt cho dụng cụ. Khi mang sổ tay còn lượt ghi, vượt câu hỏi sẽ cộng thêm vàng và lưu mục phát âm của bài nếu có. Xem từ hoặc cụm đã lưu cùng điểm phát âm ở **Cửa hàng → Sổ tay cụm từ**.
 
 Trong **Cửa hàng → Giao diện**, bạn có thể mở khóa Mùa xuân, Mùa hạ, Mùa thu và Mùa đông với giá 60 vàng mỗi mùa. Mua một lần rồi chọn **Dùng giao diện**, hoặc đổi ở **Cài đặt → Giao diện**. Mặc định luôn có sẵn. Lựa chọn và quyền sở hữu được lưu trong trình duyệt cùng dữ liệu vàng.
 
@@ -62,7 +64,7 @@ Danh mục dự phòng có 6 bài, 18 câu hỏi và 4 chủ đề. WAV có sẵ
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/generate-audio.ps1
 ```
 
-Transcript JSON và mốc của đoạn luyện phát âm được sinh cùng audio, dựa trên độ dài PCM. Font đóng gói từ @fontsource/inter (SIL Open Font License), icon từ lucide-react (ISC); giấy phép nằm trong các package tương ứng.
+Transcript JSON và mốc của đoạn luyện phát âm được sinh cùng audio, dựa trên độ dài PCM. Khi cập nhật audio hoặc transcript, đối chiếu mốc nghe lại mỗi câu trong `src/data/mock/question-clips.json` với transcript mới. Font đóng gói từ @fontsource/inter (SIL Open Font License), icon từ lucide-react (ISC); giấy phép nằm trong các package tương ứng.
 
 ## Nhập ảnh nền bốn mùa
 

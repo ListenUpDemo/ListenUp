@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../../app/providers/LanguageProvider";
+import { useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import {
   Play,
@@ -9,24 +10,34 @@ import {
   Headphones,
 } from "lucide-react";
 import { useApp } from "../../app/providers/AppProvider";
-import type { Lesson } from "../../types";
+import type { AudioClip, Lesson } from "../../types";
 import { ErrorState } from "../ui";
 export const formatTime = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+
+export interface AudioControls {
+  playClip: (clip: AudioClip) => void;
+  seek: (seconds: number) => void;
+}
+
 export default function AudioPlayer({
   src,
-  audioRef,
+  controlsRef,
+  clipScope,
   onTimeChange,
   pronunciation,
   renderProgressMarker,
 }: {
   src: string;
-  audioRef: RefObject<HTMLAudioElement | null>;
+  controlsRef: RefObject<AudioControls | null>;
+  clipScope?: string;
   onTimeChange: (time: number) => void;
   pronunciation?: Lesson["pronunciation"];
   renderProgressMarker?: (playing: boolean) => ReactNode;
 }) {
+  const { t } = useLanguage();
   const { preferences, setPreferences } = useApp();
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -34,7 +45,8 @@ export default function AudioPlayer({
   const [waiting, setWaiting] = useState(false);
   const progress = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
   const playRequest = useRef(0);
-  const clip = useRef<{ start: number; end: number } | null>(null);
+  const clip = useRef<AudioClip | null>(null);
+  const pendingClip = useRef<AudioClip | null>(null);
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.playbackRate = preferences.speed;
@@ -43,15 +55,25 @@ export default function AudioPlayer({
   }, [preferences.speed, preferences.volume, audioRef]);
   useEffect(() => {
     clip.current = null;
+    pendingClip.current = null;
     playRequest.current++;
     setCurrent(0);
     setDuration(0);
     setPlaying(false);
     setError("");
   }, [src]);
+  useEffect(() => {
+    pendingClip.current = null;
+    if (clip.current) {
+      clip.current = null;
+      playRequest.current++;
+      audioRef.current?.pause();
+    }
+  }, [clipScope]);
   const seek = (value: number) => {
     if (audioRef.current && duration) {
       clip.current = null;
+      pendingClip.current = null;
       audioRef.current.currentTime = Math.max(0, Math.min(duration, value));
       setCurrent(audioRef.current.currentTime);
       onTimeChange(audioRef.current.currentTime);
@@ -67,7 +89,12 @@ export default function AudioPlayer({
         (!(e instanceof DOMException) || e.name !== "AbortError")
       ) {
         clip.current = null;
-        setError("Không thể phát audio. Hãy thử tải lại.");
+        setError(
+          t(
+            "Không thể phát audio. Hãy thử tải lại.",
+            "Could not play the audio. Try reloading it.",
+          ),
+        );
       }
     }
   };
@@ -75,19 +102,50 @@ export default function AudioPlayer({
     const audio = audioRef.current;
     if (!audio) return;
     clip.current = null;
+    pendingClip.current = null;
     if (audio.paused) void play(audio);
     else {
       playRequest.current++;
       audio.pause();
     }
   };
-  const playSample = () => {
+  const playClip = (segment: AudioClip) => {
     const audio = audioRef.current;
-    if (!audio || !pronunciation || !duration) return;
-    clip.current = pronunciation;
-    audio.currentTime = pronunciation.start;
+    if (!audio) return;
+    if (audio.error || !Number.isFinite(audio.duration)) {
+      pendingClip.current = segment;
+      if (audio.error) {
+        setError("");
+        audio.load();
+      }
+      return;
+    }
+    const end = Math.min(segment.end, audio.duration);
+    if (segment.start < 0 || segment.start >= end) return;
+    clip.current = { start: segment.start, end };
+    audio.currentTime = segment.start;
     void play(audio);
   };
+  useImperativeHandle(controlsRef, () => ({ playClip, seek }));
+
+  useEffect(() => {
+    if (!playing || !clip.current) return;
+    let frame = 0;
+    const stopAtEnd = () => {
+      const audio = audioRef.current;
+      const segment = clip.current;
+      if (!audio || !segment || audio.paused) return;
+      if (audio.currentTime >= segment.end) {
+        clip.current = null;
+        audio.pause();
+        audio.currentTime = segment.end;
+      } else {
+        frame = requestAnimationFrame(stopAtEnd);
+      }
+    };
+    frame = requestAnimationFrame(stopAtEnd);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, current]);
   return (
     <div className="audio-player card">
       <audio
@@ -97,12 +155,17 @@ export default function AudioPlayer({
         onLoadedMetadata={(e) => {
           setDuration(e.currentTarget.duration);
           setError("");
+          const segment = pendingClip.current;
+          pendingClip.current = null;
+          if (segment) playClip(segment);
         }}
         onTimeUpdate={(e) => {
           const audio = e.currentTarget;
           if (clip.current && audio.currentTime >= clip.current.end) {
+            const { end } = clip.current;
             clip.current = null;
             audio.pause();
+            audio.currentTime = end;
           }
           setCurrent(audio.currentTime);
           onTimeChange(audio.currentTime);
@@ -119,22 +182,35 @@ export default function AudioPlayer({
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => {
+          clip.current = null;
           setPlaying(false);
           setWaiting(false);
         }}
         onWaiting={() => setWaiting(true)}
         onCanPlay={() => setWaiting(false)}
         onPlaying={() => setWaiting(false)}
-        onError={() =>
-          setError("Không tải được audio. Kiểm tra kết nối và thử lại.")
-        }
+        onError={() => {
+          clip.current = null;
+          pendingClip.current = null;
+          setPlaying(false);
+          setWaiting(false);
+          setError(
+            t(
+              "Không tải được audio. Kiểm tra kết nối và thử lại.",
+              "Could not load the audio. Check your connection and try again.",
+            ),
+          );
+        }}
       />
       <div className="flex-between">
         <span className="audio-label">
-          <Headphones size={18} /> LẮNG NGHE VÀ KHÁM PHÁ
+          <Headphones size={18} />
+          {t(" LẮNG NGHE VÀ KHÁM PHÁ", " LISTEN AND EXPLORE")}
         </span>
         <span className="badge neutral">
-          {pronunciation ? "Tiếng Anh · Giọng tổng hợp" : "Hội thoại tiếng Anh"}
+          {pronunciation
+            ? t("Tiếng Anh · Giọng tổng hợp", "English · Synthetic voice")
+            : t("Hội thoại tiếng Anh", "English conversation")}
         </span>
       </div>
       <div className="audio-timeline">
@@ -146,8 +222,11 @@ export default function AudioPlayer({
           <div className="audio-seek-guide" aria-hidden="true" />
           <input
             type="range"
-            aria-label="Vị trí phát audio"
-            aria-valuetext={`${formatTime(current)} trên ${formatTime(duration)}`}
+            aria-label={t("Vị trí phát audio", "Playback position")}
+            aria-valuetext={t(
+              `${formatTime(current)} trên ${formatTime(duration)}`,
+              `${formatTime(current)} of ${formatTime(duration)}`,
+            )}
             min="0"
             max={duration || 1}
             step="any"
@@ -165,7 +244,7 @@ export default function AudioPlayer({
       </div>
       <div className="audio-controls">
         <div className="speed-control">
-          <label htmlFor="playback-speed">Tốc độ</label>
+          <label htmlFor="playback-speed">{t("Tốc độ", "Speed")}</label>
           <select
             id="playback-speed"
             value={preferences.speed}
@@ -183,7 +262,7 @@ export default function AudioPlayer({
         <div className="play-controls">
           <button
             className="icon-btn replay-button"
-            aria-label="Tua lùi 10 giây"
+            aria-label={t("Tua lùi 10 giây", "Back 10 seconds")}
             disabled={!duration || !!error}
             onClick={() => seek(current - 10)}
           >
@@ -192,7 +271,9 @@ export default function AudioPlayer({
           </button>
           <button
             className="main-play"
-            aria-label={playing ? "Tạm dừng" : "Phát audio"}
+            aria-label={
+              playing ? t("Tạm dừng", "Pause") : t("Phát audio", "Play audio")
+            }
             onClick={toggle}
             disabled={!!error}
           >
@@ -204,7 +285,7 @@ export default function AudioPlayer({
           </button>
           <button
             className="icon-btn replay-button"
-            aria-label="Tua tiến 10 giây"
+            aria-label={t("Tua tiến 10 giây", "Forward 10 seconds")}
             disabled={!duration || !!error}
             onClick={() => seek(current + 10)}
           >
@@ -215,7 +296,7 @@ export default function AudioPlayer({
         <div className="volume-control">
           <Volume2 size={19} />
           <input
-            aria-label="Âm lượng"
+            aria-label={t("Âm lượng", "Volume")}
             type="range"
             min="0"
             max="1"
@@ -229,26 +310,35 @@ export default function AudioPlayer({
       </div>
       {pronunciation && (
         <details className="pronunciation-panel">
-          <summary>Luyện phát âm tiếng Anh</summary>
+          <summary>
+            {t("Luyện phát âm tiếng Anh", "Pronunciation practice")}
+          </summary>
           <div>
             <p>
               <strong lang="en-US">{pronunciation.phrase}</strong>{" "}
               <span>{pronunciation.ipa}</span>
             </p>
-            <p>{pronunciation.tip} Nghe mẫu rồi nhắc lại thành tiếng.</p>
+            <p>
+              {t(pronunciation.tip, pronunciation.tipEn ?? pronunciation.tip)}
+              {t(
+                " Nghe mẫu rồi nhắc lại thành tiếng.",
+                " Listen to the sample and repeat it aloud.",
+              )}
+            </p>
             <button
               className="btn btn-secondary btn-small"
-              onClick={playSample}
+              onClick={() => playClip(pronunciation)}
               disabled={!duration || !!error}
             >
-              <Volume2 size={16} /> Nghe mẫu phát âm
+              <Volume2 size={16} />
+              {t(" Nghe mẫu phát âm", " Play pronunciation sample")}
             </button>
           </div>
         </details>
       )}
       {waiting && (
         <p role="status" className="muted">
-          Đang tải audio…
+          {t("Đang tải audio…", "Loading audio…")}
         </p>
       )}
       {error && (

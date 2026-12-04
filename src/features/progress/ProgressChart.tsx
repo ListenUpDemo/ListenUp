@@ -1,5 +1,7 @@
+import { useLanguage } from "../../app/providers/LanguageProvider";
 import type { Attempt } from "../../types";
 export default function ProgressChart({ attempts }: { attempts: Attempt[] }) {
+  const { t, language } = useLanguage();
   const days = Array.from({ length: 7 }, (_, i) => {
     const date = new Date();
     date.setDate(date.getDate() - 6 + i);
@@ -7,8 +9,8 @@ export default function ProgressChart({ attempts }: { attempts: Attempt[] }) {
       (a) => new Date(a.completedAt).toDateString() === date.toDateString(),
     ).length;
     return {
-      label: date.toLocaleDateString("vi-VN", { weekday: "short" }),
-      date: date.toLocaleDateString("vi-VN"),
+      label: date.toLocaleDateString(language, { weekday: "short" }),
+      date: date.toLocaleDateString(language),
       count,
     };
   });
@@ -16,14 +18,25 @@ export default function ProgressChart({ attempts }: { attempts: Attempt[] }) {
   return (
     <div className="card chart-card">
       <div className="flex-between">
-        <h2>Nhịp học của bạn</h2>
-        <span className="badge neutral">7 ngày gần nhất</span>
+        <h2>{t("Nhịp học của bạn", "Practice activity")}</h2>
+        <span className="badge neutral">
+          {t("7 ngày gần nhất", "Last 7 days")}
+        </span>
       </div>
-      <p className="muted">Số lượt hoàn thành bài nghe mỗi ngày</p>
+      <p className="muted">
+        {t(
+          "Số lượt hoàn thành bài nghe mỗi ngày",
+          "Listening challenges completed per day",
+        )}
+      </p>
       <div
         className="chart"
         role="img"
-        aria-label={days.map((d) => `${d.date}: ${d.count} lượt`).join("; ")}
+        aria-label={days
+          .map((d) =>
+            t(`${d.date}: ${d.count} lượt`, `${d.date}: ${d.count} attempts`),
+          )
+          .join("; ")}
       >
         {days.map((d, i) => (
           <div key={d.date} className="chart-column">
@@ -40,7 +53,10 @@ export default function ProgressChart({ attempts }: { attempts: Attempt[] }) {
       </div>
       {!attempts.length && (
         <p className="chart-note">
-          Hoàn thành bài nghe đầu tiên để bắt đầu biểu đồ của bạn.
+          {t(
+            "Hoàn thành bài nghe đầu tiên để bắt đầu biểu đồ của bạn.",
+            "Complete a challenge to start your chart.",
+          )}
         </p>
       )}
     </div>

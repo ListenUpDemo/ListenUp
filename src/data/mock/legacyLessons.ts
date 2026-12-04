@@ -4,6 +4,8 @@ export const topics = [
     slug: "everyday",
     name: "Giao tiếp hằng ngày",
     description: "Những cuộc trò chuyện nhỏ, sự tự tin lớn.",
+    nameEn: "Everyday conversations",
+    descriptionEn: "Build confidence through everyday conversation.",
     icon: "coffee",
     color: "peach",
   },
@@ -11,6 +13,8 @@ export const topics = [
     slug: "travel",
     name: "Du lịch & khám phá",
     description: "Sẵn sàng cho hành trình tiếp theo của bạn.",
+    nameEn: "Travel and exploration",
+    descriptionEn: "Get ready for your next trip.",
     icon: "plane",
     color: "blue",
   },
@@ -18,6 +22,8 @@ export const topics = [
     slug: "work",
     name: "Công việc & học tập",
     description: "Lắng nghe tốt hơn, kết nối hiệu quả hơn.",
+    nameEn: "Work and study",
+    descriptionEn: "Listen closely to connect with others.",
     icon: "briefcase",
     color: "purple",
   },
@@ -25,6 +31,8 @@ export const topics = [
     slug: "stories",
     name: "Cuộc sống & câu chuyện",
     description: "Mở rộng thế giới qua từng câu chuyện.",
+    nameEn: "Life and stories",
+    descriptionEn: "Explore new perspectives through stories.",
     icon: "book",
     color: "green",
   },
@@ -36,6 +44,8 @@ export const lessons: Lesson[] = [
     title: "At the Coffee Shop",
     description:
       "Gọi một ly cà phê yêu thích và bắt đầu ngày mới bằng một cuộc hội thoại thật tự nhiên.",
+    descriptionEn:
+      "Order your favorite coffee and start the day with a conversation.",
     level: "A2",
     topic: "everyday",
     duration: 56,
@@ -105,6 +115,8 @@ export const lessons: Lesson[] = [
     title: "A Ticket to London",
     description:
       "Làm thủ tục tại sân bay, hỏi về hành lý và tìm đúng cửa khởi hành.",
+    descriptionEn:
+      "Check in at the airport, ask about luggage and find your departure gate.",
     level: "A2",
     topic: "travel",
     duration: 52,
@@ -142,6 +154,7 @@ export const lessons: Lesson[] = [
     title: "Making Weekend Plans",
     description:
       "Một buổi picnic, vài người bạn và những kế hoạch cuối tuần đầy hứng khởi.",
+    descriptionEn: "Make plans for a picnic in the park.",
     level: "A1",
     topic: "everyday",
     duration: 44,
@@ -180,6 +193,7 @@ export const lessons: Lesson[] = [
     title: "The Monday Meeting",
     description:
       "Nắm bắt thông tin quan trọng trong một buổi họp nhóm đầu tuần.",
+    descriptionEn: "Check in with a team and confirm a deadline.",
     level: "B1",
     topic: "work",
     duration: 55,
@@ -228,6 +242,7 @@ export const lessons: Lesson[] = [
     title: "A Little Bookshop",
     description:
       "Ghé thăm một hiệu sách nhỏ và lắng nghe câu chuyện của người chủ.",
+    descriptionEn: "Hear a bookshop owner tell the story of her shop.",
     level: "B1",
     topic: "stories",
     duration: 49,
@@ -276,6 +291,7 @@ export const lessons: Lesson[] = [
     title: "Rethinking Remote Work",
     description:
       "Khám phá những góc nhìn khác nhau về tương lai của làm việc từ xa.",
+    descriptionEn: "Hear the benefits and challenges of working remotely.",
     level: "B2",
     topic: "work",
     duration: 61,
@@ -325,4 +341,11 @@ export const levelLabels = {
   A2: "Sơ cấp",
   B1: "Trung cấp",
   B2: "Trên trung cấp",
+};
+
+export const levelLabelsEn = {
+  A1: "Beginner",
+  A2: "Elementary",
+  B1: "Intermediate",
+  B2: "Upper intermediate",
 };

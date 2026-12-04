@@ -1,3 +1,4 @@
+import { useLanguage } from "../app/providers/LanguageProvider";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
@@ -8,6 +9,7 @@ import { supabase } from "../services/supabase";
 import ThemeSettings from "../features/themes/ThemeSettings";
 
 export function AuthPage({ register = false }: { register?: boolean }) {
+  const { t } = useLanguage();
   const { profile, setProfile, notify, user } = useApp();
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -24,7 +26,12 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         name: register ? name.trim() : email.split("@")[0],
         email,
       });
-      notify("Đã mở trải nghiệm demo. Thông tin chỉ lưu trên trình duyệt này.");
+      notify(
+        t(
+          "Đã mở trải nghiệm demo. Thông tin chỉ lưu trên trình duyệt này.",
+          "Demo started. Your information stays in this browser.",
+        ),
+      );
       navigate("/dashboard");
       return;
     }
@@ -54,22 +61,42 @@ export function AuthPage({ register = false }: { register?: boolean }) {
       if (error) {
         setError(
           error.code === "email_not_confirmed"
-            ? "Hãy xác nhận email trước khi đăng nhập."
+            ? t(
+                "Hãy xác nhận email trước khi đăng nhập.",
+                "Confirm your email before signing in.",
+              )
             : error.code === "invalid_credentials"
-              ? "Email hoặc mật khẩu chưa đúng."
+              ? t(
+                  "Email hoặc mật khẩu chưa đúng.",
+                  "Your email or password is incorrect.",
+                )
               : register
-                ? "Không đăng ký được. Hãy kiểm tra thông tin và thử lại."
-                : "Không đăng nhập được. Vui lòng thử lại.",
+                ? t(
+                    "Không đăng ký được. Hãy kiểm tra thông tin và thử lại.",
+                    "Registration failed. Check your details and try again.",
+                  )
+                : t(
+                    "Không đăng nhập được. Vui lòng thử lại.",
+                    "Sign-in failed. Try again.",
+                  ),
         );
       } else if (data.session) {
         navigate("/dashboard", { replace: true });
       } else if (register) {
         setConfirmation(
-          "Hãy kiểm tra hộp thư để xác nhận email, rồi đăng nhập.",
+          t(
+            "Hãy kiểm tra hộp thư để xác nhận email, rồi đăng nhập.",
+            "Check your inbox to confirm your email, then sign in.",
+          ),
         );
       }
     } catch {
-      setError("Không kết nối được với máy chủ. Vui lòng thử lại.");
+      setError(
+        t(
+          "Không kết nối được với máy chủ. Vui lòng thử lại.",
+          "Could not connect to the server. Try again.",
+        ),
+      );
     } finally {
       setPending(false);
     }
@@ -78,35 +105,48 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   return (
     <div className="auth-form">
       <Link className="back-link" to="/">
-        <ArrowLeft size={16} /> Về trang chủ
+        <ArrowLeft size={16} />
+        {t(" Về trang chủ", " Back to the map")}
       </Link>
       <span className="eyebrow">WELCOME TO LISTENUP</span>
-      <h1>{register ? "Bắt đầu hành trình mới" : "Chào mừng bạn trở lại"}</h1>
+      <h1>
+        {register
+          ? t("Bắt đầu hành trình mới", "Start a new trip")
+          : t("Chào mừng bạn trở lại", "Welcome back")}
+      </h1>
       <p>
         {register
-          ? "Mỗi ngày một bài nghe, mỗi ngày thêm tự tin."
-          : "Một bài nghe thú vị đang chờ bạn."}
+          ? t(
+              "Mỗi ngày một bài nghe, mỗi ngày thêm tự tin.",
+              "Build confidence with a listening challenge each day.",
+            )
+          : t(
+              "Một bài nghe thú vị đang chờ bạn.",
+              "Your next listening challenge is waiting.",
+            )}
       </p>
       {!supabase && (
         <div className="demo-notice">
           <Info size={19} />
           <span>
-            Đây là giao diện demo. Chưa kết nối xác thực tài khoản; mật khẩu
-            không được lưu hoặc gửi đi.
+            {t(
+              "Đây là giao diện demo. Chưa kết nối xác thực tài khoản; mật khẩu không được lưu hoặc gửi đi.",
+              "This is a local demo. The password is neither saved nor sent.",
+            )}
           </span>
         </div>
       )}
       <form onSubmit={submit}>
         {register && (
           <label>
-            Họ và tên
+            {t("Họ và tên", "Full name")}
             <Input
               required
               maxLength={60}
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="name"
-              placeholder="Bạn tên là gì?"
+              placeholder={t("Bạn tên là gì?", "What’s your name?")}
               pattern=".*\S.*"
             />
           </label>
@@ -123,45 +163,49 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           />
         </label>
         <label>
-          Mật khẩu
+          {t("Mật khẩu", "Password")}
           <Input
             required
             type="password"
             name="password"
             minLength={8}
             autoComplete={register ? "new-password" : "current-password"}
-            placeholder="Ít nhất 8 ký tự"
+            placeholder={t("Ít nhất 8 ký tự", "At least 8 characters")}
           />
         </label>
         {error && <ErrorState message={error} />}
         {confirmation && <p role="status">{confirmation}</p>}
         <Button type="submit" disabled={pending}>
           {pending
-            ? "Đang xử lý…"
+            ? t("Đang xử lý…", "Working…")
             : supabase
               ? register
-                ? "Đăng ký"
-                : "Đăng nhập"
+                ? t("Đăng ký", "Sign up")
+                : t("Đăng nhập", "Sign in")
               : register
-                ? "Tạo hồ sơ demo"
-                : "Vào trải nghiệm demo"}{" "}
+                ? t("Tạo hồ sơ demo", "Create a demo profile")
+                : t("Vào trải nghiệm demo", "Enter the demo")}{" "}
           <ArrowRight size={17} />
         </Button>
       </form>
       <p className="auth-switch">
-        {register ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
+        {register
+          ? t("Đã có tài khoản?", "Already have an account?")
+          : t("Chưa có tài khoản?", "Need an account?")}{" "}
         <Link to={register ? "/login" : "/register"}>
-          {register ? "Đăng nhập" : "Đăng ký"}
+          {register ? t("Đăng nhập", "Sign in") : t("Đăng ký", "Sign up")}
         </Link>
       </p>
       <p className="auth-footnote">
-        Bạn cũng có thể <Link to="/lessons">luyện nghe ngay</Link> mà không cần
-        điền biểu mẫu.
+        {t("Bạn cũng có thể ", "You can also ")}
+        <Link to="/lessons">{t("luyện nghe ngay", "start listening")}</Link>
+        {t(" mà không cần điền biểu mẫu.", " without filling out this form.")}
       </p>
     </div>
   );
 }
 export function ProfilePage() {
+  const { t } = useLanguage();
   const { profile, setProfile, notify, savingProfile, user } = useApp();
   const navigate = useNavigate();
   const [name, setName] = useState(profile.name);
@@ -170,9 +214,14 @@ export function ProfilePage() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">GÓC NHỎ CỦA BẠN</span>
-        <h1>Hồ sơ cá nhân</h1>
-        <p>Lưu thông tin để cá nhân hóa trải nghiệm học tập.</p>
+        <span className="eyebrow">{t("GÓC NHỎ CỦA BẠN", "YOUR SPACE")}</span>
+        <h1>{t("Hồ sơ cá nhân", "Profile")}</h1>
+        <p>
+          {t(
+            "Lưu thông tin để cá nhân hóa trải nghiệm học tập.",
+            "Save your details to personalize your learning experience.",
+          )}
+        </p>
       </div>
       <Card className="form-card">
         <div className="profile-intro">
@@ -182,7 +231,9 @@ export function ProfilePage() {
           <div>
             <h2>{profile.name}</h2>
             <span className="badge neutral">
-              {user ? "Tài khoản ListenUp" : "Hồ sơ cục bộ"}
+              {user
+                ? t("Tài khoản ListenUp", "ListenUp account")
+                : t("Hồ sơ cục bộ", "Local profile")}
             </span>
           </div>
         </div>
@@ -191,13 +242,18 @@ export function ProfilePage() {
             e.preventDefault();
             if (await setProfile({ ...profile, name: name.trim(), email })) {
               notify(
-                user ? "Đã lưu hồ sơ." : "Đã lưu hồ sơ trên trình duyệt này.",
+                user
+                  ? t("Đã lưu hồ sơ.", "Profile saved.")
+                  : t(
+                      "Đã lưu hồ sơ trên trình duyệt này.",
+                      "Profile saved in this browser.",
+                    ),
               );
             }
           }}
         >
           <label>
-            Họ và tên
+            {t("Họ và tên", "Full name")}
             <Input
               required
               value={name}
@@ -218,11 +274,15 @@ export function ProfilePage() {
           </label>
           <p className="muted">
             {user
-              ? "Email dùng để đăng nhập."
-              : "Hồ sơ được lưu trên trình duyệt này."}
+              ? t("Email dùng để đăng nhập.", "Use this email to sign in.")
+              : t(
+                  "Hồ sơ được lưu trên trình duyệt này.",
+                  "Your profile is saved in this browser.",
+                )}
           </p>
           <Button type="submit" disabled={savingProfile || signingOut}>
-            <Save size={17} /> Lưu thay đổi
+            <Save size={17} />
+            {t(" Lưu thay đổi", " Save changes")}
           </Button>
         </form>
         {user && (
@@ -236,13 +296,20 @@ export function ProfilePage() {
                 if (result?.error) throw result.error;
                 navigate("/login", { replace: true });
               } catch {
-                notify("Không đăng xuất được. Vui lòng thử lại.");
+                notify(
+                  t(
+                    "Không đăng xuất được. Vui lòng thử lại.",
+                    "Could not sign out. Try again.",
+                  ),
+                );
               } finally {
                 setSigningOut(false);
               }
             }}
           >
-            {signingOut ? "Đang đăng xuất…" : "Đăng xuất"}
+            {signingOut
+              ? t("Đang đăng xuất…", "Signing out…")
+              : t("Đăng xuất", "Sign out")}
           </Button>
         )}
       </Card>
@@ -250,6 +317,7 @@ export function ProfilePage() {
   );
 }
 export function SettingsPage() {
+  const { t } = useLanguage();
   const {
     preferences,
     setPreferences,
@@ -262,17 +330,29 @@ export function SettingsPage() {
   return (
     <>
       <div className="page-heading">
-        <span className="eyebrow">HỌC THEO CÁCH CỦA BẠN</span>
-        <h1>Cài đặt</h1>
-        <p>Điều chỉnh trải nghiệm cho những buổi nghe thoải mái hơn.</p>
+        <span className="eyebrow">
+          {t("HỌC THEO CÁCH CỦA BẠN", "LEARN YOUR WAY")}
+        </span>
+        <h1>{t("Cài đặt", "Settings")}</h1>
+        <p>
+          {t(
+            "Điều chỉnh trải nghiệm cho những buổi nghe thoải mái hơn.",
+            "Customize your listening sessions.",
+          )}
+        </p>
       </div>
       <ThemeSettings />
       <Card className="form-card">
-        <h2>Trình phát & transcript</h2>
+        <h2>{t("Trình phát & transcript", "Player and transcript")}</h2>
         <div className="setting-row">
           <label htmlFor="default-speed">
-            <strong>Tốc độ phát</strong>
-            <small>Tốc độ mặc định cho các bài nghe.</small>
+            <strong>{t("Tốc độ phát", "Playback speed")}</strong>
+            <small>
+              {t(
+                "Tốc độ mặc định cho các bài nghe.",
+                "Default speed for listening challenges.",
+              )}
+            </small>
           </label>
           <select
             id="default-speed"
@@ -280,7 +360,7 @@ export function SettingsPage() {
             value={preferences.speed}
             onChange={(e) => {
               setPreferences({ ...preferences, speed: Number(e.target.value) });
-              notify("Đã lưu tốc độ phát.");
+              notify(t("Đã lưu tốc độ phát.", "Playback speed saved."));
             }}
           >
             {[0.5, 0.75, 1, 1.25, 1.5, 2].map((v) => (
@@ -292,14 +372,14 @@ export function SettingsPage() {
         </div>
         <div className="setting-row">
           <label htmlFor="default-volume">
-            <strong>Âm lượng</strong>
+            <strong>{t("Âm lượng", "Volume")}</strong>
             <small>{Math.round(preferences.volume * 100)}%</small>
           </label>
           <div className="volume-setting">
             <Volume2 size={18} />
             <input
               id="default-volume"
-              aria-label="Âm lượng mặc định"
+              aria-label={t("Âm lượng mặc định", "Default volume")}
               type="range"
               min="0"
               max="1"
@@ -316,8 +396,13 @@ export function SettingsPage() {
         </div>
         <div className="setting-row">
           <label htmlFor="large-transcript">
-            <strong>Transcript chữ lớn</strong>
-            <small>Dễ đọc hơn khi theo dõi hội thoại.</small>
+            <strong>{t("Transcript chữ lớn", "Large transcript text")}</strong>
+            <small>
+              {t(
+                "Dễ đọc hơn khi theo dõi hội thoại.",
+                "Make the conversation easier to read.",
+              )}
+            </small>
           </label>
           <input
             id="large-transcript"
@@ -334,11 +419,16 @@ export function SettingsPage() {
         </div>
       </Card>
       <Card className="form-card">
-        <h2>Mục tiêu mỗi ngày</h2>
+        <h2>{t("Mục tiêu mỗi ngày", "Daily goal")}</h2>
         <div className="setting-row">
           <label htmlFor="daily-goal">
-            <strong>Thời gian luyện tập</strong>
-            <small>Mục tiêu cá nhân, chưa có thông báo nhắc học.</small>
+            <strong>{t("Thời gian luyện tập", "Practice time")}</strong>
+            <small>
+              {t(
+                "Mục tiêu cá nhân, chưa có thông báo nhắc học.",
+                "Set a personal goal without reminders.",
+              )}
+            </small>
           </label>
           <select
             id="daily-goal"
@@ -349,21 +439,28 @@ export function SettingsPage() {
               if (
                 await setProfile({ ...profile, goal: Number(e.target.value) })
               ) {
-                notify("Đã lưu mục tiêu học tập.");
+                notify(t("Đã lưu mục tiêu học tập.", "Practice goal saved."));
               }
             }}
           >
             {[5, 10, 15, 20, 30].map((n) => (
               <option key={n} value={n}>
-                {n} phút
+                {n}
+                {t(" phút", " min")}
               </option>
             ))}
           </select>
         </div>
         <p className="muted">
           {user
-            ? "Mục tiêu được lưu theo tài khoản. Tùy chọn trình phát được lưu trên trình duyệt này."
-            : "Các tùy chọn được lưu tự động trên trình duyệt này."}
+            ? t(
+                "Mục tiêu được lưu theo tài khoản. Tùy chọn trình phát được lưu trên trình duyệt này.",
+                "Your goal is saved to your account. Player preferences are saved in this browser.",
+              )
+            : t(
+                "Các tùy chọn được lưu tự động trên trình duyệt này.",
+                "Your preferences are saved automatically in this browser.",
+              )}
         </p>
       </Card>
     </>

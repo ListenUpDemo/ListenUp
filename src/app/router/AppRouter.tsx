@@ -1,3 +1,4 @@
+import { useLanguage } from "../providers/LanguageProvider";
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import PublicLayout from "../../layouts/PublicLayout";
@@ -19,45 +20,52 @@ import { Toast } from "../../components/layout/Navigation";
 import { useApp } from "../providers/AppProvider";
 import { ErrorState } from "../../components/ui";
 export default function AppRouter() {
+  const { t } = useLanguage();
   const location = useLocation();
   const { syncError, retrySync } = useApp();
   useEffect(() => {
     const section =
-      location.hash === "#campaigns"
-        ? document.getElementById("campaigns")
+      location.pathname === "/" &&
+      ["#campaigns", "#instructions"].includes(location.hash)
+        ? document.getElementById(location.hash.slice(1))
         : null;
     if (section) section.scrollIntoView();
     else window.scrollTo(0, 0);
+  }, [location.pathname, location.hash]);
+  useEffect(() => {
     const names: Record<string, string> = {
-      "/": "Hành trình",
-      "/shop": "Cửa hàng",
-      "/adventure/daily": "Luyện tập hằng ngày",
-      "/lessons": "Thư viện bài nghe",
-      "/topics": "Khám phá chủ đề",
-      "/dashboard": "Góc học tập",
-      "/progress": "Tiến độ học tập",
-      "/bookmarks": "Bài học đã lưu",
-      "/login": "Đăng nhập",
-      "/register": "Đăng ký",
-      "/profile": "Hồ sơ cá nhân",
-      "/settings": "Cài đặt",
+      "/": t("Bản đồ", "Travel map"),
+      "/shop": t("Cửa hàng", "Shop"),
+      "/adventure/daily": t("Luyện tập hằng ngày", "Daily challenge"),
+      "/lessons": t("Thư viện bài nghe", "Challenge library"),
+      "/topics": t("Khám phá chủ đề", "Explore topics"),
+      "/dashboard": t("Nhật ký hành trình", "Travel log"),
+      "/progress": t("Tiến độ học tập", "Progress"),
+      "/bookmarks": t("Bài học đã lưu", "Saved challenges"),
+      "/login": t("Đăng nhập", "Sign in"),
+      "/register": t("Đăng ký", "Sign up"),
+      "/profile": t("Hồ sơ cá nhân", "Profile"),
+      "/settings": t("Cài đặt", "Settings"),
     };
     const fallback = location.pathname.startsWith("/adventure/")
-      ? "Chủ đề đời thường"
+      ? t("Chủ đề đời thường", "Everyday situations")
       : location.pathname.startsWith("/practice/")
-        ? "Luyện nghe"
-        : "Bài học";
+        ? t("Luyện nghe", "Listening challenge")
+        : t("Bài học", "Challenges");
     document.title = `${names[location.pathname] ?? fallback} | ListenUp`;
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, t]);
   return (
     <>
       <a className="skip-link" href="#main">
-        Bỏ qua đến nội dung chính
+        {t("Bỏ qua đến nội dung chính", "Skip to main content")}
       </a>
       {syncError && (
         <div className="container">
           <ErrorState
-            message="Chưa đồng bộ hết dữ liệu học tập. Dấu trang và lượt làm chờ gửi vẫn được lưu trên thiết bị này."
+            message={t(
+              "Chưa đồng bộ hết dữ liệu học tập. Dấu trang và lượt làm chờ gửi vẫn được lưu trên thiết bị này.",
+              "Sync is incomplete. Pending bookmarks and attempts are saved on this device.",
+            )}
             retry={retrySync}
           />
         </div>

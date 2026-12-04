@@ -1059,11 +1059,26 @@ select {
   line-height: 1.8;
 }
 /* Learning workspace */
+.language-switch {
+  flex: none;
+}
+.auth-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+@media (max-width: 420px) {
+  .header-actions .header-daily {
+    display: none;
+  }
+}
 .learning-header {
   height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   border-bottom: 1px solid var(--border);
 }
 .learning-header > span,

@@ -1,5 +1,8 @@
+import { useId } from "react";
+import { useLanguage } from "../../app/providers/LanguageProvider";
 import { CheckCircle2, XCircle, Lightbulb } from "lucide-react";
 import type { Question } from "../../types";
+import QuestionPrompt from "./QuestionPrompt";
 export default function QuestionCard({
   question,
   index,
@@ -15,11 +18,30 @@ export default function QuestionCard({
   inactive?: boolean;
   onChange: (value: number) => void;
 }) {
+  const { t } = useLanguage();
+  const instructionId = useId();
+  const canAnswer = !checked && !inactive;
+  const letters = question.options
+    .map((_, index) => String.fromCharCode(65 + index))
+    .join(", ");
   return (
     <div className="question-card card">
-      <span className="eyebrow">CÂU HỎI {index + 1}</span>
-      <fieldset>
-        <legend>{question.prompt}</legend>
+      <span className="eyebrow">
+        {t("CÂU HỎI ", "QUESTION ")}
+        {index + 1}
+      </span>
+      <fieldset aria-describedby={canAnswer ? instructionId : undefined}>
+        <legend lang="en">
+          <QuestionPrompt question={question} />
+        </legend>
+        {canAnswer && (
+          <p className="question-instruction" id={instructionId}>
+            {t(
+              `Nghe audio và chọn đáp án đúng nhất (${letters}), rồi bấm Kiểm tra đáp án.`,
+              `Listen and choose the best answer (${letters}), then select Check answer.`,
+            )}
+          </p>
+        )}
         <div className="answer-options">
           {question.options.map((option, i) => (
             <label
@@ -31,13 +53,13 @@ export default function QuestionCard({
                 name={question.id}
                 value={i}
                 checked={value === i}
-                disabled={checked || inactive}
+                disabled={!canAnswer}
                 onChange={() => onChange(i)}
               />
               <span className="option-letter">
                 {String.fromCharCode(65 + i)}
               </span>
-              <span>{option}</span>
+              <span lang="en">{option}</span>
               {checked && i === question.answer ? (
                 <CheckCircle2 size={20} />
               ) : checked && value === i ? (
@@ -59,10 +81,16 @@ export default function QuestionCard({
               <XCircle size={19} />
             )}{" "}
             {value === question.answer
-              ? "Chính xác! Bạn nghe tốt lắm."
-              : `Chưa đúng. Đáp án đúng là ${question.options[question.answer]}.`}
+              ? t(
+                  "Chính xác! Bạn nghe tốt lắm.",
+                  "Correct! You heard it right.",
+                )
+              : t(
+                  `Chưa đúng. Đáp án đúng là ${question.options[question.answer]}.`,
+                  `Incorrect. The correct answer is ${question.options[question.answer]}.`,
+                )}
           </strong>
-          <p>
+          <p lang="vi">
             <Lightbulb size={16} />
             {question.explanation}
           </p>

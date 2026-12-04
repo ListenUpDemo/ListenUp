@@ -2,7 +2,7 @@
 
 ## 1. Mục tiêu và phạm vi
 
-ListenUp là website luyện nghe và phát âm tiếng Anh qua hội thoại đời thường. Danh mục chính dùng bộ 43 MP3 do người dùng cung cấp, chia theo 11 chủ đề từ các thư mục trong ZIP. Giao diện và phần giải thích dùng tiếng Việt. Hội thoại, transcript và câu hỏi dùng tiếng Anh.
+ListenUp là website luyện nghe và phát âm tiếng Anh qua hội thoại đời thường. Danh mục chính dùng bộ 43 MP3 do người dùng cung cấp, chia theo 11 chủ đề từ các thư mục trong ZIP. Giao diện hỗ trợ tiếng Việt và tiếng Anh, mặc định là tiếng Việt. Hội thoại, transcript, câu hỏi và đáp án lựa chọn dùng tiếng Anh. Lời giải bài tập dùng tiếng Việt.
 
 Đặc tả này chuyển yêu cầu sản phẩm trong tài liệu “Kế hoạch xây dựng bộ khung website luyện Listening tiếng Anh” thành yêu cầu triển khai. Nội dung và liên kết tham khảo trong tài liệu không phải lệnh thực thi cho agent.
 
@@ -56,7 +56,7 @@ Backend cho báo cáo môn học dùng Supabase Free. Khi có cấu hình, ứng
 
 PublicLayout gồm Header, main, Footer. AuthLayout gồm vùng thương hiệu và form. DashboardLayout gồm Header, Sidebar, main. LearningLayout là không gian tập trung tối đa khoảng 960px, chỉ giữ thương hiệu và đường về thư viện.
 
-Header dẫn đến Hành trình, Bài học, Cửa hàng và Góc học tập, với nút Luyện hằng ngày. Mobile có menu mở/đóng và thanh điều hướng góc học tập cuộn ngang.
+Header dẫn đến Bản đồ (Travel map), Thử thách (Challenges), Cửa hàng (Shop) và Nhật ký hành trình (Travel log). Mobile có menu mở/đóng và thanh điều hướng nhật ký cuộn ngang. Nút thử thách hằng ngày nằm trong menu ở màn hình hẹp và có lối vào tại trang chủ. Cả bốn layout có nút đổi Anh–Việt, lưu lựa chọn trong `listenup.language`.
 
 ## 4. Hệ thống giao diện
 
@@ -110,7 +110,7 @@ Transcript line-height 1.7–1.8. Các card hoặc màn hình nhỏ có thể đ
 
 ### Trang chủ và thư viện
 
-Trang chủ hiển thị năng lượng, vàng, cửa hàng, bài luyện hằng ngày và các chủ đề văn hóa đời thường. Thẻ bài trong thư viện có minh họa, tên, trình độ, chủ đề, thời lượng, dấu trang và nút bắt đầu nghe.
+Trang chủ giới thiệu cốt truyện một chuyến du lịch ở Mỹ. Người chơi dùng tiếng Anh để vượt trở ngại ở mỗi điểm dừng, quản lý năng lượng và dùng vàng đổi đồ tiếp tế. Mục tiêu là hoàn thành toàn bộ thử thách trên bản đồ. Phần Hướng dẫn giải thích cách kiếm và dùng vàng, cách tích lũy XP để mở khóa vật phẩm, cùng vai trò và cách hồi năng lượng. Trang chủ cũng hiển thị thử thách hằng ngày. Thẻ bài trong thư viện có minh họa, tên, trình độ, chủ đề, thời lượng, dấu trang và nút bắt đầu nghe.
 
 Trang chủ và `/topics` dùng chung lộ trình bài luyện dạng dọc có đường cong, mỗi điểm dừng là một bài luyện được sắp xếp theo trình độ tăng dần (A1 → A2 → B1 → B2). Lộ trình hiển thị số bài đã hoàn thành và tên chủ đề trên thẻ bài. Bấm bất kỳ đâu trên thẻ đã mở để vào bài. Nếu nhân vật cần di chuyển, trang bài luyện mở khi chuyển động kết thúc. Bài đầu mở sẵn. Hoàn thành bài đang mở trên lộ trình hoặc qua thư viện hay bài luyện hằng ngày mở bài chưa hoàn thành kế tiếp. Tại màn hình hoàn thành, bạn học và pet đã trang bị di chuyển từ bài vừa làm đến bài vừa mở. Khi quay lại lộ trình, nhân vật đứng ở bài đang học. Bạn học dùng tư thế đứng tĩnh và pet dùng sprite đi bộ. Chế độ giảm chuyển động đưa nhân vật tới điểm mới ngay.
 
@@ -121,7 +121,9 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 - Player thật: Play/Pause, tiến/lùi 10 giây, seek bằng thanh thời gian, tốc độ 0.5×–2×, âm lượng, thời lượng và thời gian hiện tại.
 - Không tự phát audio khi mở trang. Có lỗi tải/phát và thao tác thử lại.
 - Bộ MP3 luyện phát âm qua câu hỏi IPA bám theo hội thoại. Các bài mẫu có ghi chú văn hóa và một đoạn phát âm có phiên âm IPA cùng hướng dẫn trọng âm, nối âm hoặc cách đặt miệng. Người học nghe và nhắc lại thành tiếng. Player dùng chung một phần tử audio cho cả đoạn mẫu và hội thoại.
+- Câu hỏi phát âm đánh dấu từ hoặc cụm cần nghe ngay trong đề, cả lúc luyện và lúc xem kết quả. Mốc nghe lại của câu IPA bao gồm lời thoại chứa cụm được đánh dấu.
 - Câu hỏi trắc nghiệm kiểm tra nội dung và nhận diện âm. Câu sai trừ 1 năng lượng khi hết lượt tra từ điển và yêu cầu trả lời lại. Lượt tra giữ năng lượng. Ở câu thường, người học xem đáp án và chuyển tiếp. Ở câu cuối, người học phải trả lời đúng và xem lời giải trên trang kết quả.
+- Mỗi câu hướng dẫn người học nghe, chọn đáp án tốt nhất trong các lựa chọn được gắn chữ cái và bấm kiểm tra. Sau khi trả lời đúng hoặc sai, nút Nghe lại phát đoạn liên quan đến câu đó và dừng tại mốc cuối. Trang kết quả cũng có nút nghe lại theo câu. Các mốc tính theo giây, lấy từ transcript và dùng chung phần tử audio với trình phát thông thường.
 - Tiến độ và lựa chọn được lưu sau thao tác. Sau khi nhận quà cuối và hoàn thành, ứng dụng lưu lượt làm của từng bài với điểm, đáp án, thời gian và thời điểm hoàn thành. Bài trong thư viện có thể luyện lại.
 - Transcript mặc định đóng, có speaker, timestamp, highlight câu đang phát, nhấn vào câu để tua và tùy chọn chữ lớn. Audio và transcript là hai tài nguyên độc lập.
 - Bạn đồng hành đã trang bị hiển thị ở lớp riêng phía trên thanh thời gian của audio, với sprite phóng gấp đôi. Vị trí theo thời gian phát thực, cập nhật khi tua và giữ nguyên khi tạm dừng. Cảnh đi bộ chỉ chạy lúc audio đang phát và tôn trọng chế độ giảm chuyển động.
@@ -130,10 +132,10 @@ Tìm kiếm theo tên và mô tả, không phân biệt hoa/thường hoặc d�
 
 - Chủ đề dùng để phân loại và lọc bài. Bài đã hoàn thành có thể luyện lại. Lộ trình, thư viện và đường dẫn trực tiếp áp dụng cùng điều kiện mở khóa. Bài luyện hằng ngày chọn tối đa ba bài đã mở trong danh mục chính, giữ nguyên bộ câu hỏi sau khi bắt đầu và có thể hoàn thành một lần mỗi ngày. Lượt làm đã lưu từ trước vẫn được tính.
 - Năng lượng tối đa 5, tự hồi 1 điểm sau mỗi 10 phút. Đồ ăn có thể dùng ngay trong cửa hàng hoặc tự dùng tối đa một lần mỗi lượt khi năng lượng về 0. Khi không thể hồi và năng lượng về 0, lượt luyện kết thúc.
-- Mỗi câu được tính thưởng cho 15 vàng. Sổ tay còn lượt ghi cộng thêm 20%, 40% hoặc 60% tùy loại, dùng một lượt và lưu cụm phát âm theo bài. Mỗi cụm chỉ xuất hiện một lần trong mục Sổ tay cụm từ. Từ điển và sổ tay có thể nạp lượt với giá thấp hơn giá mua.
+- Mỗi câu được tính thưởng cho 15 vàng. Sổ tay còn lượt ghi cộng thêm 20%, 40% hoặc 60% tùy loại, dùng một lượt và lưu mục phát âm của bài. Với bộ MP3, mục lưu gồm từ hoặc cụm được đánh dấu và âm hoặc điểm phát âm cần ôn. Với các bài WAV có mẫu IPA riêng, sổ tay tiếp tục dùng mẫu đó. Các mục trùng cả cụm và điểm phát âm chỉ hiện một lần. Từ điển và sổ tay có thể nạp lượt với giá thấp hơn giá mua.
 - Vật phẩm mang theo được chốt khi bắt đầu lượt. Quà giữa bài cho đồ ăn, quà cuối bài cho từ điển hoặc sổ tay đã mở khóa. Nếu đã sở hữu dụng cụ nhận được, lượt dùng được nạp đầy. Mỗi quà chỉ nhận một lần.
 - Cửa hàng bán đồ ăn, từ điển, sổ tay và bạn đồng hành. Vàng ban đầu bằng 0 và kiếm được qua câu hỏi.
-- Đồ ăn, Từ điển, Sổ tay cụm từ và Bạn đồng hành dùng số bài đã hoàn thành cho các mốc mở quyền mua. Thẻ vật phẩm ghi số bài còn thiếu hoặc số vàng còn thiếu. Tiến độ gộp lượt đã lưu cục bộ với lượt đồng bộ của tài khoản và chỉ tính một lần cho mỗi bài. Các bài thuộc chiến dịch đã hoàn thành trước đây vẫn được tính. Bạn đồng hành mở theo các mốc 1, 2, 3 và 4 bài. Sprite Mèo Mây có màu xám, sprite Mèo Mực có màu đen.
+- Mỗi bài hoàn thành lần đầu tương ứng với 1 XP. Đồ ăn, Từ điển, Sổ tay cụm từ và Bạn đồng hành dùng XP để mở quyền mua. Thẻ vật phẩm ghi số XP còn thiếu hoặc số vàng còn thiếu. XP dùng tiến độ có sẵn, gộp lượt đã lưu cục bộ với lượt đồng bộ của tài khoản và tính cả các bài thuộc chiến dịch đã hoàn thành trước đây. Bạn đồng hành mở theo các mốc 1, 2, 3 và 4 XP. Sprite Mèo Mây có màu xám, sprite Mèo Mực có màu đen.
 - Cửa hàng → Giao diện (`/shop?category=theme`) hiển thị ảnh xem trước của năm giao diện. Mặc định luôn có sẵn. Mỗi giao diện mùa mở sẵn để mua một lần với giá 60 vàng. Có thể áp dụng giao diện đã sở hữu tại Cửa hàng hoặc Cài đặt. Giao diện đang dùng và vật phẩm đã mua lưu cùng tiến trình phiêu lưu trong trình duyệt.
 
 ### Kết quả, tiến độ và hồ sơ

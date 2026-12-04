@@ -1,4 +1,8 @@
 export type Level = "A1" | "A2" | "B1" | "B2";
+export interface AudioClip {
+  start: number;
+  end: number;
+}
 export interface TranscriptLine {
   start: number;
   end: number;
@@ -8,6 +12,7 @@ export interface TranscriptLine {
 export interface Question {
   id: string;
   prompt: string;
+  pronunciationTarget?: string;
   options: string[];
   answer: number;
   explanation: string;
@@ -17,6 +22,7 @@ export interface Lesson {
   slug: string;
   title: string;
   description: string;
+  descriptionEn: string;
   level: Level;
   topic: string;
   duration: number;
@@ -25,10 +31,12 @@ export interface Lesson {
   audioUrl: string;
   transcriptUrl: string;
   culture?: string;
+  cultureEn?: string;
   pronunciation?: {
     phrase: string;
     ipa: string;
     tip: string;
+    tipEn?: string;
     start: number;
     end: number;
   };

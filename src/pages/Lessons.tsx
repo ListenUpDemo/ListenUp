@@ -1,3 +1,4 @@
+import { useLanguage } from "../app/providers/LanguageProvider";
 import {
   useSearchParams,
   useParams,
@@ -10,6 +11,7 @@ import { LessonCard, EmptyState, Button } from "../components/ui";
 import LessonFilter from "../features/lessons/LessonFilter";
 import { normalizeSearch } from "../utils/scoring.mjs";
 export default function Lessons() {
+  const { t } = useLanguage();
   const { slug } = useParams();
   const navigate = useNavigate();
   const topic = topics.find((t) => t.slug === slug);
@@ -23,9 +25,9 @@ export default function Lessons() {
   const filtered = lessons.filter(
     (l) =>
       (!filters.search ||
-        normalizeSearch(`${l.title} ${l.description}`).includes(
-          normalizeSearch(filters.search),
-        )) &&
+        normalizeSearch(
+          `${l.title} ${l.description} ${l.descriptionEn}`,
+        ).includes(normalizeSearch(filters.search))) &&
       (!filters.level || l.level === filters.level) &&
       (!filters.topic || l.topic === filters.topic),
   );
@@ -33,11 +35,14 @@ export default function Lessons() {
     return (
       <div className="container section">
         <EmptyState
-          title="Không tìm thấy chủ đề"
-          description="Hãy khám phá các chủ đề hiện có."
+          title={t("Không tìm thấy chủ đề", "Topic unavailable")}
+          description={t(
+            "Hãy khám phá các chủ đề hiện có.",
+            "Explore the available topics.",
+          )}
           action={
             <Link to="/topics" className="btn btn-primary">
-              Xem chủ đề
+              {t("Xem chủ đề", "View topics")}
             </Link>
           }
         />
@@ -47,17 +52,24 @@ export default function Lessons() {
     <div className="container page-content">
       {topic && (
         <Link className="back-link" to="/topics">
-          <ArrowLeft size={16} /> Tất cả chủ đề
+          <ArrowLeft size={16} />
+          {t(" Tất cả chủ đề", " All topics")}
         </Link>
       )}
       <div className="page-heading">
         <h1>
-          {topic?.name || "Thư viện bài nghe"}
+          {topic
+            ? t(topic.name, topic.nameEn)
+            : t("Thư viện bài nghe", "Challenge library")}
           <span className="heading-dot">.</span>
         </h1>
         <p>
-          {topic?.description ||
-            "Luyện nghe và phát âm tiếng Anh qua các tình huống đời thường."}
+          {topic
+            ? t(topic.description, topic.descriptionEn)
+            : t(
+                "Luyện nghe và phát âm tiếng Anh qua các tình huống đời thường.",
+                "Practice English listening and pronunciation in everyday situations.",
+              )}
         </p>
       </div>
       <LessonFilter
@@ -77,8 +89,16 @@ export default function Lessons() {
         }}
       />
       <div className="results-label">
-        <strong>{filtered.length} bài học</strong>
-        <span>Có audio, transcript và bài tập</span>
+        <strong>
+          {filtered.length}
+          {t(" bài học", " challenges")}
+        </strong>
+        <span>
+          {t(
+            "Có audio, transcript và bài tập",
+            "With audio, transcripts and exercises",
+          )}
+        </span>
       </div>
       {filtered.length ? (
         <div className="lesson-grid">
@@ -88,11 +108,14 @@ export default function Lessons() {
         </div>
       ) : (
         <EmptyState
-          title="Chưa tìm thấy bài phù hợp"
-          description="Thử từ khóa khác hoặc chọn lại bộ lọc nhé."
+          title={t("Chưa tìm thấy bài phù hợp", "No matching challenges")}
+          description={t(
+            "Thử từ khóa khác hoặc chọn lại bộ lọc nhé.",
+            "Try a different search or adjust the filters.",
+          )}
           action={
             <Button variant="secondary" onClick={() => setParams({})}>
-              Xóa bộ lọc
+              {t("Xóa bộ lọc", "Clear filters")}
             </Button>
           }
         />

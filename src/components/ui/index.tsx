@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/providers/LanguageProvider";
 import {
   ArrowRight,
   BookOpen,
@@ -22,7 +23,7 @@ import type {
 import { Link } from "react-router-dom";
 import type { Lesson, Level } from "../../types";
 import { useApp } from "../../app/providers/AppProvider";
-import { allTopics, levelLabels } from "../../data/mock/lessons";
+import { allTopics, levelLabels, levelLabelsEn } from "../../data/mock/lessons";
 export function Button({
   children,
   variant = "primary",
@@ -59,9 +60,10 @@ export function Badge({
   return <span className={`badge ${className}`}>{children}</span>;
 }
 export function LevelBadge({ level }: { level: Level }) {
+  const { t } = useLanguage();
   return (
     <Badge className={`level-${level}`}>
-      {level} · {levelLabels[level]}
+      {level} · {t(levelLabels[level], levelLabelsEn[level])}
     </Badge>
   );
 }
@@ -116,13 +118,15 @@ export function LessonArt({
   );
 }
 export function LessonCard({ lesson }: { lesson: Lesson }) {
+  const { t } = useLanguage();
   const { bookmarks, toggleBookmark, journey } = useApp();
+  const topic = allTopics.find(({ slug }) => slug === lesson.topic);
   const saved = bookmarks.includes(lesson.id);
   return (
     <article className="lesson-card card">
       <Link
         to={`/lessons/${lesson.slug}`}
-        aria-label={`Xem bài ${lesson.title}`}
+        aria-label={t(`Xem bài ${lesson.title}`, `View ${lesson.title}`)}
       >
         <LessonArt lesson={lesson} />
       </Link>
@@ -133,7 +137,10 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
             className={`icon-btn bookmark ${saved ? "saved" : ""}`}
             onClick={() => toggleBookmark(lesson.id)}
             aria-pressed={saved}
-            aria-label={`${saved ? "Bỏ lưu" : "Lưu"} ${lesson.title}`}
+            aria-label={t(
+              `${saved ? "Bỏ lưu" : "Lưu"} ${lesson.title}`,
+              `${saved ? "Remove bookmark for" : "Save"} ${lesson.title}`,
+            )}
           >
             <Bookmark size={19} fill={saved ? "currentColor" : "none"} />
           </button>
@@ -141,19 +148,26 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
         <Link className="lesson-title" to={`/lessons/${lesson.slug}`}>
           {lesson.title}
         </Link>
-        <p className="lesson-description">{lesson.description}</p>
+        <p className="lesson-description">
+          {t(lesson.description, lesson.descriptionEn)}
+        </p>
         <div className="lesson-meta">
-          <span>{allTopics.find((t) => t.slug === lesson.topic)?.name}</span>
+          <span>{topic && t(topic.name, topic.nameEn)}</span>
           <span>·</span>
-          <span>{Math.ceil(lesson.duration / 60)} phút</span>
+          <span>
+            {Math.ceil(lesson.duration / 60)}
+            {t(" phút", " min")}
+          </span>
         </div>
         {journey.lockedLessons.has(lesson.id) ? (
           <Link className="lesson-start" to="/topics">
-            Chưa mở khóa <LockKeyhole size={16} />
+            {t("Chưa mở khóa ", "Locked ")}
+            <LockKeyhole size={16} />
           </Link>
         ) : (
           <Link className="lesson-start" to={`/practice/${lesson.id}`}>
-            Bắt đầu nghe <ArrowRight size={16} />
+            {t("Bắt đầu nghe ", "Start listening ")}
+            <ArrowRight size={16} />
           </Link>
         )}
       </div>
@@ -161,7 +175,7 @@ export function LessonCard({ lesson }: { lesson: Lesson }) {
   );
 }
 export function EmptyState({
-  title = "Chưa có nội dung",
+  title,
   description,
   action,
 }: {
@@ -169,20 +183,22 @@ export function EmptyState({
   description: string;
   action?: ReactNode;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="empty-state">
       <SearchX size={38} />
-      <h2>{title}</h2>
+      <h2>{title ?? t("Chưa có nội dung", "Nothing here yet")}</h2>
       <p>{description}</p>
       {action}
     </div>
   );
 }
 export function Loading() {
+  const { t } = useLanguage();
   return (
     <div className="empty-state" role="status">
       <div className="spinner" />
-      Đang tải nội dung…
+      {t("Đang tải nội dung…", "Loading…")}
     </div>
   );
 }
@@ -193,13 +209,14 @@ export function ErrorState({
   message: string;
   retry?: () => void;
 }) {
+  const { t } = useLanguage();
   return (
     <div className="error-state" role="alert">
       <AlertCircle size={20} />
       <span>{message}</span>
       {retry && (
         <Button variant="secondary" onClick={retry}>
-          Thử lại
+          {t("Thử lại", "Try again")}
         </Button>
       )}
     </div>

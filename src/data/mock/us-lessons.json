@@ -5,6 +5,8 @@
     "level": "A1",
     "topic": "arrival",
     "culture": "Ở sân bay, biển “Baggage Claim” chỉ khu nhận hành lý ký gửi. Hãy xem màn hình để tìm băng chuyền của chuyến bay.",
+    "cultureEn": "At the airport, “Baggage Claim” points to the area for checked luggage. Check the display to find your flight’s carousel.",
+    "tipEn": "Stress the first syllable of baggage. Open your mouth for /æ/, then close your lips for the final /m/ in claim.",
     "sample": 2,
     "ipa": "/ˈbæɡɪdʒ kleɪm/",
     "tip": "Nhấn âm đầu của baggage. Giữ /æ/ mở miệng, rồi khép môi ở /m/ cuối claim.",
@@ -39,6 +41,7 @@
       },
       {
         "prompt": "In “baggage,” which syllable is stressed?",
+        "pronunciationTarget": "baggage",
         "options": ["The first", "The second", "Neither"],
         "answer": 0,
         "explanation": "Trọng âm rơi vào âm tiết đầu: /ˈbæɡɪdʒ/."
@@ -51,6 +54,8 @@
     "level": "A2",
     "topic": "arrival",
     "culture": "Ở điểm dừng xe buýt, cùng một số tuyến có thể chạy hai hướng. Hỏi thêm tên điểm đến trước khi lên xe.",
+    "cultureEn": "At a bus stop, buses with the same route number may travel in two directions. Confirm your destination before boarding.",
+    "tipEn": "Both syllables of downtown contain /aʊ/. Start with your mouth open and then round your lips slightly.",
     "sample": 1,
     "ipa": "/ˈdaʊntaʊn/",
     "tip": "Downtown có /aʊ/ trong cả hai âm tiết. Bắt đầu mở miệng rồi tròn môi nhẹ.",
@@ -82,6 +87,7 @@
       },
       {
         "prompt": "Which vowel sound occurs twice in “downtown”?",
+        "pronunciationTarget": "downtown",
         "options": ["/i/", "/eɪ/", "/aʊ/"],
         "answer": 2,
         "explanation": "Cả down và town đều chứa /aʊ/."
@@ -94,6 +100,8 @@
     "level": "A1",
     "topic": "daily-life",
     "culture": "Khi gọi đồ ăn hoặc thức uống, “for here” nghĩa là dùng tại quán, còn “to go” nghĩa là mang đi.",
+    "cultureEn": "When ordering food or drinks, “for here” means you’ll have it at the café and “to go” means you’ll take it away.",
+    "tipEn": "Say to /tə/ quickly and lightly, then stress go. Round your lips slightly at the end of /oʊ/.",
     "sample": 3,
     "ipa": "/tə ˈɡoʊ/",
     "tip": "Nói nhẹ và ngắn ở to /tə/, rồi nhấn go. Hơi tròn môi ở cuối /oʊ/.",
@@ -124,6 +132,7 @@
       },
       {
         "prompt": "Which word carries the main stress in “to go”?",
+        "pronunciationTarget": "to go",
         "options": ["To", "Go", "Both equally"],
         "answer": 1,
         "explanation": "Go mang trọng âm. To thường được nói nhẹ thành /tə/."
@@ -136,6 +145,8 @@
     "level": "A2",
     "topic": "community",
     "culture": "“How’s it going?” có thể chỉ là một lời chào thân mật. Trong cuộc gặp thoáng qua, bạn có thể đáp ngắn gọn rồi hỏi lại.",
+    "cultureEn": "“How’s it going?” can be a casual greeting. If you’re just passing by, give a short answer and ask the same question back.",
+    "tipEn": "Link the final /z/ in how’s to it, then stress the first syllable of going.",
     "sample": 1,
     "ipa": "/haʊz ɪt ˈɡoʊɪŋ/",
     "tip": "Nối âm /z/ cuối how’s sang it, rồi nhấn âm đầu của going.",
@@ -168,6 +179,7 @@
       },
       {
         "prompt": "What sound at the end of “how’s” links into “it”?",
+        "pronunciationTarget": "how’s",
         "options": ["/s/", "/ʃ/", "/z/"],
         "answer": 2,
         "explanation": "How’s kết thúc bằng âm hữu thanh /z/. Nối nhẹ âm này với it."
@@ -180,6 +192,8 @@
     "level": "B1",
     "topic": "community",
     "culture": "Khi đăng ký thẻ thư viện công, hãy hỏi chi nhánh về giấy tờ họ chấp nhận. Yêu cầu có thể khác tùy thư viện.",
+    "cultureEn": "When applying for a public library card, ask your branch which documents it accepts. Requirements can vary.",
+    "tipEn": "Stress the first syllable of library, keep /br/ together and pronounce the /r/ in card.",
     "sample": 1,
     "ipa": "/ˈlaɪˌbrɛri kɑrd/",
     "tip": "Nhấn âm đầu của library, giữ cụm /br/ liền nhau và giữ âm /r/ trong card.",
@@ -214,6 +228,7 @@
       },
       {
         "prompt": "Where is the main stress in “library”?",
+        "pronunciationTarget": "library",
         "options": [
           "The first syllable",
           "The second syllable",
@@ -230,6 +245,8 @@
     "level": "B1",
     "topic": "workplace",
     "culture": "Trong nhiều nhóm làm việc, “check in” là trao đổi ngắn để cập nhật tình hình. Bạn có thể xác nhận giờ và việc cần chuẩn bị.",
+    "cultureEn": "On many teams, a “check-in” is a quick conversation to share updates. Confirm the time and ask what to prepare.",
+    "tipEn": "Begin check with /tʃ/, then link the final /k/ to the vowel /ɪ/ in in.",
     "sample": 2,
     "ipa": "/tʃɛk ɪn/",
     "tip": "Bắt đầu check bằng /tʃ/ rồi nối /k/ cuối từ sang nguyên âm /ɪ/ trong in.",
@@ -265,6 +282,7 @@
       },
       {
         "prompt": "Which consonant at the end of “check” links into “in”?",
+        "pronunciationTarget": "check",
         "options": ["/t/", "/k/", "/g/"],
         "answer": 1,
         "explanation": "Nối /k/ cuối check sang /ɪ/ đầu in, tránh chèn nguyên âm ở giữa."

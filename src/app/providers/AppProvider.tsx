@@ -1,3 +1,4 @@
+import { useLanguage } from "./LanguageProvider";
 import {
   createContext,
   useContext,
@@ -33,6 +34,7 @@ import ThemeArtworkCredit from "../../features/themes/ThemeArtworkCredit";
 type LearningData = Awaited<ReturnType<typeof loadLearningData>>;
 
 function useAppState(user?: User, loaded?: LearningData) {
+  const { t } = useLanguage();
   const [guestBookmarks, setGuestBookmarks] = useLocalStorage<string[]>(
     "listenup.bookmarks",
     [],
@@ -145,9 +147,18 @@ function useAppState(user?: User, loaded?: LearningData) {
         setImportedBookmarks(update);
         if (importedBookmarks.length === 1) setBookmarkSyncFailed(false);
       }
-      notify(saved ? "Đã lưu bài học." : "Đã bỏ lưu bài học.");
+      notify(
+        saved
+          ? t("Đã lưu bài học.", "Challenge saved.")
+          : t("Đã bỏ lưu bài học.", "Challenge removed from bookmarks."),
+      );
     } catch {
-      notify("Không lưu được thay đổi. Vui lòng thử lại.");
+      notify(
+        t(
+          "Không lưu được thay đổi. Vui lòng thử lại.",
+          "Could not save changes. Try again.",
+        ),
+      );
     } finally {
       bookmarkLock.current = false;
       setSavingBookmark(false);
@@ -166,7 +177,12 @@ function useAppState(user?: User, loaded?: LearningData) {
       setCloudProfile(next);
       return true;
     } catch {
-      notify("Không lưu được hồ sơ. Vui lòng thử lại.");
+      notify(
+        t(
+          "Không lưu được hồ sơ. Vui lòng thử lại.",
+          "Could not save your profile. Try again.",
+        ),
+      );
       return false;
     } finally {
       profileLock.current = false;
@@ -226,6 +242,7 @@ function LearningProvider({
 }
 
 function AccountData({ user, children }: { user: User; children: ReactNode }) {
+  const { t } = useLanguage();
   const [data, setData] = useState<LearningData>();
   const [failed, setFailed] = useState(false);
   const [signOutFailed, setSignOutFailed] = useState(false);
@@ -255,7 +272,10 @@ function AccountData({ user, children }: { user: User; children: ReactNode }) {
       {failed ? (
         <>
           <ErrorState
-            message="Không tải được dữ liệu tài khoản. Kiểm tra kết nối và thử lại."
+            message={t(
+              "Không tải được dữ liệu tài khoản. Kiểm tra kết nối và thử lại.",
+              "Could not load your account data. Check your connection and try again.",
+            )}
             retry={() => {
               setFailed(false);
               setRevision((value) => value + 1);
@@ -268,10 +288,15 @@ function AccountData({ user, children }: { user: User; children: ReactNode }) {
               if (result?.error) setSignOutFailed(true);
             }}
           >
-            Đăng xuất
+            {t("Đăng xuất", "Sign out")}
           </Button>
           {signOutFailed && (
-            <ErrorState message="Không đăng xuất được. Vui lòng thử lại." />
+            <ErrorState
+              message={t(
+                "Không đăng xuất được. Vui lòng thử lại.",
+                "Could not sign out. Try again.",
+              )}
+            />
           )}
         </>
       ) : (

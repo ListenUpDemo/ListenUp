@@ -1,3 +1,4 @@
+import { useLanguage } from "../../app/providers/LanguageProvider";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent } from "react";
 import { ArrowRight, Check, LockKeyhole, Trophy } from "lucide-react";
@@ -17,6 +18,7 @@ export default function TopicJourney({
 }: {
   unlock?: { from: string; to: string };
 } = {}) {
+  const { t } = useLanguage();
   const { adventure, journey } = useApp();
   const navigate = useNavigate();
   const campaigns = unlock
@@ -130,8 +132,8 @@ export default function TopicJourney({
       {!unlock && (
         <p className="topic-journey-summary">
           <Trophy size={17} aria-hidden="true" />
-          {journey.completedJourneyLessonCount}/{lessons.length} bài đã hoàn
-          thành
+          {journey.completedJourneyLessonCount}/{lessons.length}
+          {t(" bài đã hoàn thành", " challenges completed")}
         </p>
       )}
       <div
@@ -182,7 +184,10 @@ export default function TopicJourney({
             </div>
           </div>
         </div>
-        <ol className="topic-journey-stops" aria-label="Lộ trình bài luyện">
+        <ol
+          className="topic-journey-stops"
+          aria-label={t("Lộ trình bài luyện", "Challenge route")}
+        >
           {stops.map(({ campaign, x }, stopIndex) => {
             const { lesson } = campaign.stages[0];
             const topic = topics.find(({ slug }) => slug === campaign.topic);
@@ -197,7 +202,7 @@ export default function TopicJourney({
               <>
                 {!unlock && (
                   <p className="topic-stop-meta">
-                    {topic?.name}{" "}
+                    {topic && t(topic.name, topic.nameEn)}{" "}
                     <span className="badge neutral">{lesson.level}</span>
                   </p>
                 )}
@@ -213,29 +218,33 @@ export default function TopicJourney({
                   </span>
                   <span lang="en-US">{lesson.title}</span>
                 </h3>
-                {!unlock && <p>{lesson.description}</p>}
+                {!unlock && (
+                  <p>{t(lesson.description, lesson.descriptionEn)}</p>
+                )}
                 <div className="topic-stop-actions">
                   {locked ? (
                     <span className="topic-stop-status">
-                      <LockKeyhole size={15} aria-hidden="true" /> Chưa mở khóa
+                      <LockKeyhole size={15} aria-hidden="true" />
+                      {t(" Chưa mở khóa", " Locked")}
                     </span>
                   ) : (
                     <span className="text-link">
                       {pending === url
-                        ? "Đang tới bài…"
+                        ? t("Đang tới bài…", "On the way…")
                         : completed
-                          ? "Luyện lại"
+                          ? t("Luyện lại", "Play again")
                           : run?.failed
-                            ? "Thử lại"
+                            ? t("Thử lại", "Try again")
                             : run
-                              ? "Tiếp tục"
-                              : "Bắt đầu luyện"}
+                              ? t("Tiếp tục", "Continue")
+                              : t("Bắt đầu luyện", "Start challenge")}
                       <ArrowRight size={15} aria-hidden="true" />
                     </span>
                   )}
                   {completed && (
                     <span className="topic-stop-status">
-                      <Check size={15} aria-hidden="true" /> Đã hoàn thành
+                      <Check size={15} aria-hidden="true" />
+                      {t(" Đã hoàn thành", " Completed")}
                     </span>
                   )}
                 </div>
@@ -273,7 +282,7 @@ export default function TopicJourney({
                       className="text-link topic-stop-library"
                       to={`/topics/${topic.slug}`}
                     >
-                      Bài nghe theo chủ đề
+                      {t("Bài nghe theo chủ đề", "Challenges in this topic")}
                     </Link>
                   )}
                 </div>
